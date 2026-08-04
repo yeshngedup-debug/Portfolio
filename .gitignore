@@ -1,9 +1,15 @@
 # Build backups / local artifacts
 *.bak-*
 *.backup.html
+backups/
 
 # Local
 __pycache__/
 *.pyc
 node_modules/
 .DS_Store
+.originkit/
+.playwright-mcp/
+
+# Local reference material (not part of the deployed site)
+reference-site/

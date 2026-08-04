@@ -1562,7 +1562,7 @@
               " section-padding-x translate-y-[-20vh] sm:translate-y-[-80vh] py-[var(--space-lg)] ",
             children: (0, s.jsxs)("div", {
               className:
-                "relative flex h-full w-full flex-col items-center justify-between rounded-md bg-[linear-gradient(0deg,_#393632,_#080807)] bg-cover  border border-white/10 shadow-lg backdrop-blur-xl p-[var(--space-md)]",
+                "relative flex h-full w-full flex-col items-center justify-between rounded-md bg-[linear-gradient(0deg,_#000000,_#000000)] bg-cover  border border-white/10 shadow-lg backdrop-blur-xl p-[var(--space-md)]",
               children: [
                 (0, s.jsx)("h2", {
                   className:

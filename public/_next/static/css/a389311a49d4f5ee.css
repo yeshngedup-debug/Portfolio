@@ -1,3 +1,18 @@
+/* ============================================================================
+   Yeshey Ngedup — Portfolio  (compiled Next.js stylesheet a389311a49d4f5ee)
+   ----------------------------------------------------------------------------
+   This is the build output of a static Next.js export. The custom hand-written
+   overrides all live at the TAIL of this file and are grouped under banners:
+     - "homepage background"  hero overlay over /assets/images/homepage.jpg
+     - "ascii-rain"           rain-canvas effect that replaces the hero image
+     - "palette"              brand colours: black #000000, #2E2E30 body
+   Editing notes:
+     - CSS-only changes are safe (the DOM is rebuilt by JS on hydration, but
+       styles persist).
+     - Changes to markup must also be made in index.html AND the page chunk,
+       otherwise hydration reverts the edit.
+     - Assets referenced as /assets/images/... live under public/assets/images.
+   ============================================================================ */
 @font-face {
   font-family: GeistSans;
   src: url(/_next/static/media/028c0d39d2e8f589-s.p.woff2) format("woff2");
@@ -292,7 +307,7 @@ html.lenis body {
 :after,
 :before {
   box-sizing: border-box;
-  border: 0 solid #dddddd;
+  border: 0 solid #dfe2db;
 }
 :after,
 :before {
@@ -405,14 +420,8 @@ ul {
   margin: 0;
   padding: 0;
 }
-input::-moz-placeholder,
-textarea::-moz-placeholder {
-  color: #dddddd;
-}
-input::placeholder,
-textarea::placeholder {
-  color: #dddddd;
-}
+input::-moz-placeholder,textarea::-moz-placeholder {  color: #dfe2db;}
+input::placeholder,textarea::placeholder {  color: #dfe2db;}
 [role="button"],
 button {
   cursor: pointer;
@@ -1369,8 +1378,8 @@ textarea:focus {
 .bg-white\/80 {
   background-color: rgb(255 255 255/0.8);
 }
-.bg-\[linear-gradient\(0deg\2c _\#393632\2c _\#080807\)\] {
-  background-image: linear-gradient(0deg, #393632, #080807);
+.bg-\[linear-gradient\(0deg\2c _\#000000\2c _\#000000\)\] {
+  background-image: linear-gradient(0deg, #000000, #000000);
 }
 .bg-cover {
   background-size: cover;
@@ -1788,23 +1797,23 @@ html {
   line-height: 96.5%;
 }
 :root {
-  --color-background: #f3f4f5;
-  --color-foreground: #dddddd;
-  --color-primary: #e30220;
-  --color-primary-strong: #bf0000;
-  --color-secondary-100: #dddddd;
-  --color-secondary-200: #dddddd;
-  --color-secondary-300: #dddddd;
-  --color-secondary-400: #dddddd;
-  --color-secondary-50: #dddddd;
-  --color-secondary-75: #dddddd;
-  --color-accent-200: #f3f4f5;
-  --color-text-bg: #dddddd;
-  --color-accent-400: #dddddd;
-  --color-accent-500: #dddddd;
-  --color-accent-600: #bf0000;
-  --color-error: #bf0000;
-  --color-ad1a1a: #e30220;
+  --color-background: #2E2E30;
+  --color-foreground: #fffbf2;
+  --color-primary: #c10206;
+  --color-primary-strong: #a50113;
+  --color-secondary-100: #fffbf2;
+  --color-secondary-200: #dfe2db;
+  --color-secondary-300: #fffbf2;
+  --color-secondary-400: #fffbf2;
+  --color-secondary-50: #dfe2db;
+  --color-secondary-75: #dfe2db;
+  --color-accent-200: #fffbf2;
+  --color-text-bg: #fffbf2;
+  --color-accent-400: #dfe2db;
+  --color-accent-500: #dfe2db;
+  --color-accent-600: #a50113;
+  --color-error: #a50113;
+  --color-ad1a1a: #c10206;
   --text-mono: clamp(0.6rem, 0.5143rem + 0.3571vi, 0.9rem);
   --text-skill: clamp(0.8rem, 0.5143rem + 0.3571vi, 0.9rem);
   --text-base-small: 1rem;
@@ -2459,39 +2468,39 @@ html {
   }
 }
 .pointer-events-auto.rounded-full.justify-center.overflow-hidden.flex.h-fit.w-fit.items-center {
-  background-color: #e30220;
+  background-color: #c10206;
 }
 .pointer-events-auto.rounded-full .bg-\[var\(--color-accent-600\)\] {
-  background-color: #bf0000;
+  background-color: #a50113;
 }
 body {
-  background-color: #000000;
+  background-color: #2E2E30;
 }
 .bg-\[var\(--color-secondary-300\)\] {
-  background-color: #1c1c1c;
+  background-color: #000000;
 }
 .bg-\[var\(--color-secondary-400\)\] {
-  background-color: #0a0a0a;
+  background-color: #000000;
 }
 .bg-\[var\(--color-secondary-50\)\] {
-  background-color: #f3f4f5;
-  color: #000000;
+  background-color: #000000;
+  color: #fffbf2;
 }
 input,
 textarea {
-  color: #dddddd;
+  color: #fffbf2;
 }
 input::placeholder,
 textarea::placeholder {
-  color: #8a8a8a;
+  color: #dfe2db;
 }
 .pointer-events-auto.rounded-full.justify-center.overflow-hidden.flex.h-fit.w-fit.items-center * {
-  color: #ffffff;
+  color: #fffbf2;
 }
 
 /* ---- homepage background ---- */
 section.mb-\[-100svh\] {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/homepage.jpg");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/assets/images/homepage.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -2499,18 +2508,18 @@ section.mb-\[-100svh\] {
 
 /* ---- section separation ---- */
 #Services .section-padding {
-  background-image: radial-gradient(1100px 420px at 50% 0%, rgba(255, 255, 255, 0.045), transparent 62%);
-  background-color: #0a0a0a;
+  background-image: radial-gradient(1100px 420px at 50% 0%, rgba(0, 0, 0, 0.045), transparent 62%);
+  background-color: #000000;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 #Works .section-padding {
-  background-image: radial-gradient(1100px 420px at 50% 0%, rgba(255, 255, 255, 0.055), transparent 62%);
-  background-color: #0d0d0d;
+  background-image: radial-gradient(1100px 420px at 50% 0%, rgba(0, 0, 0, 0.055), transparent 62%);
+  background-color: #000000;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 #About .section-padding {
-  background-image: radial-gradient(1100px 420px at 50% 0%, rgba(255, 255, 255, 0.04), transparent 62%);
-  background-color: #0b0b0b;
+  background-image: radial-gradient(1100px 420px at 50% 0%, rgba(0, 0, 0, 0.04), transparent 62%);
+  background-color: #000000;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 a:focus,
@@ -2527,9 +2536,9 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #dddddd;
+  outline: 2px solid #dfe2db;
   outline-offset: 3px;
-  box-shadow: 0 0 0 2px #000000;
+  box-shadow: 0 0 0 2px #2E2E30;
 }
 .skip-link {
   position: fixed;
@@ -2537,8 +2546,8 @@ select:focus-visible,
   top: 0;
   z-index: 99999;
   padding: 0.75rem 1rem;
-  background: #dddddd;
-  color: #000;
+  background: #fffbf2;
+  color: #2E2E30;
   font-weight: 600;
   border-radius: 0 0 0.5rem 0;
 }
@@ -2550,4 +2559,46 @@ select:focus-visible,
   header nav {
     display: none !important;
   }
+}
+
+/* ===== ascii-rain replaces homepage.jpg (added) ===== */
+section.mb-\[-100svh\] {
+  position: relative;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/assets/images/homepage.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #000;
+}
+#ascii-rain-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#ascii-rain-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+section.mb-\[-100svh\] > .section-padding-equal {
+  position: relative;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  #ascii-rain-wrap {
+    display: none;
+  }
+}
+
+/* ===== palette: Guardsman Red / Madder / Aesthetic White / Pale Powder / Aurora Black / Rich Black (added) ===== */
+.bg-\[linear-gradient\(0deg\2c _\#000000\2c _\#000000\)\] {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/assets/images/letshappen.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+section.mb-\[-100svh\] {
+  background-color: #2E2E30;
 }
