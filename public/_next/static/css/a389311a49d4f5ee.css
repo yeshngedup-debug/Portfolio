@@ -2602,3 +2602,23 @@ section.mb-\[-100svh\] > .section-padding-equal {
 section.mb-\[-100svh\] {
   background-color: #2E2E30;
 }
+
+/* ===== services card 3 sticky offset (added) ===== */
+.top-\[calc\(20vh\+17em\)\] {
+  top: calc(20vh + 17em);
+}
+
+/* ===== services sticky fixes: card 2 lg top 7em (added) ===== */
+@media (min-width: 1024px) {
+  .lg\:top-\[calc\(20vh\+7em\)\] {
+    top: calc(20vh + 7em);
+  }
+  .lg\:mb-\[7em\] {
+    margin-bottom: 7em;
+  }
+}
+
+/* ===== services sticky fixes: card 3 hold spacer (added) ===== */
+.h-\[8em\] {
+  height: 8em;
+}

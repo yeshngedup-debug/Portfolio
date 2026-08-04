@@ -617,7 +617,7 @@
                           }),
                           (0, s.jsxs)("div", {
                             className:
-                              "sticky border-t border-t-[var(--color-secondary-300)]  bg-[var(--color-secondary-400)] mb-[15.5em] c343:mb-[17.5em] c358:mb-[16.5em] c360:mb-[15em] c370:mb-[16em] cs3:mb-[13.1em] c387:mb-[13em] cs5:mb-[13em]  cs4:mb-[13em] cs2:mb-[13.2em] sm:mb-[13em] md:mb-[13.5em] cs1:mb-[13em]  lg:mb-[14em] top-[calc(20vh+7em)] cs2:top-[calc(20vh+7em)] sm:top-[calc(20vh+6em)] md:top-[calc(20vh+8em)] cs1:top-[calc(20vh+6em)] lg:top-[calc(20vh+6em)]",
+                              "sticky border-t border-t-[var(--color-secondary-300)]  bg-[var(--color-secondary-400)] mb-[15.5em] c343:mb-[17.5em] c358:mb-[16.5em] c360:mb-[15em] c370:mb-[16em] cs3:mb-[13.1em] c387:mb-[13em] cs5:mb-[13em]  cs4:mb-[13em] cs2:mb-[13.2em] sm:mb-[13em] md:mb-[13.5em] cs1:mb-[13em]  lg:mb-[14em] top-[calc(20vh+7em)] cs2:top-[calc(20vh+7em)] sm:top-[calc(20vh+6em)] md:top-[calc(20vh+8em)] cs1:top-[calc(20vh+6em)] lg:top-[calc(20vh+7em)]",
                             children: [
                               (0, s.jsxs)("div", {
                                 className:
@@ -696,7 +696,7 @@
                           }),
                           (0, s.jsxs)("div", {
                             className:
-                              "sticky border-t border-t-[var(--color-secondary-300)] bg-[var(--color-secondary-400)] mb-[7.5em] cs1:mb-[7em] lg:mb-[8em] top:calc(20vh + 16em)",
+                              "sticky border-t border-t-[var(--color-secondary-300)] bg-[var(--color-secondary-400)] mb-[7.5em] cs1:mb-[7em] lg:mb-[7em] top-[calc(20vh+17em)]",
                             children: [
                               (0, s.jsxs)("div", {
                                 className:
@@ -774,6 +774,10 @@
                                 }),
                               }),
                             ],
+                          }),
+                          (0, s.jsx)("div", {
+                            className: "block h-[8em]",
+                            "aria-hidden": true,
                           }),
                         ],
                       }),
