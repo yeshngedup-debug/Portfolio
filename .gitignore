@@ -1,0 +1,9 @@
+# Build backups / local artifacts
+*.bak-*
+*.backup.html
+
+# Local
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
