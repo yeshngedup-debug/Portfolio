@@ -2545,3 +2545,9 @@ select:focus-visible,
 .skip-link:focus-visible {
   left: 0;
 }
+/* ===== custom: hide header nav on phones, use floating hamburger only (added) ===== */
+@media (max-width: 767px) {
+  header nav {
+    display: none !important;
+  }
+}
