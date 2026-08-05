@@ -4,7 +4,7 @@
    This is the build output of a static Next.js export. The custom hand-written
    overrides all live at the TAIL of this file and are grouped under banners:
      - "homepage background"  hero overlay over /assets/images/homepage.jpg
-     - "ascii-rain"           rain-canvas effect that replaces the hero image
+     - "rising-lines"         rising-line particle effect that replaces the hero image
      - "palette"              brand colours: black #000000, #2E2E30 body
    Editing notes:
      - CSS-only changes are safe (the DOM is rebuilt by JS on hydration, but
@@ -2561,7 +2561,7 @@ select:focus-visible,
   }
 }
 
-/* ===== ascii-rain replaces homepage.jpg (added) ===== */
+/* ===== rising-lines replaces homepage.jpg (added) ===== */
 section.mb-\[-100svh\] {
   position: relative;
   background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/assets/images/homepage.jpg");
@@ -2570,14 +2570,14 @@ section.mb-\[-100svh\] {
   background-repeat: no-repeat;
   background-color: #000;
 }
-#ascii-rain-wrap {
+#rising-lines-wrap {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
 }
-#ascii-rain-wrap canvas {
+#rising-lines-wrap canvas {
   width: 100%;
   height: 100%;
   display: block;
@@ -2587,7 +2587,7 @@ section.mb-\[-100svh\] > .section-padding-equal {
   z-index: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  #ascii-rain-wrap {
+  #rising-lines-wrap {
     display: none;
   }
 }
