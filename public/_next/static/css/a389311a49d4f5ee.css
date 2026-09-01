@@ -2500,7 +2500,7 @@ textarea::placeholder {
 
 /* ---- homepage background ---- */
 section.mb-\[-100svh\] {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/assets/images/homepage.jpg");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/assets/images/homepage.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -2564,7 +2564,7 @@ select:focus-visible,
 /* ===== rising-lines replaces homepage.jpg (added) ===== */
 section.mb-\[-100svh\] {
   position: relative;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/assets/images/homepage.jpg");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/assets/images/homepage.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -2594,7 +2594,7 @@ section.mb-\[-100svh\] > .section-padding-equal {
 
 /* ===== palette: Guardsman Red / Madder / Aesthetic White / Pale Powder / Aurora Black / Rich Black (added) ===== */
 .bg-\[linear-gradient\(0deg\2c _\#000000\2c _\#000000\)\] {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/assets/images/letshappen.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/assets/images/letshappen.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
