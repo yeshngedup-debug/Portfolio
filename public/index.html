@@ -39,42 +39,7 @@
     </script>
     <link
       rel="preload"
-      href="/_next/static/media/geist-sans-variable.woff2"
-      as="font"
-      crossorigin=""
-      type="font/woff2"
-    />
-    <link
-      rel="preload"
-      href="/_next/static/media/geist-mono-variable.woff2"
-      as="font"
-      crossorigin=""
-      type="font/woff2"
-    />
-    <link
-      rel="preload"
-      href="/_next/static/media/montreal-variable.woff2"
-      as="font"
-      crossorigin=""
-      type="font/woff2"
-    />
-    <link
-      rel="preload"
-      href="/_next/static/media/montreal-mono-500.woff2"
-      as="font"
-      crossorigin=""
-      type="font/woff2"
-    />
-    <link
-      rel="preload"
       href="/_next/static/media/montreal-mono-400.woff2"
-      as="font"
-      crossorigin=""
-      type="font/woff2"
-    />
-    <link
-      rel="preload"
-      href="/_next/static/media/inter-variable.woff2"
       as="font"
       crossorigin=""
       type="font/woff2"
@@ -5065,10 +5030,19 @@ section.mb-\[-100svh\] {
           });
         }
 
-        if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", init);
+        function deferredInit() {
+          if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", function() {
+              setTimeout(init, 0);
+            });
+          } else {
+            setTimeout(init, 0);
+          }
+        }
+        if (window.requestIdleCallback) {
+          window.requestIdleCallback(deferredInit, { timeout: 1500 });
         } else {
-          init();
+          setTimeout(deferredInit, 100);
         }
         window.addEventListener("load", patch);
       })();
@@ -5330,12 +5304,20 @@ section.mb-\[-100svh\] {
           }
           window.addEventListener("resize", layout);
         }
-        if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", mount);
-        } else {
-          mount();
+        function deferredMount() {
+          if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", function() {
+              setTimeout(mount, 0);
+            });
+          } else {
+            setTimeout(mount, 0);
+          }
         }
-        setTimeout(mount, 1500);
+        if (window.requestIdleCallback) {
+          window.requestIdleCallback(deferredMount, { timeout: 2000 });
+        } else {
+          setTimeout(deferredMount, 100);
+        }
       })();
     </script>
     </body>
