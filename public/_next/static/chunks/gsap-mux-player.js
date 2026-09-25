@@ -227,19 +227,21 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     min-width: 100%;
   }
 
-  media-tooltip {
-    
-    max-width: 0;
+media-tooltip {
+     
+    max-width: 100vw;
     overflow-x: clip;
     opacity: 0;
-    transition: opacity .3s, max-width 0s 9s;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: opacity .3s, transform .3s;
   }
 
   :host(:hover) media-tooltip,
   :host(:focus-visible) media-tooltip {
-    max-width: 100vw;
     opacity: 1;
-    transition: opacity .3s;
+    transform: scaleX(1);
+    transition: opacity .3s, transform .3s;
   }
 
   :host([notooltip]) slot[name="tooltip"] {
@@ -921,7 +923,7 @@ svg, img, ::slotted(svg), ::slotted(img) {
     }
   </style>
 
-  <img part="poster img" aria-hidden="true" id="image"/>
+  <img part="poster img" aria-hidden="true" id="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="/>
 `;let Kg=e=>{e.style.removeProperty("background-image")},$g=(e,t)=>{e.style["background-image"]=`url('${t}')`};class Yg extends _.HTMLElement{static get observedAttributes(){return[St.PLACEHOLDER_SRC,St.SRC]}constructor(){super(),this.shadowRoot||(this.attachShadow({mode:"open"}),this.shadowRoot.appendChild(Am.content.cloneNode(!0))),this.image=this.shadowRoot.querySelector("#image")}attributeChangedCallback(t,i,a){t===St.SRC&&(a==null?this.image.removeAttribute(St.SRC):this.image.setAttribute(St.SRC,a)),t===St.PLACEHOLDER_SRC&&(a==null?Kg(this.image):$g(this.image,a))}get placeholderSrc(){return ue(this,St.PLACEHOLDER_SRC)}set placeholderSrc(t){ce(this,St.SRC,t)}get src(){return ue(this,St.SRC)}set src(t){ce(this,St.SRC,t)}}_.customElements.get("media-poster-image")||_.customElements.define("media-poster-image",Yg);var km=(e,t,i)=>{if(!t.has(e))throw TypeError("Cannot "+i)},Gg=(e,t,i)=>(km(e,t,"read from private field"),i?i.call(e):t.get(e)),jg=(e,t,i)=>{if(t.has(e))throw TypeError("Cannot add the same private member more than once");t instanceof WeakSet?t.add(e):t.set(e,i)},Qg=(e,t,i,a)=>(km(e,t,"write to private field"),a?a.call(e,i):t.set(e,i),i);class Zg extends Dr{constructor(){super(),jg(this,Ns,void 0),Qg(this,Ns,this.shadowRoot.querySelector("slot"))}static get observedAttributes(){return[...super.observedAttributes,h.MEDIA_PREVIEW_CHAPTER]}attributeChangedCallback(t,i,a){super.attributeChangedCallback(t,i,a),t===h.MEDIA_PREVIEW_CHAPTER&&a!==i&&a!=null&&(Gg(this,Ns).textContent=a,a!==""?this.setAttribute("aria-valuetext",`chapter: ${a}`):this.removeAttribute("aria-valuetext"))}get mediaPreviewChapter(){return ue(this,h.MEDIA_PREVIEW_CHAPTER)}set mediaPreviewChapter(t){ce(this,h.MEDIA_PREVIEW_CHAPTER,t)}}Ns=new WeakMap,_.customElements.get("media-preview-chapter-display")||_.customElements.define("media-preview-chapter-display",Zg);var wm=(e,t,i)=>{if(!t.has(e))throw TypeError("Cannot "+i)},ss=(e,t,i)=>(wm(e,t,"read from private field"),i?i.call(e):t.get(e)),zg=(e,t,i)=>{if(t.has(e))throw TypeError("Cannot add the same private member more than once");t instanceof WeakSet?t.add(e):t.set(e,i)},os=(e,t,i,a)=>(wm(e,t,"write to private field"),a?a.call(e,i):t.set(e,i),i);let Sm=W.createElement("template");Sm.innerHTML=`
   <style>
     :host {
@@ -935,11 +937,11 @@ svg, img, ::slotted(svg), ::slotted(img) {
       position: relative;
     }
   </style>
-  <img crossorigin loading="eager" decoding="async">
+  <img crossorigin loading="eager" decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="/>
 `;class Xg extends _.HTMLElement{constructor(){super(),zg(this,xt,void 0),this.shadowRoot||(this.attachShadow({mode:"open"}),this.shadowRoot.appendChild(Sm.content.cloneNode(!0)))}static get observedAttributes(){return[z.MEDIA_CONTROLLER,h.MEDIA_PREVIEW_IMAGE,h.MEDIA_PREVIEW_COORDS]}connectedCallback(){var t,i,a;let r=this.getAttribute(z.MEDIA_CONTROLLER);r&&(os(this,xt,(t=this.getRootNode())==null?void 0:t.getElementById(r)),(a=(i=ss(this,xt))==null?void 0:i.associateElement)==null||a.call(i,this))}disconnectedCallback(){var t,i;(i=(t=ss(this,xt))==null?void 0:t.unassociateElement)==null||i.call(t,this),os(this,xt,null)}attributeChangedCallback(t,i,a){var r,n,s,o,l;[h.MEDIA_PREVIEW_IMAGE,h.MEDIA_PREVIEW_COORDS].includes(t)&&this.update(),t===z.MEDIA_CONTROLLER&&(i&&((n=(r=ss(this,xt))==null?void 0:r.unassociateElement)==null||n.call(r,this),os(this,xt,null)),a&&this.isConnected&&(os(this,xt,(s=this.getRootNode())==null?void 0:s.getElementById(a)),(l=(o=ss(this,xt))==null?void 0:o.associateElement)==null||l.call(o,this)))}get mediaPreviewImage(){return ue(this,h.MEDIA_PREVIEW_IMAGE)}set mediaPreviewImage(t){ce(this,h.MEDIA_PREVIEW_IMAGE,t)}get mediaPreviewCoords(){let t=this.getAttribute(h.MEDIA_PREVIEW_COORDS);if(t)return t.split(/\s+/).map(i=>+i)}set mediaPreviewCoords(t){if(!t)return void this.removeAttribute(h.MEDIA_PREVIEW_COORDS);this.setAttribute(h.MEDIA_PREVIEW_COORDS,t.join(" "))}update(){let t=this.mediaPreviewCoords,i=this.mediaPreviewImage;if(!(t&&i))return;let[a,r,n,s]=t,o=i.split("#")[0],{maxWidth:l,maxHeight:d,minWidth:u,minHeight:c}=getComputedStyle(this),m=Math.min(parseInt(l)/n,parseInt(d)/s),p=Math.max(parseInt(u)/n,parseInt(c)/s),b=m<1,g=b?m:p>1?p:1,{style:E}=Ae(this.shadowRoot,":host"),v=Ae(this.shadowRoot,"img").style,T=this.shadowRoot.querySelector("img"),A=b?"min":"max";E.setProperty(`${A}-width`,"initial","important"),E.setProperty(`${A}-height`,"initial","important"),E.width=`${n*g}px`,E.height=`${s*g}px`;let k=()=>{v.width=`${this.imgWidth*g}px`,v.height=`${this.imgHeight*g}px`,v.display="block"};T.src!==o&&(T.onload=()=>{this.imgWidth=T.naturalWidth,this.imgHeight=T.naturalHeight,k()},T.src=o,k()),k(),v.transform=`translate(-${a*g}px, -${r*g}px)`}}xt=new WeakMap,_.customElements.get("media-preview-thumbnail")||_.customElements.define("media-preview-thumbnail",Xg);var Im=(e,t,i)=>{if(!t.has(e))throw TypeError("Cannot "+i)},Rm=(e,t,i)=>(Im(e,t,"read from private field"),i?i.call(e):t.get(e)),Jg=(e,t,i)=>{if(t.has(e))throw TypeError("Cannot add the same private member more than once");t instanceof WeakSet?t.add(e):t.set(e,i)},ef=(e,t,i,a)=>(Im(e,t,"write to private field"),a?a.call(e,i):t.set(e,i),i);class tf extends Dr{constructor(){super(),Jg(this,Kr,void 0),ef(this,Kr,this.shadowRoot.querySelector("slot")),Rm(this,Kr).textContent=Di(0)}static get observedAttributes(){return[...super.observedAttributes,h.MEDIA_PREVIEW_TIME]}attributeChangedCallback(t,i,a){super.attributeChangedCallback(t,i,a),t===h.MEDIA_PREVIEW_TIME&&a!=null&&(Rm(this,Kr).textContent=Di(parseFloat(a)))}get mediaPreviewTime(){return de(this,h.MEDIA_PREVIEW_TIME)}set mediaPreviewTime(t){ve(this,h.MEDIA_PREVIEW_TIME,t)}}Kr=new WeakMap,_.customElements.get("media-preview-time-display")||_.customElements.define("media-preview-time-display",tf);let Ta={SEEK_OFFSET:"seekoffset"},Cm=W.createElement("template");Cm.innerHTML=`
-  <slot name="icon"><svg aria-hidden="true" viewBox="0 0 20 24"><defs><style>.text{font-size:8px;font-family:Arial-BoldMT, Arial;font-weight:700;}</style></defs><text class="text value" transform="translate(2.18 19.87)">30</text><path d="M10 6V3L4.37 7 10 10.94V8a5.54 5.54 0 0 1 1.9 10.48v2.12A7.5 7.5 0 0 0 10 6Z"/></svg></slot>
+  <slot name="icon"><svg aria-hidden="true" viewBox="0 0 20 24"><defs><style>.text{font-size:8px;font-family:system-ui, sans-serif;font-weight:700;}</style></defs><text class="text value" transform="translate(2.18 19.87)">30</text><path d="M10 6V3L4.37 7 10 10.94V8a5.54 5.54 0 0 1 1.9 10.48v2.12A7.5 7.5 0 0 0 10 6Z"/></svg></slot>
 `;class af extends Ze{static get observedAttributes(){return[...super.observedAttributes,h.MEDIA_CURRENT_TIME,Ta.SEEK_OFFSET]}constructor(t={}){super({slotTemplate:Cm,tooltipContent:P("Seek backward"),...t})}connectedCallback(){this.seekOffset=de(this,Ta.SEEK_OFFSET,30),super.connectedCallback()}attributeChangedCallback(t,i,a){t===Ta.SEEK_OFFSET&&(this.seekOffset=de(this,Ta.SEEK_OFFSET,30)),super.attributeChangedCallback(t,i,a)}get seekOffset(){return de(this,Ta.SEEK_OFFSET,30)}set seekOffset(t){ve(this,Ta.SEEK_OFFSET,t),this.setAttribute("aria-label",P("seek back {seekOffset} seconds",{seekOffset:this.seekOffset})),ph(vh(this,"icon"),this.seekOffset)}get mediaCurrentTime(){return de(this,h.MEDIA_CURRENT_TIME,0)}set mediaCurrentTime(t){ve(this,h.MEDIA_CURRENT_TIME,t)}handleClick(){let t=Math.max(this.mediaCurrentTime-this.seekOffset,0),i=new _.CustomEvent(N.MEDIA_SEEK_REQUEST,{composed:!0,bubbles:!0,detail:t});this.dispatchEvent(i)}}_.customElements.get("media-seek-backward-button")||_.customElements.define("media-seek-backward-button",af);let Aa={SEEK_OFFSET:"seekoffset"},Dm=W.createElement("template");Dm.innerHTML=`
-  <slot name="icon"><svg aria-hidden="true" viewBox="0 0 20 24"><defs><style>.text{font-size:8px;font-family:Arial-BoldMT, Arial;font-weight:700;}</style></defs><text class="text value" transform="translate(8.9 19.87)">30</text><path d="M10 6V3l5.61 4L10 10.94V8a5.54 5.54 0 0 0-1.9 10.48v2.12A7.5 7.5 0 0 1 10 6Z"/></svg></slot>
+  <slot name="icon"><svg aria-hidden="true" viewBox="0 0 20 24"><defs><style>.text{font-size:8px;font-family:system-ui, sans-serif;font-weight:700;}</style></defs><text class="text value" transform="translate(8.9 19.87)">30</text><path d="M10 6V3l5.61 4L10 10.94V8a5.54 5.54 0 0 0-1.9 10.48v2.12A7.5 7.5 0 0 1 10 6Z"/></svg></slot>
 `;class rf extends Ze{static get observedAttributes(){return[...super.observedAttributes,h.MEDIA_CURRENT_TIME,Aa.SEEK_OFFSET]}constructor(t={}){super({slotTemplate:Dm,tooltipContent:P("Seek forward"),...t})}connectedCallback(){this.seekOffset=de(this,Aa.SEEK_OFFSET,30),super.connectedCallback()}attributeChangedCallback(t,i,a){t===Aa.SEEK_OFFSET&&(this.seekOffset=de(this,Aa.SEEK_OFFSET,30)),super.attributeChangedCallback(t,i,a)}get seekOffset(){return de(this,Aa.SEEK_OFFSET,30)}set seekOffset(t){ve(this,Aa.SEEK_OFFSET,t),this.setAttribute("aria-label",P("seek forward {seekOffset} seconds",{seekOffset:this.seekOffset})),ph(vh(this,"icon"),this.seekOffset)}get mediaCurrentTime(){return de(this,h.MEDIA_CURRENT_TIME,0)}set mediaCurrentTime(t){ve(this,h.MEDIA_CURRENT_TIME,t)}handleClick(){let t=this.mediaCurrentTime+this.seekOffset,i=new _.CustomEvent(N.MEDIA_SEEK_REQUEST,{composed:!0,bubbles:!0,detail:t});this.dispatchEvent(i)}}_.customElements.get("media-seek-forward-button")||_.customElements.define("media-seek-forward-button",rf);var Lm=(e,t,i)=>{if(!t.has(e))throw TypeError("Cannot "+i)},Vl=(e,t,i)=>(Lm(e,t,"read from private field"),i?i.call(e):t.get(e)),nf=(e,t,i)=>{if(t.has(e))throw TypeError("Cannot add the same private member more than once");t instanceof WeakSet?t.add(e):t.set(e,i)},sf=(e,t,i,a)=>(Lm(e,t,"write to private field"),a?a.call(e,i):t.set(e,i),i);let pt={REMAINING:"remaining",SHOW_DURATION:"showduration",NO_TOGGLE:"notoggle"},Mm=[...Object.values(pt),h.MEDIA_CURRENT_TIME,h.MEDIA_DURATION,h.MEDIA_SEEKABLE],Om=["Enter"," "],of="&nbsp;/&nbsp;",Nm=(e,{timesSep:t=of}={})=>{var i,a;let r=e.hasAttribute(pt.REMAINING),n=e.hasAttribute(pt.SHOW_DURATION),s=(i=e.mediaCurrentTime)!=null?i:0,[,o]=(a=e.mediaSeekable)!=null?a:[],l=0;Number.isFinite(e.mediaDuration)?l=e.mediaDuration:Number.isFinite(o)&&(l=o);let d=Di(r?0-(l-s):s);return n?`${d}${t}${Di(l)}`:d},lf=e=>{var t;let i=e.mediaCurrentTime,[,a]=(t=e.mediaSeekable)!=null?t:[],r=null;if(Number.isFinite(e.mediaDuration)?r=e.mediaDuration:Number.isFinite(a)&&(r=a),i==null||r===null)return void e.setAttribute("aria-valuetext","video not loaded, unknown time.");let n=e.hasAttribute(pt.REMAINING),s=e.hasAttribute(pt.SHOW_DURATION),o=Tr(n?0-(r-i):i);if(!s)return void e.setAttribute("aria-valuetext",o);let l=Tr(r),d=`${o} of ${l}`;e.setAttribute("aria-valuetext",d)};class df extends Dr{constructor(){super(),nf(this,Na,void 0),sf(this,Na,this.shadowRoot.querySelector("slot")),Vl(this,Na).innerHTML=`${Nm(this)}`}static get observedAttributes(){return[...super.observedAttributes,...Mm,"disabled"]}connectedCallback(){let{style:t}=Ae(this.shadowRoot,":host(:hover:not([notoggle]))");t.setProperty("cursor","var(--media-cursor, pointer)"),t.setProperty("background","var(--media-control-hover-background, rgba(50 50 70 / .7))"),this.hasAttribute("disabled")||this.enable(),this.setAttribute("role","progressbar"),this.setAttribute("aria-label",P("playback time"));let i=a=>{let{key:r}=a;if(!Om.includes(r))return void this.removeEventListener("keyup",i);this.toggleTimeDisplay()};this.addEventListener("keydown",a=>{let{metaKey:r,altKey:n,key:s}=a;if(r||n||!Om.includes(s))return void this.removeEventListener("keyup",i);this.addEventListener("keyup",i)}),this.addEventListener("click",this.toggleTimeDisplay),super.connectedCallback()}toggleTimeDisplay(){this.noToggle||(this.hasAttribute("remaining")?this.removeAttribute("remaining"):this.setAttribute("remaining",""))}disconnectedCallback(){this.disable(),super.disconnectedCallback()}attributeChangedCallback(t,i,a){Mm.includes(t)?this.update():t==="disabled"&&a!==i&&(a==null?this.enable():this.disable()),super.attributeChangedCallback(t,i,a)}enable(){this.tabIndex=0}disable(){this.tabIndex=-1}get remaining(){return Q(this,pt.REMAINING)}set remaining(t){Z(this,pt.REMAINING,t)}get showDuration(){return Q(this,pt.SHOW_DURATION)}set showDuration(t){Z(this,pt.SHOW_DURATION,t)}get noToggle(){return Q(this,pt.NO_TOGGLE)}set noToggle(t){Z(this,pt.NO_TOGGLE,t)}get mediaDuration(){return de(this,h.MEDIA_DURATION)}set mediaDuration(t){ve(this,h.MEDIA_DURATION,t)}get mediaCurrentTime(){return de(this,h.MEDIA_CURRENT_TIME)}set mediaCurrentTime(t){ve(this,h.MEDIA_CURRENT_TIME,t)}get mediaSeekable(){let t=this.getAttribute(h.MEDIA_SEEKABLE);if(t)return t.split(":").map(i=>+i)}set mediaSeekable(t){if(t==null)return void this.removeAttribute(h.MEDIA_SEEKABLE);this.setAttribute(h.MEDIA_SEEKABLE,t.join(":"))}update(){let t=Nm(this);lf(this),t!==Vl(this,Na).innerHTML&&(Vl(this,Na).innerHTML=t)}}Na=new WeakMap,_.customElements.get("media-time-display")||_.customElements.define("media-time-display",df);var xm=(e,t,i)=>{if(!t.has(e))throw TypeError("Cannot "+i)},Me=(e,t,i)=>(xm(e,t,"read from private field"),i?i.call(e):t.get(e)),It=(e,t,i)=>{if(t.has(e))throw TypeError("Cannot add the same private member more than once");t instanceof WeakSet?t.add(e):t.set(e,i)},ze=(e,t,i,a)=>(xm(e,t,"write to private field"),a?a.call(e,i):t.set(e,i),i),uf=(e,t,i,a)=>({set _(r){ze(e,t,r,i)},get _(){return Me(e,t,a)}});class cf{constructor(t,i,a){It(this,xa,void 0),It(this,xs,void 0),It(this,Pa,void 0),It(this,$r,void 0),It(this,Ps,void 0),It(this,Us,void 0),It(this,Bs,void 0),It(this,Ua,void 0),It(this,Wi,0),It(this,Ws,(r=performance.now())=>{ze(this,Wi,requestAnimationFrame(Me(this,Ws))),ze(this,$r,performance.now()-Me(this,Pa));let n=1e3/this.fps;if(Me(this,$r)>n){ze(this,Pa,r-Me(this,$r)%n);let s=1e3/((r-Me(this,xs))/++uf(this,Ps)._),o=(r-Me(this,Us))/1e3/this.duration,l=Me(this,Bs)+o*this.playbackRate;l-Me(this,xa).valueAsNumber>0?ze(this,Ua,this.playbackRate/this.duration/s):(ze(this,Ua,.995*Me(this,Ua)),l=Me(this,xa).valueAsNumber+Me(this,Ua)),this.callback(l)}}),ze(this,xa,t),this.callback=i,this.fps=a}start(){Me(this,Wi)===0&&(ze(this,Pa,performance.now()),ze(this,xs,Me(this,Pa)),ze(this,Ps,0),Me(this,Ws).call(this))}stop(){Me(this,Wi)!==0&&(cancelAnimationFrame(Me(this,Wi)),ze(this,Wi,0))}update({start:t,duration:i,playbackRate:a}){let r=t-Me(this,xa).valueAsNumber,n=Math.abs(i-this.duration);(r>0||r<-.03||n>=.5)&&this.callback(t),ze(this,Bs,t),ze(this,Us,performance.now()),this.duration=i,this.playbackRate=a}}xa=new WeakMap,xs=new WeakMap,Pa=new WeakMap,$r=new WeakMap,Ps=new WeakMap,Us=new WeakMap,Bs=new WeakMap,Ua=new WeakMap,Wi=new WeakMap,Ws=new WeakMap;var Fl=(e,t,i)=>{if(!t.has(e))throw TypeError("Cannot "+i)},Ie=(e,t,i)=>(Fl(e,t,"read from private field"),i?i.call(e):t.get(e)),Oe=(e,t,i)=>{if(t.has(e))throw TypeError("Cannot add the same private member more than once");t instanceof WeakSet?t.add(e):t.set(e,i)},Rt=(e,t,i,a)=>(Fl(e,t,"write to private field"),a?a.call(e,i):t.set(e,i),i),We=(e,t,i)=>(Fl(e,t,"access private method"),i);let hf=e=>{let t=e.range,i=Tr(+Um(e)),a=Tr(+e.mediaSeekableEnd),r=i&&a?`${i} of ${a}`:"video not loaded, unknown time.";t.setAttribute("aria-valuetext",r)},Pm=W.createElement("template");Pm.innerHTML=`
   <style>
     :host {
@@ -1055,8 +1057,11 @@ svg, img, ::slotted(svg), ::slotted(img) {
       line-height: 17px;
       min-width: 0;
       visibility: hidden;
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: left center;
       
-      transition: min-width 0s, border-radius 0s, margin 0s, padding 0s, visibility 0s;
+      transition: opacity .25s, transform .25s, visibility 0s;
       transition-delay: calc(var(--media-preview-transition-delay-out, 0s) + var(--media-preview-transition-duration-out, .25s));
       background: var(--media-preview-chapter-background, var(--_preview-background));
       border-radius: var(--media-preview-chapter-border-radius,
@@ -1073,7 +1078,9 @@ svg, img, ::slotted(svg), ::slotted(img) {
       border-radius: var(--media-preview-chapter-border-radius, 0);
       padding: var(--media-preview-chapter-padding, 3.5px 9px 0);
       margin: var(--media-preview-chapter-margin, 0);
-      min-width: 100%;
+      opacity: 1;
+      transform: scaleX(1);
+      visibility: visible;
     }
 
     media-preview-chapter-display[${h.MEDIA_PREVIEW_CHAPTER}],
@@ -1093,8 +1100,15 @@ svg, img, ::slotted(svg), ::slotted(img) {
       font-size: var(--media-font-size, 13px);
       line-height: 17px;
       min-width: 0;
+      opacity: 0;
+      transform: scaleX(0) translateX(min(
+        max(calc(50% - var(--_box-width) / 2),
+        calc(var(--_box-shift, 0))),
+        calc(var(--_box-width) / 2 - 50%)
+      ));
+      transform-origin: left center;
       
-      transition: min-width 0s, border-radius 0s;
+      transition: opacity .25s, transform .25s;
       transition-delay: calc(var(--media-preview-transition-delay-out, 0s) + var(--media-preview-transition-duration-out, .25s));
       background: var(--media-preview-time-background, var(--_preview-background));
       border-radius: var(--media-preview-time-border-radius,
@@ -1103,11 +1117,6 @@ svg, img, ::slotted(svg), ::slotted(img) {
       padding: var(--media-preview-time-padding, 3.5px 9px);
       margin: var(--media-preview-time-margin, 0);
       text-shadow: var(--media-preview-time-text-shadow, 0 0 4px rgb(0 0 0 / .75));
-      transform: translateX(min(
-        max(calc(50% - var(--_box-width) / 2),
-        calc(var(--_box-shift, 0))),
-        calc(var(--_box-width) / 2 - 50%)
-      ));
     }
 
     :host([${h.MEDIA_PREVIEW_IMAGE}]) media-preview-time-display,
@@ -1115,7 +1124,12 @@ svg, img, ::slotted(svg), ::slotted(img) {
       transition-delay: var(--media-preview-transition-delay-in, .25s);
       border-radius: var(--media-preview-time-border-radius,
         0 0 var(--media-preview-border-radius) var(--media-preview-border-radius));
-      min-width: 100%;
+      opacity: 1;
+      transform: scaleX(1) translateX(min(
+        max(calc(50% - var(--_box-width) / 2),
+        calc(var(--_box-shift, 0))),
+        calc(var(--_box-width) / 2 - 50%)
+      ));
     }
 
     :host([${h.MEDIA_PREVIEW_TIME}]:hover) {
