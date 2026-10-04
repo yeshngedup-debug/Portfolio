@@ -46,34 +46,32 @@ const expectedColumns: Record<TableName, string[]> = {
     'ip',
     'createdAt',
   ],
+  // Every column name below is traceable to a named consumer in the plan:
+  //   plan:370  seed fields       plan:691  localTimeZone (footer clock)
+  //   plan:726  hero fields       plan:901  aboutHeading + aboutBlocks
+  // Section headings are structural — the live page carries
+  // #services-heading, #works-heading, #skills-heading and #about-heading
+  // elements, so their copy has to come from somewhere. Nothing is listed
+  // here on the strength of "it seemed reasonable".
   siteSettings: [
     'id',
+    'siteTitle',
+    'seoDescription',
     'heroName',
-    'heroRoleLine1',
-    'heroRoleLine2',
-    'heroRoleLine3',
+    'heroRoleLines',
     'heroBio',
-    'heroCta',
-    'heroAvailability',
-    'heroImageId',
-    'servicesEyebrow',
+    'heroCtaLabel',
+    'availabilityLabel',
+    'availabilityHref',
     'servicesHeading',
-    'worksEyebrow',
     'worksHeading',
-    'skillsEyebrow',
     'skillsHeading',
-    'aboutEyebrow',
     'aboutHeading',
     'aboutBlocks',
     'philosophyQuote',
-    'contactEyebrow',
     'contactHeading',
-    'contactSubheading',
-    'seoTitle',
-    'seoDescription',
     'ogImageId',
     'localTimeZone',
-    'footerNote',
     'createdAt',
     'updatedAt',
   ],
@@ -190,26 +188,35 @@ function foreignKeyFor(tableName: TableName, columnName: string): InlineForeignK
 }
 
 describe('schema', () => {
-  it('exports the 11 tables', () => {
-    expect(tableNames).toHaveLength(11)
+  it('exports exactly the 11 specified tables', () => {
+    // Set equality, not a length check on our own `as const` array — the
+    // previous `toHaveLength(11)` could never fail.
+    expect(Object.keys(schema).sort()).toEqual([...tableNames].sort())
+  })
+
+  it('every table carries exactly its expected columns', () => {
+    // Exact set equality on all 11 tables, not `toHaveProperty`: presence
+    // checks silently tolerate a column that should not be there, which is
+    // how a typo'd `siteSettings` column would have shipped.
     for (const name of tableNames) {
-      expect(schema, `missing table export: ${name}`).toHaveProperty(name)
+      expect(Object.keys(columnsOf(name)).sort(), `${name} columns`).toEqual(
+        [...expectedColumns[name]].sort(),
+      )
     }
   })
 
-  it('every table carries its expected columns', () => {
-    for (const [name, columns] of Object.entries(expectedColumns)) {
-      const table = columnsOf(name as TableName)
-      for (const column of columns) {
-        expect(table, `${name}.${column} missing`).toHaveProperty(column)
-      }
+  it('sessions.tokenHash is unique', () => {
+    // `.unique()` on the builder writes `config.isUnique` (drizzle-orm
+    // sqlite-core/columns/common.js), not a top-level `unique` flag.
+    const column = columnsOf('sessions').tokenHash as unknown as {
+      config: { isUnique?: boolean; notNull?: boolean }
+      notNull: boolean
     }
-  })
-
-  it('projects has exactly the specified columns', () => {
-    expect(Object.keys(schema.projects).sort()).toEqual(
-      [...expectedColumns.projects].sort(),
-    )
+    expect(column.notNull, 'sessions.tokenHash').toBe(true)
+    expect(
+      column.config?.isUnique,
+      `sessions.tokenHash must be unique; config was ${JSON.stringify(column.config)}`,
+    ).toBe(true)
   })
 
   it('every id column is a text primary key', () => {

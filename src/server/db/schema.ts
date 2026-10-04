@@ -38,8 +38,13 @@ export const sessions = sqliteTable('sessions', {
   userId: text('user_id')
     .notNull()
     .references(() => users.id, { onDelete: 'cascade' }),
-  /** sha256 hex of the 32-byte session token — the token itself is never stored. */
-  tokenHash: text('token_hash').notNull(),
+  /**
+   * sha256 hex of the 32-byte session token — the token itself is never stored.
+   * `unique` is load-bearing on the auth hot path: every mutating admin action
+   * resolves its session by this column, so an index is required, and a
+   * duplicate row would let a revoked session still resolve.
+   */
+  tokenHash: text('token_hash').notNull().unique(),
   expiresAt: integer('expires_at', { mode: 'timestamp_ms' }).notNull(),
   userAgent: text('user_agent'),
   ip: text('ip'),
@@ -56,36 +61,29 @@ export const sessions = sqliteTable('sessions', {
  */
 export const siteSettings = sqliteTable('site_settings', {
   id: text('id').primaryKey(),
+  siteTitle: text('site_title').notNull(),
+  seoDescription: text('seo_description').notNull(),
   heroName: text('hero_name').notNull(),
-  heroRoleLine1: text('hero_role_line_1').notNull(),
-  heroRoleLine2: text('hero_role_line_2').notNull(),
-  heroRoleLine3: text('hero_role_line_3').notNull(),
+  /** Three lines the hero stacks above the bio — a JSON array, not three columns. */
+  heroRoleLines: text('hero_role_lines', { mode: 'json' }).$type<string[]>().notNull(),
   heroBio: text('hero_bio').notNull(),
-  heroCta: text('hero_cta').notNull(),
-  heroAvailability: text('hero_availability').notNull(),
-  heroImageId: text('hero_image_id').references(() => media.id, {
-    onDelete: 'restrict',
-  }),
-  servicesEyebrow: text('services_eyebrow').notNull(),
+  heroCtaLabel: text('hero_cta_label').notNull(),
+  availabilityLabel: text('availability_label').notNull(),
+  /** Target the availability badge links to, e.g. `"Feb '26"`. */
+  availabilityHref: text('availability_href'),
   servicesHeading: text('services_heading').notNull(),
-  worksEyebrow: text('works_eyebrow').notNull(),
   worksHeading: text('works_heading').notNull(),
-  skillsEyebrow: text('skills_eyebrow').notNull(),
   skillsHeading: text('skills_heading').notNull(),
-  aboutEyebrow: text('about_eyebrow').notNull(),
   aboutHeading: text('about_heading').notNull(),
   aboutBlocks: text('about_blocks', { mode: 'json' }).$type<AboutBlock[]>().notNull(),
   philosophyQuote: text('philosophy_quote').notNull(),
-  contactEyebrow: text('contact_eyebrow').notNull(),
   contactHeading: text('contact_heading').notNull(),
-  contactSubheading: text('contact_subheading').notNull(),
-  seoTitle: text('seo_title').notNull(),
-  seoDescription: text('seo_description').notNull(),
+  // `media` is declared ~160 lines below. Safe: drizzle resolves the
+  // `references()` callback lazily, so this is not a TDZ read.
   ogImageId: text('og_image_id').references(() => media.id, {
     onDelete: 'restrict',
   }),
   localTimeZone: text('local_time_zone').notNull(),
-  footerNote: text('footer_note').notNull(),
   createdAt: integer('created_at', { mode: 'timestamp_ms' })
     .notNull()
     .$defaultFn(() => new Date()),
