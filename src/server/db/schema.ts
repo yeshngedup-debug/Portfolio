@@ -54,10 +54,23 @@ export const sessions = sqliteTable('sessions', {
 })
 
 /**
- * Singleton row (`id = 'main'`) holding every section's copy:
- * hero, section eyebrows/headings, about blocks + philosophy quote,
- * contact copy, site-wide SEO, footer note, and the local time zone
- * used by the footer clock.
+ * Singleton row (`id = 'main'`) holding every section's copy.
+ *
+ * Spec §4 scopes this table to "all section copy: hero, section
+ * eyebrows/headings, `aboutBlocks` JSON, philosophy quote, contact copy,
+ * SEO, `localTimeZone`, footer note" — so the eyebrow columns and
+ * `footerNote` are required even though no task names them individually:
+ * `plan:761`'s `Section` takes an `eyebrow?` prop and renders it.
+ *
+ * There is deliberately **no** `skillsHeading`. The live page has no
+ * `skills-heading` element (`skills-heading` occurs 0 times in
+ * `public/index.html`), and `plan:761` enumerates exactly four heading
+ * IDs — `services-heading`, `works-heading`, `about-heading`,
+ * `contact-heading`. The Skills section's "Skills" title comes from the
+ * skill-group data, not from settings.
+ *
+ * Likewise no `heroImageId`: the hero background is CSS (`plan:736`), so
+ * nothing reads an image reference from settings.
  */
 export const siteSettings = sqliteTable('site_settings', {
   id: text('id').primaryKey(),
@@ -69,21 +82,33 @@ export const siteSettings = sqliteTable('site_settings', {
   heroBio: text('hero_bio').notNull(),
   heroCtaLabel: text('hero_cta_label').notNull(),
   availabilityLabel: text('availability_label').notNull(),
-  /** Target the availability badge links to, e.g. `"Feb '26"`. */
+  /**
+   * Display string shown beside the availability badge, e.g. `"Feb '26"`.
+   * Nullable, and deliberately so: the plan seeds a *label*, not a URL, so
+   * `notNull()` would assert a link destination that does not exist. Whoever
+   * resolves the real destination owns the follow-up — the Hero E2E at
+   * `plan:730` consumes this field, so it must not be silently dropped.
+   */
   availabilityHref: text('availability_href'),
+  servicesEyebrow: text('services_eyebrow').notNull(),
   servicesHeading: text('services_heading').notNull(),
+  worksEyebrow: text('works_eyebrow').notNull(),
   worksHeading: text('works_heading').notNull(),
-  skillsHeading: text('skills_heading').notNull(),
+  skillsEyebrow: text('skills_eyebrow').notNull(),
+  aboutEyebrow: text('about_eyebrow').notNull(),
   aboutHeading: text('about_heading').notNull(),
   aboutBlocks: text('about_blocks', { mode: 'json' }).$type<AboutBlock[]>().notNull(),
   philosophyQuote: text('philosophy_quote').notNull(),
+  contactEyebrow: text('contact_eyebrow').notNull(),
   contactHeading: text('contact_heading').notNull(),
+  contactSubheading: text('contact_subheading').notNull(),
   // `media` is declared ~160 lines below. Safe: drizzle resolves the
   // `references()` callback lazily, so this is not a TDZ read.
   ogImageId: text('og_image_id').references(() => media.id, {
     onDelete: 'restrict',
   }),
   localTimeZone: text('local_time_zone').notNull(),
+  footerNote: text('footer_note').notNull(),
   createdAt: integer('created_at', { mode: 'timestamp_ms' })
     .notNull()
     .$defaultFn(() => new Date()),

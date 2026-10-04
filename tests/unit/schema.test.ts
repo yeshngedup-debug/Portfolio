@@ -46,13 +46,20 @@ const expectedColumns: Record<TableName, string[]> = {
     'ip',
     'createdAt',
   ],
-  // Every column name below is traceable to a named consumer in the plan:
-  //   plan:370  seed fields       plan:691  localTimeZone (footer clock)
-  //   plan:726  hero fields       plan:901  aboutHeading + aboutBlocks
-  // Section headings are structural — the live page carries
-  // #services-heading, #works-heading, #skills-heading and #about-heading
-  // elements, so their copy has to come from somewhere. Nothing is listed
-  // here on the strength of "it seemed reasonable".
+  // Provenance for every name below. Two sources, and it matters that both
+  // were consulted — an earlier round deleted columns by grepping the plan
+  // for identifiers, which cannot see prose like spec §4's "section
+  // eyebrows/headings ... footer note", and wrongly removed 7 columns.
+  //
+  //   plan:370  seed fields        plan:691  localTimeZone (footer clock)
+  //   plan:726  hero fields        plan:901  aboutHeading + aboutBlocks
+  //   plan:761  Section's `eyebrow?` prop -> the five eyebrow columns
+  //   spec §4    "section eyebrows/headings", contact copy, footer note
+  //
+  // Headings are structural: the live page carries #services-heading,
+  // #works-heading, #about-heading and #contact-heading elements, so their
+  // copy must come from settings. Note the absence of skillsHeading — the
+  // live page has no skills-heading element at all.
   siteSettings: [
     'id',
     'siteTitle',
@@ -63,15 +70,21 @@ const expectedColumns: Record<TableName, string[]> = {
     'heroCtaLabel',
     'availabilityLabel',
     'availabilityHref',
+    'servicesEyebrow',
     'servicesHeading',
+    'worksEyebrow',
     'worksHeading',
-    'skillsHeading',
+    'skillsEyebrow',
+    'aboutEyebrow',
     'aboutHeading',
     'aboutBlocks',
     'philosophyQuote',
+    'contactEyebrow',
     'contactHeading',
+    'contactSubheading',
     'ogImageId',
     'localTimeZone',
+    'footerNote',
     'createdAt',
     'updatedAt',
   ],
@@ -275,6 +288,7 @@ describe('schema', () => {
   it('JSON columns are json-mode text that parse driver strings', () => {
     const jsonColumns: [TableName, string][] = [
       ['siteSettings', 'aboutBlocks'],
+      ['siteSettings', 'heroRoleLines'],
       ['services', 'tags'],
       ['projects', 'stack'],
       ['projects', 'links'],
