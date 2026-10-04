@@ -1,0 +1,288 @@
+import type { AnySQLiteColumn } from 'drizzle-orm/sqlite-core'
+import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
+
+/**
+ * JSON payload types for the `text(name, { mode: 'json' })` columns.
+ * Exported so the content layer and admin forms read real types
+ * (not `unknown`) from `$inferSelect` rows.
+ */
+export interface AboutBlock {
+  /** A paragraph of copy, or a subheading nested between paragraphs. */
+  type: 'paragraph' | 'subheading'
+  text: string
+}
+
+/** An outbound link on a project detail page (e.g. live site, repo). */
+export interface ProjectLink {
+  label: string
+  url: string
+}
+
+export const users = sqliteTable('users', {
+  id: text('id').primaryKey(),
+  email: text('email').notNull().unique(),
+  /** argon2id hash — the plaintext password never touches the database. */
+  passwordHash: text('password_hash').notNull(),
+  role: text('role', { enum: ['owner', 'editor'] }).notNull().default('editor'),
+  createdAt: integer('created_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date())
+    .$onUpdate(() => new Date()),
+})
+
+export const sessions = sqliteTable('sessions', {
+  id: text('id').primaryKey(),
+  userId: text('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  /** sha256 hex of the 32-byte session token — the token itself is never stored. */
+  tokenHash: text('token_hash').notNull(),
+  expiresAt: integer('expires_at', { mode: 'timestamp_ms' }).notNull(),
+  userAgent: text('user_agent'),
+  ip: text('ip'),
+  createdAt: integer('created_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date()),
+})
+
+/**
+ * Singleton row (`id = 'main'`) holding every section's copy:
+ * hero, section eyebrows/headings, about blocks + philosophy quote,
+ * contact copy, site-wide SEO, footer note, and the local time zone
+ * used by the footer clock.
+ */
+export const siteSettings = sqliteTable('site_settings', {
+  id: text('id').primaryKey(),
+  heroName: text('hero_name').notNull(),
+  heroRoleLine1: text('hero_role_line_1').notNull(),
+  heroRoleLine2: text('hero_role_line_2').notNull(),
+  heroRoleLine3: text('hero_role_line_3').notNull(),
+  heroBio: text('hero_bio').notNull(),
+  heroCta: text('hero_cta').notNull(),
+  heroAvailability: text('hero_availability').notNull(),
+  heroImageId: text('hero_image_id').references(() => media.id, {
+    onDelete: 'restrict',
+  }),
+  servicesEyebrow: text('services_eyebrow').notNull(),
+  servicesHeading: text('services_heading').notNull(),
+  worksEyebrow: text('works_eyebrow').notNull(),
+  worksHeading: text('works_heading').notNull(),
+  skillsEyebrow: text('skills_eyebrow').notNull(),
+  skillsHeading: text('skills_heading').notNull(),
+  aboutEyebrow: text('about_eyebrow').notNull(),
+  aboutHeading: text('about_heading').notNull(),
+  aboutBlocks: text('about_blocks', { mode: 'json' }).$type<AboutBlock[]>().notNull(),
+  philosophyQuote: text('philosophy_quote').notNull(),
+  contactEyebrow: text('contact_eyebrow').notNull(),
+  contactHeading: text('contact_heading').notNull(),
+  contactSubheading: text('contact_subheading').notNull(),
+  seoTitle: text('seo_title').notNull(),
+  seoDescription: text('seo_description').notNull(),
+  ogImageId: text('og_image_id').references(() => media.id, {
+    onDelete: 'restrict',
+  }),
+  localTimeZone: text('local_time_zone').notNull(),
+  footerNote: text('footer_note').notNull(),
+  createdAt: integer('created_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date())
+    .$onUpdate(() => new Date()),
+})
+
+export const services = sqliteTable('services', {
+  id: text('id').primaryKey(),
+  /** Card index label, e.g. `01` / `02` / `03`. */
+  indexLabel: text('index_label').notNull(),
+  title: text('title').notNull(),
+  description: text('description').notNull(),
+  tags: text('tags', { mode: 'json' }).$type<string[]>().notNull(),
+  imageId: text('image_id').references(() => media.id, { onDelete: 'restrict' }),
+  sortOrder: integer('sort_order').notNull(),
+  visible: integer('visible', { mode: 'boolean' }).notNull().default(true),
+  createdAt: integer('created_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date())
+    .$onUpdate(() => new Date()),
+})
+
+export const projects = sqliteTable('projects', {
+  id: text('id').primaryKey(),
+  slug: text('slug').notNull().unique(),
+  title: text('title').notNull(),
+  category: text('category').notNull(),
+  year: integer('year').notNull(),
+  /**
+   * Display badge only — NOT visibility. `live` renders the year,
+   * `coming_soon` renders the "Coming Soon" pill. Visibility is
+   * controlled exclusively by `publishedAt`.
+   */
+  status: text('status', { enum: ['live', 'coming_soon'] })
+    .notNull()
+    .default('live'),
+  summary: text('summary').notNull(),
+  /** Markdown body, rendered with raw HTML disabled. */
+  body: text('body').notNull(),
+  coverImageId: text('cover_image_id').references(() => media.id, {
+    onDelete: 'restrict',
+  }),
+  galleryImageIds: text('gallery_image_ids', { mode: 'json' })
+    .$type<string[]>()
+    .notNull()
+    .$defaultFn(() => []),
+  stack: text('stack', { mode: 'json' })
+    .$type<string[]>()
+    .notNull()
+    .$defaultFn(() => []),
+  links: text('links', { mode: 'json' })
+    .$type<ProjectLink[]>()
+    .notNull()
+    .$defaultFn(() => []),
+  featured: integer('featured', { mode: 'boolean' }).notNull().default(false),
+  sortOrder: integer('sort_order').notNull(),
+  /**
+   * The ONLY visibility control: null = draft (previewable via
+   * `?preview=1`), non-null = published. Independent of `status`.
+   */
+  publishedAt: integer('published_at', { mode: 'timestamp_ms' }),
+  /** Per-project SEO overrides; null falls back to siteSettings. */
+  seoTitle: text('seo_title'),
+  seoDescription: text('seo_description'),
+  ogImageId: text('og_image_id').references(() => media.id, {
+    onDelete: 'restrict',
+  }),
+  createdAt: integer('created_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date())
+    .$onUpdate(() => new Date()),
+})
+
+export const skillGroups = sqliteTable('skill_groups', {
+  id: text('id').primaryKey(),
+  /** Group heading, e.g. "Languages" / "Databases" / "Tools & Other". */
+  title: text('title').notNull(),
+  sortOrder: integer('sort_order').notNull(),
+  createdAt: integer('created_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date())
+    .$onUpdate(() => new Date()),
+})
+
+export const skills = sqliteTable('skills', {
+  id: text('id').primaryKey(),
+  /** Deleting a group deletes its skills. */
+  groupId: text('group_id')
+    .notNull()
+    .references(() => skillGroups.id, { onDelete: 'cascade' }),
+  name: text('name').notNull(),
+  sortOrder: integer('sort_order').notNull(),
+  createdAt: integer('created_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date())
+    .$onUpdate(() => new Date()),
+})
+
+export const socialLinks = sqliteTable('social_links', {
+  id: text('id').primaryKey(),
+  platform: text('platform').notNull(),
+  label: text('label').notNull(),
+  url: text('url').notNull(),
+  iconKey: text('icon_key').notNull(),
+  sortOrder: integer('sort_order').notNull(),
+  visible: integer('visible', { mode: 'boolean' }).notNull().default(true),
+  createdAt: integer('created_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date())
+    .$onUpdate(() => new Date()),
+})
+
+/**
+ * R2 media library. One row per stored object: the original upload
+ * plus one row per generated variant, variants linked through
+ * `parentId` (null on the original, set on each variant).
+ */
+export const media = sqliteTable('media', {
+  id: text('id').primaryKey(),
+  /** R2 object key — unique per stored object. */
+  key: text('key').notNull().unique(),
+  url: text('url').notNull(),
+  mime: text('mime').notNull(),
+  width: integer('width').notNull(),
+  height: integer('height').notNull(),
+  /** File size in bytes. */
+  bytes: integer('bytes').notNull(),
+  alt: text('alt').notNull(),
+  blurDataUrl: text('blur_data_url').notNull(),
+  /**
+   * Self-reference: null on a parent asset, the parent's id on each
+   * generated variant. Per spec §4 this FK cascades — deleting a
+   * parent asset removes its variants. It can never cascade away
+   * the parent itself: the FK lives on the variant row, so only
+   * the variants are cascade-deleted. Orphaned variant rows from
+   * partial uploads (§9) are swept, since SQLite FKs are
+   * unenforced unless the client opts in.
+   */
+  parentId: text('parent_id').references((): AnySQLiteColumn => media.id, {
+    onDelete: 'cascade',
+  }),
+  uploadedBy: text('uploaded_by')
+    .notNull()
+    .references(() => users.id),
+  createdAt: integer('created_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date())
+    .$onUpdate(() => new Date()),
+})
+
+export const contactMessages = sqliteTable('contact_messages', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  email: text('email').notNull(),
+  message: text('message').notNull(),
+  status: text('status', { enum: ['new', 'read', 'archived'] })
+    .notNull()
+    .default('new'),
+  readAt: integer('read_at', { mode: 'timestamp_ms' }),
+  createdAt: integer('created_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date())
+    .$onUpdate(() => new Date()),
+})
+
+/**
+ * Shared throttling store — the login and contact-form limiters
+ * both key off `key` (e.g. `login:<email>:<ip>`, `contact:<ip>`)
+ * rather than duplicating the implementation.
+ */
+export const rateLimits = sqliteTable('rate_limits', {
+  id: text('id').primaryKey(),
+  key: text('key').notNull().unique(),
+  count: integer('count').notNull(),
+  windowStart: integer('window_start', { mode: 'timestamp_ms' }).notNull(),
+})
