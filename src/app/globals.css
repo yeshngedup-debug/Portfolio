@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/**
+ * Design tokens recovered verbatim from the compiled stylesheet of
+ * the lost source: public/_next/static/css/main-styles.css.
+ *
+ * Do not "improve" these values — the fidelity gate (Task 20)
+ * diffs the rebuilt site against the live site, and the compiled
+ * stylesheet wins every argument.
+ */
+@theme {
+  /* Brand palette — verbatim from the compiled :root block.
+     Guardsman Red, Madder, Aesthetic White, Pale Powder,
+     Aurora Black, Rich Black. */
+  --color-background: #2E2E30;
+  --color-foreground: #fffbf2;
+  --color-primary: #c10206;
+  --color-primary-strong: #a50113;
+  --color-secondary-50: #dfe2db;
+  --color-secondary-75: #dfe2db;
+  --color-secondary-100: #fffbf2;
+  --color-secondary-200: #dfe2db;
+  --color-secondary-300: #fffbf2;
+  --color-secondary-400: #fffbf2;
+  --color-accent-200: #fffbf2;
+  --color-accent-400: #dfe2db;
+  --color-accent-500: #dfe2db;
+  --color-accent-600: #a50113;
+  --color-error: #a50113;
+  --color-text-bg: #fffbf2;
+  --color-ad1a1a: #c10206;
+
+  /* Font stacks — verbatim from the compiled variable classes.
+     The original theme chained --font-mono to the self-hosted
+     montrealMono stack (see the preflight mono rule in the
+     compiled stylesheet), so font-mono and font-montreal-mono
+     resolve identically, exactly as on the live site. */
+  --font-geist-sans: "GeistSans", "GeistSans Fallback";
+  --font-geist-mono: "GeistMono", ui-monospace, SFMono-Regular,
+    Roboto Mono, Menlo, Monaco, Liberation Mono, DejaVu Sans Mono,
+    Courier New, monospace;
+  --font-montreal: "montreal", "montreal Fallback";
+  --font-montreal-mono: "montrealMono", "montrealMono Fallback";
+  --font-mono: var(--font-montreal-mono);
+
+  /* Animation tokens — verbatim from the compiled :root block */
+  --animate-dot: dot 2.5s linear infinite;
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* Font faces — verbatim from the compiled stylesheet, every src       */
+/* repointed from /_next/static/media/ to the self-hosted /fonts/.     */
+/* ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: GeistSans;
+  src: url(/fonts/geist-sans-variable.woff2) format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: GeistSans Fallback;
+  src: local("Arial");
+  ascent-override: 85.83%;
+  descent-override: 20.53%;
+  line-gap-override: 9.33%;
+  size-adjust: 107.19%;
+}
+@font-face {
+  font-family: GeistMono;
+  src: url(/fonts/geist-mono-variable.woff2) format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: montreal;
+  src: url(/fonts/montreal-variable.woff2) format("woff2");
+  font-display: swap;
+  font-weight: 200 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: montreal Fallback;
+  src: local("Arial");
+  ascent-override: 72.86%;
+  descent-override: 18.4%;
+  line-gap-override: 0%;
+  size-adjust: 131.49%;
+}
+@font-face {
+  font-family: montrealMono;
+  src: url(/fonts/montreal-mono-400.woff2) format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: montrealMono;
+  src: url(/fonts/montreal-mono-500.woff2) format("woff2");
+  font-display: swap;
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: montrealMono Fallback;
+  src: local("Arial");
+  ascent-override: 72.86%;
+  descent-override: 18.4%;
+  line-gap-override: 0%;
+  size-adjust: 131.49%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base layer — transcribed from the hand-written overrides at the     */
+/* tail of the compiled stylesheet. Left unlayered so these rules      */
+/* keep winning over Tailwind utilities, as they do in the build.      */
+/* ------------------------------------------------------------------ */
+
+a:focus,
+button:focus,
+input:focus,
+textarea:focus,
+select:focus,
+[tabindex]:focus {
+  outline: none;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #dfe2db;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #2E2E30;
+}
+.skip-link {
+  position: fixed;
+  left: -999px;
+  top: 0;
+  z-index: 99999;
+  padding: 0.75rem 1rem;
+  background: #fffbf2;
+  color: #2E2E30;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0;
+}
+.skip-link:focus-visible {
+  left: 0;
+}
+#Services .section-padding {
+  background-image: radial-gradient(
+    1100px 420px at 50% 0%,
+    rgba(0, 0, 0, 0.045),
+    transparent 62%
+  );
+  background-color: #000000;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+#Works .section-padding {
+  background-image: radial-gradient(
+    1100px 420px at 50% 0%,
+    rgba(0, 0, 0, 0.055),
+    transparent 62%
+  );
+  background-color: #000000;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+#About .section-padding {
+  background-image: radial-gradient(
+    1100px 420px at 50% 0%,
+    rgba(0, 0, 0, 0.04),
+    transparent 62%
+  );
+  background-color: #000000;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@keyframes pulse-subtle {
+  0%,
+  to {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+@keyframes dot {
+  0%,
+  to {
+    opacity: 1;
+  }
+  33% {
+    opacity: 0;
+  }
+  66% {
+    opacity: 0;
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes revealFromTop {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    scale: 1.3;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    scale: 1;
+  }
+}

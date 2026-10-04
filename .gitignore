@@ -16,3 +16,24 @@ reference-site/
 
 # Isolated feature worktrees
 .worktrees/
+
+# SDD scratch (plans, briefs, reports)
+.superpowers/
+
+# Local environment
+.env
+.env.local
+.env*.local
+
+# Next.js build output
+.next
+
+# Local SQLite database
+dev.db
+
+# Media uploads (local driver writes here)
+public/uploads
+
+# Test artifacts
+test-results
+playwright-report
