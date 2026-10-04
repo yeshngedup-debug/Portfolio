@@ -1851,9 +1851,9 @@ html {
   --color-primary-strong: #a50113;
   --color-secondary-100: #fffbf2;
   --color-secondary-200: #dfe2db;
-  --color-secondary-300: #fffbf2;
-  --color-secondary-400: #fffbf2;
-  --color-secondary-50: #dfe2db;
+  --color-secondary-300: #dfe2db;
+  --color-secondary-400: #c10206;
+  --color-secondary-50: #fffbf2;
   --color-secondary-75: #dfe2db;
   --color-accent-200: #fffbf2;
   --color-text-bg: #fffbf2;
@@ -2584,7 +2584,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #dfe2db;
+  outline: 2px solid #fffbf2;
   outline-offset: 3px;
   box-shadow: 0 0 0 2px #2E2E30;
 }
@@ -2601,6 +2601,17 @@ select:focus-visible,
 }
 .skip-link:focus-visible {
   left: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 /* ===== custom: hide header nav on phones, use floating hamburger only (added) ===== */
 @media (max-width: 767px) {
@@ -2723,7 +2734,7 @@ section.mb-\[-100svh\] {
     ></script>
     <meta name="next-size-adjust" content="" />
     <meta name="theme-color" content="#2E2E30" />
-    <link rel="canonical" href="https://portfolio-vryd.onrender.com/" />
+    <link rel="canonical" href="https://yesheyngedup.com/" />
     <link rel="sitemap" href="/sitemap.xml" />
     <title>Yeshey Ngedup - Backend & Database Developer</title>
     <meta
@@ -2749,8 +2760,46 @@ section.mb-\[-100svh\] {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Yeshey Ngedup Portfolio" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yesheyngedup.com/" />
+    <meta property="og:image" content="https://yesheyngedup.com/assets/images/og-image.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@yeshey_ngedup" />
+    <meta name="twitter:image" content="https://yesheyngedup.com/assets/images/og-image.webp" />
+    <link rel="alternate" hreflang="en" href="https://yesheyngedup.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://yesheyngedup.com/" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Yeshey Ngedup",
+  "url": "https://yesheyngedup.com/",
+  "sameAs": [
+    "https://github.com/yeshey-ngedup",
+    "https://www.linkedin.com/in/yeshey-ngedup/",
+    "https://www.instagram.com/yeshey.ngedup/"
+  ],
+  "jobTitle": "Backend & Database Developer",
+  "description": "Backend projects, database design, 2D assets, and animation.",
+  "image": "https://yesheyngedup.com/assets/images/og-image.webp",
+  "worksFor": { "@type": "Organization", "name": "Freelance" }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "url": "https://yesheyngedup.com/",
+  "name": "Yeshey Ngedup Portfolio",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://yesheyngedup.com/?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
     <meta
       name="twitter:title"
       content="Yeshey Ngedup - Backend & Database Developer"
@@ -2806,6 +2855,7 @@ section.mb-\[-100svh\] {
           >
         </div>
         <nav
+          aria-label="Main navigation"
           class="col-span-4 flex justify-end text-[length:var(--text-base)] md:text-[length:var(--text-base-small)] 2xl:text-[length:var(--text-base)]"
         >
           <ul
@@ -2887,6 +2937,15 @@ section.mb-\[-100svh\] {
         </nav>
       </div>
     </header>
+<div id="mobile-nav" class="fixed inset-0 z-[999999] bg-black/90 flex flex-col items-center justify-center gap-8 hidden" aria-hidden="true">
+  <nav aria-label="Mobile navigation">
+    <a href="#Services" class="text-white hover:text-red-400">Services</a>
+    <a href="#Works" class="text-white hover:text-red-400">Works</a>
+    <a href="#About" class="text-white hover:text-red-400">About</a>
+    <a href="#Contact" class="text-white hover:text-red-400">Contact</a>
+  </nav>
+  <button id="close-nav" class="absolute top-6 right-6 text-white text-3xl" aria-label="Close menu">×</button>
+</div>
     <a href="#main" class="skip-link">Skip to main content</a>
     <section class="mb-[-100svh] py-0 p-[var(--space-lg)] md:p-[var(--space-xl)]">
       <div class="section-padding-equal sticky top-0 flex h-svh items-center md:items-end">
@@ -3105,18 +3164,18 @@ section.mb-\[-100svh\] {
                           class="inline-block pr-2"
                           style="opacity: 0; transform: translateY(100%)"
                           >animation.</span
-                        ></span                          ><span
-                            class="relative z-20 block overflow-hidden transition-all"
-                            ><span
-                              class="block after:absolute after:left-0 after:block after:translate-y-0 after:transition-all after:duration-500 after:ease-[cubic-bezier(0.77,0,0.175,1)] after:content-[attr(data-after)] sm:group-hover:after:-translate-y-full"
-                              data-after="CONTACT ↗"
-                              ><span
-                                class="flex transition-all duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] sm:group-hover:-translate-y-full"
-                                >CONTACT ↗</span
-                              ></span
-                            ></span
-                          >
-                        </button></a
+                        ></span
+                        <a
+                          href="#Contact"
+                          class="group relative inline-flex items-center overflow-hidden rounded-xl bg-[var(--color-accent-200)] px-6 py-3 font-semibold tracking-wide text-[length:var(--text--small)] text-black hover:bg-white active:scale-[0.98] active:shadow-inner transition-all duration-100"
+                        >
+                          <span class="relative z-10 flex items-center gap-2">
+                            CONTACT
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                              <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                          </span>
+                        </a>
                       >
                     </div>
                   </div>
@@ -3136,6 +3195,8 @@ section.mb-\[-100svh\] {
                     width="1536"
                     height="2040"
                     decoding="async"
+                    loading="eager"
+                    fetchpriority="high"
                     data-nimg="1"
                     class="h-full w-full object-cover object-center grayscale"
                     style="color: transparent"
@@ -3188,11 +3249,13 @@ section.mb-\[-100svh\] {
       <div class="h-svh"></div>
     </section>
     <div id="main" role="main" class="relative z-[10] min-h-screen w-full overflow-x-clip">
-      <section id="Services">
+      <section id="Services" aria-labelledby="services-heading">
         <div class="relative">
           <button
-            class="fixed top-9 right-8 z-[99999999] p-3 bg-[var(--color-accent-400)] rounded-full shadow-lg"
-            style="cursor: pointer; opacity: 0; transform: scale(0)"
+            class="fixed top-9 right-8 z-[99999999] p-3 bg-[var(--color-accent-400)] rounded-full shadow-lg md:hidden"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
           >
             <svg width="35" height="35" viewBox="0 0 35 35">
               <line
@@ -3226,6 +3289,7 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                 class="relative flex w-full flex-col gap-y-[var(--space-lg)] md:gap-y-[var(--space-2xl)] p-[var(--space-lg)] md:p-[var(--space-xl)]"
             >
               <h2
+                id="services-heading"
                 class="cs2:text-[length:var(--text-h1)] section-heading col-span-6 max-w-[18ch] text-accent-400"
               >
                 <div class="overflow-hidden">
@@ -3561,12 +3625,12 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
           </section>
         </div>
       </section>
-      <section id="Works">
+      <section id="Works" aria-labelledby="works-heading">
         <div class="section-padding bg-[var(--color-secondary-400)] p-[var(--space-lg)] md:p-[var(--space-xl)]">
           <div
             class="flex flex-col gap-y-[var(--space-lg)] md:gap-y-[var(--space-2xl)] p-[var(--space-lg)] md:p-[var(--space-xl)]"
           >
-            <h2 class="section-heading relative text-[var(--color-accent-400)]">
+            <h2 id="works-heading" class="section-heading relative text-[var(--color-accent-400)]">
               <div class="overflow-hidden">
                 <span class="" style="opacity: 0"
                   ><span
@@ -3744,12 +3808,13 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                   href="#"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="View LHAKGAY project details"
                   ><div
                     class="custom-cursor-area relative mt-5 flex aspect-[16/9] items-center justify-center overflow-clip rounded-md bg-[var(--color-secondary-300)] p-[var(--space-md)] sm:p-[var(--space-lg)] xl:p-[var(--space-2xl)]"
                   >
                     <img
                       src="/assets/images/logo.webp"
-                      alt="Screenshot of the project"
+                      alt="LHAKGAY web platform dashboard showing project management interface"
                       loading="eager"
                       fetchpriority="high"
                       class="absolute h-full w-full object-cover object-center transition-opacity duration-700 ease-in-out"
@@ -3774,7 +3839,7 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                     >
                       <span class="tag">Development</span
                       ><span
-                        class="tag border-[var(--color-secondary-50)] bg-[var(--color-secondary-50)] text-[var(--color-secondary-400)]"
+                        class="tag border-[var(--color-primary)] bg-transparent text-[var(--color-primary)]"
                         >2025</span
                       >
                     </div>
@@ -3786,12 +3851,13 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                   href="#"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="View RIGPEL project details"
                   ><div
                     class="custom-cursor-area relative mt-5 flex aspect-[16/9] items-center justify-center overflow-clip rounded-md bg-[var(--color-secondary-300)] p-[var(--space-md)] sm:p-[var(--space-lg)] xl:p-[var(--space-2xl)]"
                   >
                     <img
                       src="/assets/images/logo.webp"
-                      alt="Screenshot of the project"
+                      alt="RIGPEL web platform interface showing database management tools"
                       loading="lazy"
                       class="absolute h-full w-full object-cover object-center transition-opacity duration-700 ease-in-out"
                     />
@@ -3815,7 +3881,7 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                     >
                       <span class="tag">Development</span
                       ><span
-                        class="tag border-[var(--color-secondary-50)] bg-[var(--color-secondary-50)] text-[var(--color-secondary-400)]"
+                        class="tag border-[var(--color-primary)] bg-transparent text-[var(--color-primary)]"
                         >2025</span
                       >
                     </div>
@@ -3827,12 +3893,13 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                   href="#"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Project 03 - Coming Soon"
                   ><div
                     class="custom-cursor-area relative mt-5 flex aspect-[16/9] items-center justify-center overflow-clip rounded-md bg-[var(--color-secondary-300)] p-[var(--space-md)] sm:p-[var(--space-lg)] xl:p-[var(--space-2xl)]"
                   >
                     <img
                       src="/assets/images/logo.webp"
-                      alt="Screenshot of the project"
+                      alt="Project 03 - Coming Soon placeholder"
                       loading="lazy"
                       class="absolute h-full w-full object-cover object-center transition-opacity duration-700 ease-in-out"
                     />
@@ -3856,7 +3923,7 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                     >
                       <span class="tag">Development</span
                       ><span
-                        class="tag border-[var(--color-secondary-50)] bg-[var(--color-secondary-50)] text-[var(--color-secondary-400)]"
+                        class="tag border-[var(--color-primary)] bg-transparent text-[var(--color-primary)]"
                         >2025</span
                       >
                     </div>
@@ -3868,12 +3935,13 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                   href="#"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Project 04 - Coming Soon"
                   ><div
                     class="custom-cursor-area relative mt-5 flex aspect-[16/9] items-center justify-center overflow-clip rounded-md bg-[var(--color-secondary-300)] p-[var(--space-md)] sm:p-[var(--space-lg)] xl:p-[var(--space-2xl)]"
                   >
                     <img
                       src="/assets/images/logo.webp"
-                      alt="Screenshot of the project"
+                      alt="Project 04 - Coming Soon placeholder"
                       loading="lazy"
                       class="absolute h-full w-full object-cover object-center transition-opacity duration-700 ease-in-out"
                     />
@@ -3897,7 +3965,7 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                     >
                       <span class="tag">Development</span
                       ><span
-                        class="tag border-[var(--color-secondary-50)] bg-[var(--color-secondary-50)] text-[var(--color-secondary-400)]"
+                        class="tag border-[var(--color-primary)] bg-transparent text-[var(--color-primary)]"
                         >2025</span
                       >
                     </div>
@@ -3909,12 +3977,13 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                   href="#"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Project 05 - Coming Soon"
                   ><div
                     class="custom-cursor-area relative mt-5 flex aspect-[16/9] items-center justify-center overflow-clip rounded-md bg-[var(--color-secondary-300)] p-[var(--space-md)] sm:p-[var(--space-lg)] xl:p-[var(--space-2xl)]"
                   >
                     <img
                       src="/assets/images/logo.webp"
-                      alt="Screenshot of the project"
+                      alt="Project 05 - Coming Soon placeholder"
                       loading="lazy"
                       class="absolute h-full w-full object-cover object-center transition-opacity duration-700 ease-in-out"
                     />
@@ -3938,7 +4007,7 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                     >
                       <span class="tag">Development</span
                       ><span
-                        class="tag border-[var(--color-secondary-50)] bg-[var(--color-secondary-50)] text-[var(--color-secondary-400)]"
+                        class="tag border-[var(--color-primary)] bg-transparent text-[var(--color-primary)]"
                         >2025</span
                       >
                     </div>
@@ -3949,15 +4018,13 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
           </div>
         </div>
       </section>
-      <section id="About" class="mt-[-2vh]">
+      <section id="About" aria-labelledby="about-heading" class="mt-[-2vh]">
         <div class="z-[999999] relative">
           <div
             class="section-padding sm:pb-[10em] pb-[5em] flex flex-col gap-y-[var(--space-lg)] rounded-b-3xl bg-[var(--color-secondary-400)] lg:gap-y-[var(--space-2xl)] md:pt-[15vh] p-[var(--space-lg)] md:p-[var(--space-xl)]"
           >
             <div class="custom-grid p-[var(--space-lg)] md:p-[var(--space-xl)]">
-              <h2
-                class="section-heading cs5:text-[length:var(--text-h1-display)] text-[length:var(--text-menu)] relative z-30 flex w-full flex-col col-span-full leading-none text-[var(--color-accent-400)] mix-blend-exclusion lg:col-span-8 lg:col-end-7 mt-[1em] mb-[1em] order-2 md:order-1"
-              ><span><div class="overflow-hidden"><span class="" style="opacity: 0"><span class="inline-block" style="opacity: 0; transform: translateY(100%)">B</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">A</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">C</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">K</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">E</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">N</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">D</span></span></div></span><span><div class="overflow-hidden"><span class="" style="opacity: 0"><span class="inline-block" style="opacity: 0; transform: translateY(100%)">D</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">A</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">T</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">A</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">B</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">A</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">S</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">E</span></span></div></span><span><div class="overflow-hidden"><span class="" style="opacity: 0"><span class="inline-block" style="opacity: 0; transform: translateY(100%)">C</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">R</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">E</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">A</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">T</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">O</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">R</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">/</span></span></div></span></h2>
+              <h2 id="about-heading" class="section-heading cs5:text-[length:var(--text-h1-display)] text-[length:var(--text-menu)] relative z-30 flex w-full flex-col col-span-full leading-none text-[var(--color-accent-400)] mix-blend-exclusion lg:col-span-8 lg:col-end-7 mt-[1em] mb-[1em] order-2 md:order-1"><span><div class="overflow-hidden"><span class="" style="opacity: 0"><span class="inline-block" style="opacity: 0; transform: translateY(100%)">B</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">A</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">C</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">K</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">E</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">N</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">D</span></span></div></span><span><div class="overflow-hidden"><span class="" style="opacity: 0"><span class="inline-block" style="opacity: 0; transform: translateY(100%)">D</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">A</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">T</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">A</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">B</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">A</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">S</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">E</span></span></div></span><span><div class="overflow-hidden"><span class="" style="opacity: 0"><span class="inline-block" style="opacity: 0; transform: translateY(100%)">C</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">R</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">E</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">A</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">T</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">O</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">R</span><span class="inline-block" style="opacity: 0; transform: translateY(100%)">/</span></span></div></span></h2>
               <div
                 class="relative z-0 lg:col-span-6 col-span-full flex w-full items-center overflow-clip rounded-md md:items-end order-1 md:order-2"
               >
@@ -4189,6 +4256,7 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                   width="1536"
                   height="1536"
                   decoding="async"
+                  loading="lazy"
                   data-nimg="1"
                   class="h-full w-full object-cover object-center"
                   style="color: transparent"
@@ -4674,59 +4742,70 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
           </h2>
           <section
             id="Contact"
+            aria-labelledby="contact-heading"
             class="sm:w-[36rem] w-[100%] mx-auto my-10 px-6 sm:px-10 xl:px-14 py-12 rounded-2xl backdrop-blur-xl bg-[rgba(209,209,199,0.05)] border border-[rgba(255,255,255,0.1)] shadow-[0_4px_30px_rgba(0,0,0,0.1)]"
           >
-            <h2
-              class="text-center text-[length:var(--text-h4)] font-medium mb-8 text-[var(--color-accent-200)] tracking-tight"
-            >
+            <h2 id="contact-heading" class="text-center text-[length:var(--text-h4)] font-medium mb-8 text-[var(--color-accent-200)] tracking-tight">
               Have a project in mind?<!-- -->
             </h2>
-            <form novalidate="" class="space-y-4 gform" method="POST">
+            <form novalidate="" class="space-y-4 gform" method="POST" action="https://formspree.io/f/your-form-id" id="contact-form">
               <input
                 type="text"
                 style="display: none"
                 tabindex="-1"
                 autocomplete="off"
                 name="hp"
+                aria-hidden="true"
               />
               <div>
+                <label for="contact-name" class="sr-only">Your name</label>
                 <input
                   type="text"
+                  id="contact-name"
                   placeholder="Your name"
-                  aria-label="Your name"
                   class="w-full placeholder:font-[400] font-normal text-[length:var(--text-base)] rounded-xl px-4 py-3 bg-white/5 border border-white/10 text-[var(--color-text-bg)] placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 transition"
                   name="name"
                   value=""
+                  required
+                  aria-describedby="name-error"
                 />
                 <p
+                  id="name-error"
                   class="text-red-400 text-sm mt-1 h-5 transition-all duration-300 opacity-0 invisible"
                 ></p>
               </div>
               <div class="relative">
+                <label for="contact-email" class="sr-only">Your email address</label>
                 <input
                   type="email"
+                  id="contact-email"
                   placeholder="Your email address"
-                  aria-label="Your email address"
                   class="w-full placeholder:font-[400] text-[length:var(--text-base)] font-normal rounded-xl px-4 py-3 bg-white/5 border border-white/10 text-[var(--color-text-bg)] placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 transition"
                   name="email"
                   value=""
+                  required
+                  aria-describedby="email-error"
                 />
                 <p
+                  id="email-error"
                   class="text-red-400 text-sm mt-1 transition-all duration-300 opacity-0 invisible"
                 >
-                  Placeholder
+                  Please enter a valid email address
                 </p>
               </div>
               <div>
+                <label for="contact-message" class="sr-only">Tell me about your business or project</label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   placeholder="Tell me about your business or project"
-                  aria-label="Tell me about your business or project"
                   rows="5"
                   required=""
                   class="w-full placeholder:font-[400] font-normal rounded-xl px-4 py-3 bg-white/5 border border-white/10 text-[var(--color-text-bg)] placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 transition resize-none"
+                  aria-describedby="message-error"
                 ></textarea>
                 <p
+                  id="message-error"
                   class="text-red-400 text-sm mt-1 h-5 transition-all duration-300 opacity-0 invisible"
                 ></p>
               </div>
@@ -4736,7 +4815,81 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
               >
                 Send via email
               </button>
-            </form><p class="text-[--color-accent-400] text-center">Your email client should open shortly. Looking forward to hearing from you!</p>
+            </form>
+<div id="form-status" class="hidden mt-4 text-center" aria-live="polite"></div>
+<p class="text-[--color-accent-400] text-center">Your email client should open shortly. Looking forward to hearing from you!</p>
+<script>
+document.getElementById('contact-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button[type=submit]');
+  const status = document.getElementById('form-status');
+  
+  const name = form.name.value.trim();
+  const email = form.email.value.trim();
+  const message = form.message.value.trim();
+  let hasError = false;
+  
+  // Clear previous errors
+  ['name-error', 'email-error', 'message-error'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = ''; el.classList.add('opacity-0', 'invisible'); }
+  });
+  
+  if (!name) {
+    const el = document.getElementById('name-error');
+    if (el) { el.textContent = 'Name is required'; el.classList.remove('opacity-0', 'invisible'); }
+    hasError = true;
+  }
+  if (!email || !email.includes('@')) {
+    const el = document.getElementById('email-error');
+    if (el) { el.textContent = 'Valid email is required'; el.classList.remove('opacity-0', 'invisible'); }
+    hasError = true;
+  }
+  if (!message) {
+    const el = document.getElementById('message-error');
+    if (el) { el.textContent = 'Message is required'; el.classList.remove('opacity-0', 'invisible'); }
+    hasError = true;
+  }
+  
+  if (hasError) {
+    // Focus first invalid field
+    const firstInvalid = form.querySelector('[aria-describedby]:invalid, [aria-describedby]:not(:valid)');
+    if (firstInvalid) firstInvalid.focus();
+    status.textContent = 'Please fill all fields correctly.';
+    status.className = 'text-red-400 text-center mt-4';
+    status.hidden = false;
+    return;
+  }
+  
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  status.hidden = true;
+  
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      status.textContent = 'Message sent! I\'ll get back to you soon.';
+      status.className = 'text-green-400 text-center mt-4';
+      form.reset();
+    } else {
+      throw new Error('Form submission failed');
+    }
+  } catch {
+    window.location.href = `mailto:yeshey@ngedup.com?subject=Portfolio Contact&body=${encodeURIComponent(message)}`;
+    status.textContent = 'Opening your email client...';
+    status.className = 'text-yellow-400 text-center mt-4';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Send via email';
+    status.hidden = false;
+  }
+});
+</script>
           </section>
         </div>
       </div>
@@ -4747,7 +4900,8 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
         class="grid-gap grid w-full grid-cols-2 gap-y-[var(--space-md)] text-[length:var(--text-base)] md:grid-cols-12"
       >
         <div class="flex flex-col md:col-span-6">
-          <h3
+          <nav aria-label="Footer navigation">
+            <h3
             class="mb-[var(--space-xs)] flex border-b-[1.5px] border-[var(--color-accent-500)] pb-[var(--space-2xs)] font-bold tracking-base text-[var(--color-secondary-300)]"
           >
             Menu
@@ -4824,9 +4978,11 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
               >
             </li>
           </ul>
+          </nav>
         </div>
         <div class="flex flex-col md:col-span-3">
-          <h3
+          <nav aria-label="Social links">
+            <h3
             class="mb-[var(--space-xs)] flex border-b-[1.5px] border-[var(--color-accent-500)] pb-[var(--space-2xs)] font-bold tracking-base text-[var(--color-secondary-300)]"
           >
             Socials
@@ -4853,7 +5009,7 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                 class="group relative block h-fit overflow-hidden font-medium cursor-pointer select-none flex w-fit leading-base text-[var(--color-secondary-100)] sm:leading-snug"
                 target="_blank"
                 rel="noopener noreferrer"
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/yeshey.ngedup/"
                 ><span
                   class="block w-full transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-0 group-hover:-translate-y-full"
                   >Instagram</span
@@ -4869,7 +5025,7 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
                 class="group relative block h-fit overflow-hidden font-medium cursor-pointer select-none flex w-fit leading-base text-[var(--color-secondary-100)] sm:leading-snug"
                 target="_blank"
                 rel="noopener noreferrer"
-                href="https://github.com/"
+                href="https://github.com/yeshey-ngedup"
                 ><span
                   class="block w-full transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-0 group-hover:-translate-y-full"
                   >Github</span
@@ -4881,8 +5037,9 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
               >
             </li>
           </ul>
+          </nav>
         </div>
-      </div>
+      <footer class="relative z-20">
       <div
         class="grid-gap flex w-full items-end justify-between md:grid md:grid-cols-12"
       >
@@ -4906,6 +5063,7 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
           <div class="w-fit" style="transform: none">
             <button
               aria-label="Scroll to top"
+              onclick="window.scrollTo({top:0,behavior:'smooth'})"
               class="group relative hidden w-fit flex-col items-center justify-center overflow-hidden rounded-full bg-[var(--color-accent-500)] p-[var(--space-lg)] duration-1000 ease-expo hover:scale-90 md:flex"
             >
               <span
@@ -4936,6 +5094,7 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
         </div>
       </div>
     </div>
+    </footer>
     <!--$--><!--/$--><!--$--><!--/$-->
     <script
       src="/_next/static/chunks/webpack-runtime.js"
@@ -4968,73 +5127,92 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
     </script>
     <script>
       (function () {
-        var HAMB_SEL = "button.fixed.top-9.right-8";
-
-        function menuVisible() {
-          var overlay = document.querySelector(
-            "div.fixed.h-screen.w-screen[class*='z-[99999999]']"
-          );
-          if (!overlay) return false;
-          return (
-            getComputedStyle(overlay).visibility !== "hidden" &&
-            getComputedStyle(overlay).display !== "none"
-          );
-        }
-
-        function syncHamburger() {
-          var hamb = document.querySelector(HAMB_SEL);
-          if (!hamb) return;
-          if (!hamb.getAttribute("aria-label")) {
-            hamb.setAttribute("aria-label", "Menu");
-          }
-          hamb.setAttribute("aria-expanded", menuVisible() ? "true" : "false");
-        }
-
-        function fixContactButton() {
-          var links = document.querySelectorAll('a[href="#Contact"]');
-          for (var i = 0; i < links.length; i++) {
-            var a = links[i];
-            var btn = a.querySelector("button");
-            if (!btn) continue;
-            a.setAttribute("aria-label", "Contact");
-            btn.setAttribute("tabindex", "-1");
-            btn.setAttribute("aria-hidden", "true");
+        var hamb = document.querySelector('button.fixed.top-9.right-8');
+        var mobileNav = document.getElementById('mobile-nav');
+        var closeBtn = document.getElementById('close-nav');
+        var navLinks = mobileNav?.querySelectorAll('a');
+        var lastFocusedElement = null;
+        
+        function trapFocus(e) {
+          if (!mobileNav || mobileNav.hidden) return;
+          var focusableElements = mobileNav.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])');
+          var firstElement = focusableElements[0];
+          var lastElement = focusableElements[focusableElements.length - 1];
+          
+          if (e.key === 'Tab') {
+            if (e.shiftKey) {
+              if (document.activeElement === firstElement) {
+                e.preventDefault();
+                lastElement.focus();
+              }
+            } else {
+              if (document.activeElement === lastElement) {
+                e.preventDefault();
+                firstElement.focus();
+              }
+            }
           }
         }
-
-        function patch() {
-          syncHamburger();
-          fixContactButton();
-        }
-
-        function init() {
-          patch();
-          var hamb = document.querySelector(HAMB_SEL);
-          if (hamb) {
-            hamb.addEventListener("click", function () {
-              setTimeout(syncHamburger, 50);
-            });
-          }
-          document.addEventListener("click", function () {
-            setTimeout(syncHamburger, 50);
-          });
-        }
-
-        function deferredInit() {
-          if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", function() {
-              setTimeout(init, 0);
-            });
+        
+        function toggleMenu(open) {
+          if (!mobileNav) return;
+          var isOpen = open ?? mobileNav.hidden;
+          
+          if (isOpen) {
+            // Opening menu - store last focused element
+            lastFocusedElement = document.activeElement;
+            mobileNav.hidden = false;
+            mobileNav.classList.remove('hidden');
+            mobileNav.classList.add('flex');
+            mobileNav.setAttribute('aria-hidden', 'false');
+            hamb?.setAttribute('aria-expanded', 'true');
+            hamb?.setAttribute('aria-label', 'Close menu');
+            document.body.style.overflow = 'hidden';
+            
+            // Focus first menu item after a brief moment for transition
+            setTimeout(function() {
+              var firstLink = mobileNav.querySelector('a[href]');
+              if (firstLink) firstLink.focus();
+            }, 50);
+            
+            document.addEventListener('keydown', trapFocus);
           } else {
-            setTimeout(init, 0);
+            // Closing menu
+            mobileNav.hidden = true;
+            mobileNav.classList.add('hidden');
+            mobileNav.classList.remove('flex');
+            mobileNav.setAttribute('aria-hidden', 'true');
+            hamb?.setAttribute('aria-expanded', 'false');
+            hamb?.setAttribute('aria-label', 'Open menu');
+            document.body.style.overflow = '';
+            
+            // Restore focus to hamburger button
+            if (lastFocusedElement && hamb) {
+              hamb.focus();
+            }
+            
+            document.removeEventListener('keydown', trapFocus);
           }
         }
-        if (window.requestIdleCallback) {
-          window.requestIdleCallback(deferredInit, { timeout: 1500 });
-        } else {
-          setTimeout(deferredInit, 100);
+        
+        hamb?.addEventListener('click', function() { toggleMenu(); });
+        closeBtn?.addEventListener('click', function() { toggleMenu(false); });
+        navLinks?.forEach(function(a) { a.addEventListener('click', function() { toggleMenu(false); }); });
+        
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && !mobileNav?.hidden) toggleMenu(false);
+        });
+        
+        // Fix contact button accessibility
+        var links = document.querySelectorAll('a[href="#Contact"]');
+        for (var i = 0; i < links.length; i++) {
+          var a = links[i];
+          var btn = a.querySelector("button");
+          if (!btn) continue;
+          a.setAttribute("aria-label", "Contact");
+          btn.setAttribute("tabindex", "-1");
+          btn.setAttribute("aria-hidden", "true");
         }
-        window.addEventListener("load", patch);
       })();
     </script>
     <script>
