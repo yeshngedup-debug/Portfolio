@@ -49,17 +49,20 @@ const expectedColumns: Record<TableName, string[]> = {
   // Provenance for every name below. Two sources, and it matters that both
   // were consulted — an earlier round deleted columns by grepping the plan
   // for identifiers, which cannot see prose like spec §4's "section
-  // eyebrows/headings ... footer note", and wrongly removed 7 columns.
+  // eyebrows/headings ... footer note", and wrongly removed 7 columns. A
+  // later round then wrongly removed skillsHeading on the reasoning that a
+  // missing `id` meant the copy was not section-level; the live <h2>Skills</h2>
+  // is the page's only <h2>, while skill-group titles are <h3>.
   //
   //   plan:370  seed fields        plan:691  localTimeZone (footer clock)
   //   plan:726  hero fields        plan:901  aboutHeading + aboutBlocks
-  //   plan:761  Section's `eyebrow?` prop -> the five eyebrow columns
+  //   plan:761  Section's `eyebrow?`/`intro?` props -> eyebrows + subheading
   //   spec §4    "section eyebrows/headings", contact copy, footer note
   //
-  // Headings are structural: the live page carries #services-heading,
-  // #works-heading, #about-heading and #contact-heading elements, so their
-  // copy must come from settings. Note the absence of skillsHeading — the
-  // live page has no skills-heading element at all.
+  // The five eyebrow columns, `contactSubheading` and `footerNote` are
+  // nullable because the live page has no eyebrow, subheading or copyright
+  // markup at all — `plan:358` requires every seeded string to appear in
+  // `public/index.html`, so `notNull()` would force invented copy.
   siteSettings: [
     'id',
     'siteTitle',
@@ -75,6 +78,7 @@ const expectedColumns: Record<TableName, string[]> = {
     'worksEyebrow',
     'worksHeading',
     'skillsEyebrow',
+    'skillsHeading',
     'aboutEyebrow',
     'aboutHeading',
     'aboutBlocks',
@@ -215,6 +219,41 @@ describe('schema', () => {
       expect(Object.keys(columnsOf(name)).sort(), `${name} columns`).toEqual(
         [...expectedColumns[name]].sort(),
       )
+    }
+  })
+
+  it('copy columns the live page does not contain are nullable', () => {
+    // These 7 are spec §4 columns with zero live-page markup (`eyebrow`
+    // occurs 0 times, no `subheading`, no copyright/`©`). `plan:358` requires
+    // every seeded string to appear in `public/index.html`, so `notNull()`
+    // would force the seed to invent copy and fail its own guard.
+    const nullable: [TableName, string][] = [
+      ['siteSettings', 'servicesEyebrow'],
+      ['siteSettings', 'worksEyebrow'],
+      ['siteSettings', 'skillsEyebrow'],
+      ['siteSettings', 'aboutEyebrow'],
+      ['siteSettings', 'contactEyebrow'],
+      ['siteSettings', 'contactSubheading'],
+      ['siteSettings', 'footerNote'],
+      ['siteSettings', 'availabilityHref'],
+      ['siteSettings', 'ogImageId'],
+    ]
+    for (const [name, column] of nullable) {
+      const col = columnsOf(name)[column] as { notNull: boolean }
+      expect(col.notNull, `${name}.${column} must be nullable`).toBe(false)
+    }
+    // Guard the other direction too: the copy the live page *does* contain
+    // must stay required, or a seed could silently ship an empty section.
+    for (const column of [
+      'servicesHeading',
+      'worksHeading',
+      'skillsHeading',
+      'aboutHeading',
+      'contactHeading',
+      'philosophyQuote',
+    ] as const) {
+      const col = columnsOf('siteSettings')[column] as { notNull: boolean }
+      expect(col.notNull, `siteSettings.${column} must be notNull`).toBe(true)
     }
   })
 

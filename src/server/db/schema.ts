@@ -58,19 +58,30 @@ export const sessions = sqliteTable('sessions', {
  *
  * Spec §4 scopes this table to "all section copy: hero, section
  * eyebrows/headings, `aboutBlocks` JSON, philosophy quote, contact copy,
- * SEO, `localTimeZone`, footer note" — so the eyebrow columns and
- * `footerNote` are required even though no task names them individually:
- * `plan:761`'s `Section` takes an `eyebrow?` prop and renders it.
+ * SEO, `localTimeZone`, footer note", so the eyebrow columns, the contact
+ * subheading and `footerNote` are required even though no task names them
+ * individually: `plan:761`'s `Section` takes `eyebrow?`/`intro?` and
+ * renders them.
  *
- * There is deliberately **no** `skillsHeading`. The live page has no
- * `skills-heading` element (`skills-heading` occurs 0 times in
- * `public/index.html`), and `plan:761` enumerates exactly four heading
- * IDs — `services-heading`, `works-heading`, `about-heading`,
- * `contact-heading`. The Skills section's "Skills" title comes from the
- * skill-group data, not from settings.
+ * Those seven columns are **nullable on purpose**. The live page carries no
+ * eyebrow markup at all (`eyebrow` occurs 0 times in `public/index.html`),
+ * no `subheading`, and no copyright or `©` string — the footer renders only
+ * "Local time" and a "Loading..." clock placeholder. `plan:358` requires
+ * every seeded string to be present in `public/index.html`, so making these
+ * `notNull()` would force the seed to invent copy and fail its own
+ * transcription guard. Nullable keeps the spec's columns while letting the
+ * faithful rebuild seed `null` for copy the original site does not have.
  *
- * Likewise no `heroImageId`: the hero background is CSS (`plan:736`), so
- * nothing reads an image reference from settings.
+ * `skillsHeading` exists even though the live `<h2>Skills</h2>` carries no
+ * `id`. Absent an anchor is not evidence that the copy is not section-level:
+ * it is the page's only `<h2>`, structurally the sibling of the four id'd
+ * headings, whereas the skill-group titles are `<h3>` (Languages, Databases,
+ * Tools & Other). `Section`'s `heading?` is optional, so Task 15 may pass it
+ * or omit it.
+ *
+ * There is deliberately no `heroImageId`: the hero background is CSS
+ * (`plan:736` — `linear-gradient(...)` over `/assets/images/homepage.webp`),
+ * so nothing reads an image reference from settings.
  */
 export const siteSettings = sqliteTable('site_settings', {
   id: text('id').primaryKey(),
@@ -85,30 +96,32 @@ export const siteSettings = sqliteTable('site_settings', {
   /**
    * Display string shown beside the availability badge, e.g. `"Feb '26"`.
    * Nullable, and deliberately so: the plan seeds a *label*, not a URL, so
-   * `notNull()` would assert a link destination that does not exist. Whoever
-   * resolves the real destination owns the follow-up — the Hero E2E at
-   * `plan:730` consumes this field, so it must not be silently dropped.
+   * `notNull()` would assert a link destination that does not exist. `plan:726`
+   * names this field as a Hero input, and the Hero E2E at `plan:730` asserts the
+   * badge's rendered text. Whoever resolves the real destination owns the
+   * follow-up — it must not be silently dropped.
    */
   availabilityHref: text('availability_href'),
-  servicesEyebrow: text('services_eyebrow').notNull(),
+  servicesEyebrow: text('services_eyebrow'),
   servicesHeading: text('services_heading').notNull(),
-  worksEyebrow: text('works_eyebrow').notNull(),
+  worksEyebrow: text('works_eyebrow'),
   worksHeading: text('works_heading').notNull(),
-  skillsEyebrow: text('skills_eyebrow').notNull(),
-  aboutEyebrow: text('about_eyebrow').notNull(),
+  skillsEyebrow: text('skills_eyebrow'),
+  skillsHeading: text('skills_heading').notNull(),
+  aboutEyebrow: text('about_eyebrow'),
   aboutHeading: text('about_heading').notNull(),
   aboutBlocks: text('about_blocks', { mode: 'json' }).$type<AboutBlock[]>().notNull(),
   philosophyQuote: text('philosophy_quote').notNull(),
-  contactEyebrow: text('contact_eyebrow').notNull(),
+  contactEyebrow: text('contact_eyebrow'),
   contactHeading: text('contact_heading').notNull(),
-  contactSubheading: text('contact_subheading').notNull(),
+  contactSubheading: text('contact_subheading'),
   // `media` is declared ~160 lines below. Safe: drizzle resolves the
   // `references()` callback lazily, so this is not a TDZ read.
   ogImageId: text('og_image_id').references(() => media.id, {
     onDelete: 'restrict',
   }),
   localTimeZone: text('local_time_zone').notNull(),
-  footerNote: text('footer_note').notNull(),
+  footerNote: text('footer_note'),
   createdAt: integer('created_at', { mode: 'timestamp_ms' })
     .notNull()
     .$defaultFn(() => new Date()),
