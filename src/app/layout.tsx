@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className="bg-background text-foreground font-montreal-mono"
     >
-      <body>{children}</body>
+      <body className="antialiased">{children}</body>
     </html>
   )
 }

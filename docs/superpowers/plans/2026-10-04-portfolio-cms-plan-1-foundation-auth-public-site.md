@@ -26,9 +26,17 @@ typescript@5.9.3       tailwindcss@4.3.3       @tailwindcss/postcss@4.3.3
 drizzle-orm@0.45.3     drizzle-kit@0.31.11     @libsql/client@0.18.0
 @node-rs/argon2@2.2.1  zod@4.6.5               sharp@0.35.5
 framer-motion@14.0.0   gsap@3.15.0             vitest@5.0.3
-@playwright/test@1.63.0                        eslint@10.12.0
-eslint-config-next@16.3.8
+@playwright/test@1.63.0                        eslint@9.39.5
+eslint-config-next@16.3.8   tsx@4.23.15
 ```
+
+Two pins were corrected during Task 1 implementation, after the registry check proved the originals unusable:
+
+**`eslint@9.39.5`, not `10.12.0`.** `eslint-config-next@16.3.8` crashes at runtime on ESLint 10 via two independent failures — `scopeManager.addGlobals is not a function` (its bundled babel parser ships a pre-9 eslint-scope) and `contextOrFilename.getFilename is not a function` (`eslint-plugin-react@7.37.5` uses an API ESLint 10 removed). The pin satisfies `eslint-config-next`'s declared peer range, so the incompatibility is silent at install time and loud at lint time. Revisit when `eslint-config-next` declares `eslint: ">=10"`.
+
+**`tsx@4.23.15` added.** The `db:seed` script is `tsx src/server/db/seed.ts`, so the binary is a hard requirement the original pin table omitted.
+
+`@types/react@19.3.0` and `@types/react-dom@19.3.0` are also required: `react@19.3.0` ships no type declarations, and `tsc --noEmit` cannot type JSX without them.
 
 TypeScript is pinned to **5.9.3, not 7.x**. TS 7 is the native port and is `latest` on npm, but its compatibility with the Next 16 type pipeline, `drizzle-kit` and `eslint-config-next` is unverified. Upgrading TS is a separate task after the whole app builds green.
 
@@ -45,11 +53,11 @@ export async function getThing() {
 
 Enable it with `cacheComponents: true` in `next.config.ts`. `revalidateTag('things')` after a write gives ~1s updates; `cacheLife('hours')` is the deliberate safety net so a missed revalidation degrades to hourly-fresh rather than permanently stale.
 
-**Design tokens are recovered verbatim from `public/_next/static/css/main-styles.css` and must not be "improved".** The palette is Guardsman Red `#a50113`, Madder `#c10206`, Aesthetic White `#fffbf2`, Pale Powder `#dfe2db`, Aurora Black `#2E2E30`, Rich Black `#000000`. Fonts are self-hosted from `public/fonts/`. An earlier commit reverted a change because the site "looks horrible without custom fonts" — font fidelity is not optional.
+**Design tokens are recovered verbatim from `reference/_next/static/css/main-styles.css` and must not be "improved".** The palette is Guardsman Red `#a50113`, Madder `#c10206`, Aesthetic White `#fffbf2`, Pale Powder `#dfe2db`, Aurora Black `#2E2E30`, Rich Black `#000000`. Fonts are self-hosted from `public/fonts/`. An earlier commit reverted a change because the site "looks horrible without custom fonts" — font fidelity is not optional.
 
 **Canonical domain is `https://yesheyngedup.com/`**, not the Render URL. Use it in metadata, sitemap and robots.
 
-**`public/index.html` and `public/_next/static/css/main-styles.css` are the design reference and the content source of truth.** Do not delete or edit them during Plan 1 — Task 19's fidelity gate and Task 4's seed-verification test both read them.
+**`public/index.html` and `reference/_next/static/css/main-styles.css` are the design reference and the content source of truth.** Do not delete or edit them during Plan 1 — Task 19's fidelity gate and Task 4's seed-verification test both read them. The compiled build output was moved from `public/_next/` to `reference/_next/` during the Task 1 review fixes: `next build` hard-errors (E394, `public-next-folder-conflict`) on any `_next` folder inside `public/`, and Next hardcodes `publicDir` to `<root>/public` with no config escape hatch. The move was a `git mv` — every file is byte-identical to the original. `public/index.html` stays in `public/`; it does not conflict with the app router (the E270 public/page check only covers pages-router pages, and this app has none).
 
 **Server-only code.** Anything under `src/server/**` must begin with `import 'server-only'` or be reachable only from server code. No component under `src/components/**` may import from `src/server/db/**`.
 
@@ -118,7 +126,7 @@ src/
 
 **Files:**
 - Create: `package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `eslint.config.mjs`, `.env.example`, `.gitignore`, `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`
-- Create: `public/fonts/` (copy 5 `.woff2` from `public/_next/static/media/`)
+- Create: `public/fonts/` (copy 5 `.woff2` from `reference/_next/static/media/`)
 - Test: `tests/unit/design-tokens.test.ts`
 
 **Interfaces:**
@@ -129,11 +137,11 @@ src/
 
 ```powershell
 New-Item -ItemType Directory -Force public/fonts | Out-Null
-Copy-Item public/_next/static/media/geist-sans-variable.woff2  public/fonts/
-Copy-Item public/_next/static/media/geist-mono-variable.woff2  public/fonts/
-Copy-Item public/_next/static/media/montreal-variable.woff2     public/fonts/
-Copy-Item public/_next/static/media/montreal-mono-400.woff2    public/fonts/
-Copy-Item public/_next/static/media/montreal-mono-500.woff2    public/fonts/
+Copy-Item reference/_next/static/media/geist-sans-variable.woff2  public/fonts/
+Copy-Item reference/_next/static/media/geist-mono-variable.woff2  public/fonts/
+Copy-Item reference/_next/static/media/montreal-variable.woff2     public/fonts/
+Copy-Item reference/_next/static/media/montreal-mono-400.woff2    public/fonts/
+Copy-Item reference/_next/static/media/montreal-mono-500.woff2    public/fonts/
 ```
 
 `inter-variable.woff2` is deliberately **not** copied — the live page never uses it.
@@ -1115,7 +1123,7 @@ Expected: FAIL on first run — the rebuild will not match pixel-for-pixel.
 
 - [ ] **Step 4: Close the drift, section by section**
 
-Work the report highest-drift-first. For each region, diff against `public/_next/static/css/main-styles.css` and correct the token or rule. **The compiled stylesheet wins every argument** — where the rebuild and the original disagree, the original is correct and the rebuild is wrong.
+Work the report highest-drift-first. For each region, diff against `reference/_next/static/css/main-styles.css` and correct the token or rule. **The compiled stylesheet wins every argument** — where the rebuild and the original disagree, the original is correct and the rebuild is wrong.
 
 Two classes of difference are acceptable and should be documented in the script rather than chased: the rising-lines canvas (animated, non-deterministic) and font antialiasing subpixel differences.
 

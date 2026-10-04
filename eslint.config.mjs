@@ -21,9 +21,13 @@ const config = [
   {
     // Build output and legacy static-export material are
     // reference sources of truth, not app code — never
-    // lint them.
+    // lint them. reference/ holds the lost source's
+    // compiled build output (moved out of public/ so
+    // `next build` passes); its chunks are minified
+    // third-party code with empty catch blocks.
     ignores: [
       'public/',
+      'reference/',
       'server.js',
       '.next/',
       'dist/',
@@ -38,6 +42,15 @@ const config = [
     // rethrow.
     rules: {
       'no-empty': ['error', { allowEmptyCatch: false }],
+    },
+  },
+  {
+    // Global constraint: no dangerouslySetInnerHTML anywhere
+    // in the app (content is data-driven and escaped).
+    // eslint-plugin-react ships inside eslint-config-next's
+    // dependency tree, so react/no-danger is resolvable here.
+    rules: {
+      'react/no-danger': 'error',
     },
   },
 ]
