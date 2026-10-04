@@ -157,13 +157,17 @@ Expected: FAIL — `globals.css` does not exist.
 
 - [ ] **Step 4: Create `package.json` and install**
 
-Scripts: `dev` (`next dev`), `build` (`next build`), `start` (`next start`), `test` (`vitest run`), `test:watch` (`vitest`), `typecheck` (`tsc --noEmit`), `lint` (`eslint .`), `verify` (`npm run typecheck && npm run lint && npm test`), `db:generate` (`drizzle-kit generate`), `db:migrate` (`drizzle-kit migrate`), `db:seed` (`tsx src/server/db/seed.ts`), `setup` (`npm run db:migrate && npm run db:seed`).
+Scripts: `dev` (`next dev`), `build` (`next build`), `start` (`next start`), `test` (`vitest run`), `test:watch` (`vitest`), `typecheck` (`tsc --noEmit`), `lint` (`eslint .`), `verify` (`npm run typecheck && npm run lint && npm test && npm run build`), `db:generate` (`drizzle-kit generate`), `db:migrate` (`drizzle-kit migrate`), `db:seed` (`tsx src/server/db/seed.ts`), `setup` (`npm run db:migrate && npm run db:seed`).
+
+`verify` must include `build`. `cacheComponents: true` and the Tailwind v4 PostCSS wiring fail at build time only — `tsc` and ESLint cannot see either, so a scaffold that typechecks, lints and tests clean but does not build would poison all 19 downstream tasks.
 
 Run `npm install` with the exact versions in Global Constraints. Add `tsx` as a dev dependency for running the seed script.
 
 - [ ] **Step 5: Create `tsconfig.json`**
 
-`strict: true`, `noUncheckedIndexedAccess: true`, `target: "ES2022"`, `module: "esnext"`, `moduleResolution: "bundler"`, `jsx: "preserve"`, path alias `@/*` → `./src/*`, `plugins: [{ name: "next" }]`.
+`strict: true`, `noUncheckedIndexedAccess: true`, `target: "ES2022"`, `module: "esnext"`, `moduleResolution: "bundler"`, path alias `@/*` → `./src/*`, `plugins: [{ name: "next" }]`.
+
+**Do not set `jsx` by hand.** Next 16 lists `jsx` in its *required* configuration (`next/dist/lib/typescript/writeConfigurationDefaults.js`, `reason: "next.js uses the React automatic runtime"`) and rewrites it to `"react-jsx"` on every `next build` and `next dev`. Writing `"preserve"` guarantees tree churn on the first build. `allowJs` and the `.next/dev/types` include are Next-managed too — leave both alone.
 
 - [ ] **Step 6: Create `next.config.ts`**
 
@@ -175,7 +179,12 @@ export default nextConfig
 
 - [ ] **Step 7: Create `postcss.config.mjs` and `eslint.config.mjs`**
 
-PostCSS: `{ plugins: { '@tailwindcss/postcss': {} } }`. ESLint: flat config extending `eslint-config-next`, plus a `no-empty` rule set to disallow bare `catch` blocks (per Global Constraints).
+PostCSS: `{ plugins: { '@tailwindcss/postcss': {} } }`. ESLint: flat config extending `eslint-config-next`, plus two rules enforcing the Global Constraints:
+
+- `no-empty` with `allowEmptyCatch: false` — disallows bare `catch {}`.
+- `'react/no-danger': 'error'` — disallows `dangerouslySetInnerHTML`. It resolves because `eslint-config-next` registers the `react` plugin; verify it actually fires rather than assuming.
+
+`reference/` must be in `ignores`: it is 22 files of minified third-party output. Note this narrows the "no bare `catch {}` anywhere" constraint for that directory — the constraint targets code we own.
 
 - [ ] **Step 8: Write `src/app/globals.css`**
 
