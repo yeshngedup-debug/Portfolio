@@ -63,6 +63,12 @@ const expectedColumns: Record<TableName, string[]> = {
   // nullable because the live page has no eyebrow, subheading or copyright
   // markup at all — `plan:358` requires every seeded string to appear in
   // `public/index.html`, so `notNull()` would force invented copy.
+  //
+  // `closerHeading` was added in Task 4, not Task 2. "Let's Make It Happen"
+  // is a real <h2> the plan gave no column to: it is not `contactHeading`,
+  // which holds the h2#contact-heading that <section id="Contact"
+  // aria-labelledby="contact-heading"> points at. Leaving real page copy
+  // unstored is worse than one added column.
   siteSettings: [
     'id',
     'siteTitle',
@@ -86,6 +92,7 @@ const expectedColumns: Record<TableName, string[]> = {
     'contactEyebrow',
     'contactHeading',
     'contactSubheading',
+    'closerHeading',
     'ogImageId',
     'localTimeZone',
     'footerNote',
@@ -112,6 +119,9 @@ const expectedColumns: Record<TableName, string[]> = {
     'category',
     'year',
     'status',
+    // Added in Task 4 for the "Development" pill every card renders in its
+    // own slot. Kept per-project so the owner can vary it in the CMS.
+    'tag',
     'summary',
     'body',
     'coverImageId',

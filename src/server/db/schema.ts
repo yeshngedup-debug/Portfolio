@@ -88,7 +88,18 @@ export const siteSettings = sqliteTable('site_settings', {
   siteTitle: text('site_title').notNull(),
   seoDescription: text('seo_description').notNull(),
   heroName: text('hero_name').notNull(),
-  /** Three lines the hero stacks above the bio — a JSON array, not three columns. */
+  /**
+   * The line the hero stacks above the bio. A JSON array, not a single
+   * column, so a multi-line variant needs no migration.
+   *
+   * It is **one** line, not three. The live hero renders all 16 words
+   * ("Computer Science student focused on backend architecture, database
+   * design, and 2D asset creation & animation.") as sibling
+   * `<span class="inline-block pr-2">` elements inside a *single* `<div>`:
+   * zero `<br>` elements and no per-line wrapper anywhere in the region.
+   * An earlier revision of this comment claimed three lines; that was
+   * asserted from the plan and is contradicted by the markup.
+   */
   heroRoleLines: text('hero_role_lines', { mode: 'json' }).$type<string[]>().notNull(),
   heroBio: text('hero_bio').notNull(),
   heroCtaLabel: text('hero_cta_label').notNull(),
@@ -115,6 +126,23 @@ export const siteSettings = sqliteTable('site_settings', {
   contactEyebrow: text('contact_eyebrow'),
   contactHeading: text('contact_heading').notNull(),
   contactSubheading: text('contact_subheading'),
+  /**
+   * Display heading of the closing panel that sits immediately *before*
+   * `#Contact` — "Let's Make It Happen" on the live page.
+   *
+   * It is deliberately not `contactHeading`. Measured from
+   * `public/index.html`: this `<h2>` sits at offset ~102672 with **no**
+   * `id`, classes `max-w-[10ch] text-center uppercase`, and renders as four
+   * `pr-2` word spans ("Let's", "Make", "It", "Happen"). It belongs to the
+   * unnamed section spanning ~64188–104450, which ends where
+   * `<section id="Contact">` opens at ~104450. `contactHeading` holds "Have
+   * a project in mind?", the `h2#contact-heading` that
+   * `aria-labelledby="contact-heading"` on `#Contact` actually points at.
+   *
+   * `notNull()` because the live page renders it, like the other five
+   * headings. Task 12 renders it on the closing panel.
+   */
+  closerHeading: text('closer_heading').notNull(),
   // `media` is declared ~160 lines below. Safe: drizzle resolves the
   // `references()` callback lazily, so this is not a TDZ read.
   ogImageId: text('og_image_id').references(() => media.id, {
@@ -157,9 +185,25 @@ export const projects = sqliteTable('projects', {
   category: text('category').notNull(),
   year: integer('year').notNull(),
   /**
-   * Display badge only — NOT visibility. `live` renders the year,
-   * `coming_soon` renders the "Coming Soon" pill. Visibility is
-   * controlled exclusively by `publishedAt`.
+   * Pill rendered beside the year on the project card — "Development" on
+   * all five live cards.
+   *
+   * Per-project rather than a UI constant so the owner can vary it from
+   * the CMS. It occupies its own `<span class="tag">` slot, distinct from
+   * `category` (the small mono label above the title, which reads "Web
+   * Platform" or "Coming Soon") and from the year.
+   */
+  tag: text('tag').notNull(),
+  /**
+   * Editorial state, NOT visibility and NOT the card's badge text.
+   *
+   * An earlier revision of this comment claimed `live` renders the year
+   * while `coming_soon` renders a "Coming Soon" pill. The markup refutes
+   * it: every card renders the year unconditionally, and "Coming Soon"
+   * appears in `category`'s slot, not in a status-derived slot. So neither
+   * the year nor the label is derived from `status` — it is recorded
+   * editorial state only. Visibility is controlled exclusively by
+   * `publishedAt`.
    */
   status: text('status', { enum: ['live', 'coming_soon'] })
     .notNull()

@@ -69,6 +69,7 @@ const newSettings = (id: string, ogImageId: string | null = null) => ({
   aboutBlocks: [],
   philosophyQuote: 'Quote',
   contactHeading: 'Have a project in mind?',
+  closerHeading: "Let's Make It Happen",
   localTimeZone: 'Africa/Addis_Ababa',
   ogImageId,
 })
