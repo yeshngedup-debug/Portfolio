@@ -1,7 +1,10 @@
+// First import on purpose: registers the `next/cache` mock against this file
+// before any `'use cache'` reader below pulls in the real module.
+import { cacheDirectives } from '../helpers/mock-next-cache'
 import { join } from 'node:path'
 import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/libsql/migrator'
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { getPublishedProjects, getAllProjects, getProjectBySlug, getSitemapProjects } from '../../src/server/content/projects'
 import { getVisibleServices } from '../../src/server/content/services'
 import { getSiteSettings } from '../../src/server/content/settings'
@@ -17,31 +20,6 @@ import {
   skills,
   socialLinks,
 } from '../../src/server/db/schema'
-
-/**
- * `next/cache` is a Next runtime, not a library: `cacheTag()` throws
- * ``cacheTag() can only be called inside a "use cache" function.`` and
- * `cacheLife()` throws the same way whenever `workUnitAsyncStorage` holds no
- * store. Measured on this tree (next 16.3.8) — a plain `node -e` calling them
- * with `__NEXT_USE_CACHE=1` reproduces both throws, and Vitest runs no
- * work unit, so the real functions are unrunnable here.
- *
- * The mock therefore records what each function *asks for* instead of
- * performing it, which turns "declares tag `projects` and lives `hours`" from
- * an untestable assumption into an assertion. The `'use cache'` directive
- * itself stays a no-op string literal under Vitest; `npm run build` is what
- * actually compiles it, since `next.config.ts` sets `cacheComponents: true`.
- */
-const cacheDirectives = vi.hoisted(() => ({ tags: [] as string[], lives: [] as string[] }))
-
-vi.mock('next/cache', () => ({
-  cacheTag: (...tags: string[]) => {
-    cacheDirectives.tags.push(...tags)
-  },
-  cacheLife: (profile: string) => {
-    cacheDirectives.lives.push(profile)
-  },
-}))
 
 const MIGRATIONS_FOLDER = join(process.cwd(), 'src/server/db/migrations')
 
