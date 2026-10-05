@@ -4,8 +4,9 @@ import { slugify } from '../../src/lib/slug'
 /**
  * The four cases the plan pins (plan:490), plus the properties that keep the
  * function safe to use as a URL key: it must be stable under repeated
- * application, and its `normalize('NFKD')` behaviour has to be pinned rather
- * than assumed — measured, it *splits* words at accents instead of folding them.
+ * application, and its accent behaviour has to be pinned rather than assumed —
+ * `normalize('NFKD')` on its own *splits* words at combining marks, so the
+ * `\p{Mn}` strip in `slug.ts` is what makes folding work at all.
  */
 describe('slugify', () => {
   it.each([
@@ -17,29 +18,43 @@ describe('slugify', () => {
     expect(slugify(input)).toBe(expected)
   })
 
-  it('splits a word at every combining mark rather than folding the accent', () => {
-    // `normalize('NFKD')` decomposes `é` to `e` + U+0301, but U+0301 is not in
-    // `[a-z0-9]`, so the mark itself becomes a separator. Asserted against the
-    // measured output, not the apparently-intended one: this is what the plan's
-    // one-liner does, and a silent "fix" to fold accents would change every
-    // slug this site has ever emitted.
-    expect(slugify('Café Münstér')).toBe('cafe-mu-nste-r')
-    expect(slugify('Crème Brûlée')).toBe('cre-me-bru-le-e')
-    expect(slugify('naïve résumé')).toBe('nai-ve-re-sume')
-    expect(slugify('français')).toBe('franc-ais')
+  it('folds an accent into its base letter instead of splitting the word', () => {
+    // The load-bearing case. Without `.replace(/\p{Mn}/gu, '')` after the
+    // normalise, U+0301 is not in `[a-z0-9]`, so the `+` run turns the mark
+    // into a separator and `Café Münstér` becomes `cafe-mu-nste-r`. Pinned so
+    // the strip cannot be dropped later as an apparent no-op.
+    expect(slugify('Café Münstér')).toBe('cafe-munster')
+    expect(slugify('Crème Brûlée')).toBe('creme-brulee')
+    expect(slugify('naïve résumé')).toBe('naive-resume')
+    expect(slugify('français')).toBe('francais')
   })
 
-  it('trims the separator a word-final accent leaves behind', () => {
+  it('folds a word-final accent without leaving a separator behind', () => {
     expect(slugify('café')).toBe('cafe')
-    expect(slugify('brûlée')).toBe('bru-le-e')
+    expect(slugify('brûlée')).toBe('brulee')
   })
 
-  it('deletes letters that have no NFKD decomposition instead of splitting them', () => {
-    // A second, distinct failure mode: `ø` and `ł` are letters, not marks, and
-    // NFKD has nothing to decompose them into, so the class drops them outright
-    // rather than leaving a separator behind.
+  it('deletes a letter that has no NFKD decomposition instead of splitting the word', () => {
+    // The one failure mode folding does *not* fix. `ø` (U+00F8) and `ł`
+    // (U+0142) are letters, not marks, and NFKD leaves both intact — measured,
+    // neither has a decomposition — so `[^a-z0-9]` drops them and whatever
+    // separator survives is trimmed. Fixing this needs an explicit letter map,
+    // which is a transliteration decision rather than a normalisation one, and
+    // is deliberately out of scope.
     expect(slugify('København')).toBe('k-benhavn')
-    expect(slugify('Łódź')).toBe('o-dz')
+
+    // `Łódź` is the case worth reading twice. Measured codepoints:
+    //   lowercase  U+0142 U+00F3 U+0064 U+017A        ł ó d ź
+    //   NFKD       U+0142 U+006F U+0301 U+0064 U+007A U+0301
+    // `ł` survives NFKD untouched; `ó` and `ź` both become a base letter plus
+    // U+0301. Stripping the two marks leaves `łodz`, and the lone `ł` then
+    // becomes a single separator that the trim removes — so the word comes out
+    // as `odz`.
+    //
+    // Before folding it was `o-dz`, which was *worse*: `ł` contributed one
+    // separator and each combining mark contributed another, so one dropped
+    // letter produced three hyphens. Folding cut it to one.
+    expect(slugify('Łódź')).toBe('odz')
   })
 
   it('is idempotent on its own output', () => {
