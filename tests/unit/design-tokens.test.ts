@@ -12,7 +12,21 @@ import { describe, expect, it } from 'vitest'
  * Palette assertions are scoped to the @theme block because several
  * palette hexes also appear in the hand-written base layer.
  */
-const css = readFileSync(join(process.cwd(), 'src/app/globals.css'), 'utf8')
+/**
+ * Read with CRLF normalised to LF.
+ *
+ * The repo has no .gitattributes and the machine's global `core.autocrlf`
+ * is true, so git stores LF in the blob but materialises CRLF in a
+ * Windows working tree. That makes the raw bytes checkout-dependent:
+ * a file authored in place stays LF, while the same file created by a
+ * checkout or fast-forward arrives CRLF. These assertions are about CSS
+ * content, which is line-ending agnostic, so the encoding is folded here
+ * rather than baked into every multi-line literal below.
+ */
+const css = readFileSync(join(process.cwd(), 'src/app/globals.css'), 'utf8').replace(
+  /\r\n/g,
+  '\n',
+)
 
 /** Collapses whitespace so multi-line declarations compare cleanly. */
 const collapse = (value: string): string => value.replace(/\s+/g, ' ').trim()
