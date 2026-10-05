@@ -37,3 +37,8 @@ public/uploads
 # Test artifacts
 test-results
 playwright-report
+
+# Rewritten by 
+ext build and 
+ext dev on every run
+next-env.d.ts
