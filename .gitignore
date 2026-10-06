@@ -38,6 +38,11 @@ public/uploads
 test-results
 playwright-report
 
+# Visual fidelity gate (plan Task 20): the baseline is
+# committed; candidate captures and diff highlights are not.
+tests/visual/candidate/
+tests/visual/diff/
+
 # Rewritten by 
 ext build and 
 ext dev on every run
