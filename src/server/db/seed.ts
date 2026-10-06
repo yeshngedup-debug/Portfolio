@@ -396,3 +396,12 @@ if (require.main === module) {
     process.exitCode = 1
   })
 }
+
+export {
+  SETTINGS as SEED_SETTINGS,
+  SERVICES as SEED_SERVICES,
+  PROJECTS as SEED_PROJECTS,
+  SKILL_GROUPS as SEED_SKILL_GROUPS,
+  SKILLS as SEED_SKILLS,
+  SOCIAL_LINKS as SEED_SOCIAL_LINKS,
+}

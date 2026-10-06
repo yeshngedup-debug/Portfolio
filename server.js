@@ -104,4 +104,4 @@ http.createServer((req, res) => {
     });
     res.end(data);
   });
-}).listen(8477, '127.0.0.1', () => console.log('Serving ' + ROOT + '\nOpen: http://127.0.0.1:8477/'));
+}).listen(3000, '127.0.0.1', () => console.log('Serving ' + ROOT + '\nOpen: http://127.0.0.1:3000/'));

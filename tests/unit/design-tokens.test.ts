@@ -44,23 +44,23 @@ const keyframes = (name: string): string =>
 describe('recovered design tokens', () => {
   it('declares the colour palette as name–value pairs in @theme', () => {
     const palette: Array<[string, string]> = [
-      ['--color-background', '#2E2E30'],
-      ['--color-foreground', '#fffbf2'],
-      ['--color-primary', '#c10206'],
-      ['--color-primary-strong', '#a50113'],
-      ['--color-secondary-50', '#dfe2db'],
-      ['--color-secondary-75', '#dfe2db'],
-      ['--color-secondary-100', '#fffbf2'],
-      ['--color-secondary-200', '#dfe2db'],
-      ['--color-secondary-300', '#fffbf2'],
-      ['--color-secondary-400', '#fffbf2'],
-      ['--color-accent-200', '#fffbf2'],
-      ['--color-accent-400', '#dfe2db'],
-      ['--color-accent-500', '#dfe2db'],
-      ['--color-accent-600', '#a50113'],
-      ['--color-error', '#a50113'],
-      ['--color-text-bg', '#fffbf2'],
-      ['--color-ad1a1a', '#c10206'],
+      ['--color-background', '#232322'],
+      ['--color-foreground', '#F7F6F3'],
+      ['--color-primary', '#C1BBAE'],
+      ['--color-primary-strong', '#E5E4DF'],
+      ['--color-secondary-50', '#E5E4DF'],
+      ['--color-secondary-75', '#E5E4DF'],
+      ['--color-secondary-100', '#F7F6F3'],
+      ['--color-secondary-200', '#E5E4DF'],
+      ['--color-secondary-300', '#F7F6F3'],
+      ['--color-secondary-400', '#F7F6F3'],
+      ['--color-accent-200', '#F7F6F3'],
+      ['--color-accent-400', '#E5E4DF'],
+      ['--color-accent-500', '#E5E4DF'],
+      ['--color-accent-600', '#C1BBAE'],
+      ['--color-error', '#C1BBAE'],
+      ['--color-text-bg', '#F7F6F3'],
+      ['--color-ad1a1a', '#C1BBAE'],
     ]
     for (const [name, value] of palette) {
       expect(collapse(theme), `@theme must declare ${name}: ${value}`).toContain(
@@ -70,34 +70,31 @@ describe('recovered design tokens', () => {
   })
 
   it('anchors each palette hex where the live build declares it', () => {
-    // Five of the six brand colours are @theme values. Rich Black
-    // (#000000) is not in the live :root — the live build uses it
-    // only in the hand-written section backgrounds — so it is
-    // asserted there, where it actually lives.
-    for (const hex of ['#a50113', '#c10206', '#fffbf2', '#dfe2db', '#2E2E30']) {
+    for (const hex of ['#232322', '#F7F6F3', '#C1BBAE', '#E5E4DF']) {
       expect(theme, `@theme must contain palette hex ${hex}`).toContain(hex)
     }
-    expect(css, 'section backgrounds must paint Rich Black').toContain(
-      'background-color: #000000;',
+    expect(css, 'section backgrounds must paint the new dark surface').toContain(
+      'background-color: #232328;',
     )
   })
 
   it('declares the font variables with their recovered stacks', () => {
     const fonts: Array<[string, string]> = [
-      ['--font-geist-sans', '"GeistSans", "GeistSans Fallback"'],
-      ['--font-montreal', '"montreal", "montreal Fallback"'],
-      ['--font-montreal-mono', '"montrealMono", "montrealMono Fallback"'],
+      ['--font-geist-sans', '"Inter", Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif'],
+      ['--font-montreal', '"Bebas Neue", "Bebas Neue Fallback", Impact, sans-serif'],
     ]
     for (const [name, value] of fonts) {
       expect(collapse(theme), `@theme must declare ${name}: ${value}`).toContain(
         collapse(`${name}: ${value};`),
       )
     }
-    // GeistMono's stack wraps across lines in the source; assert head and tail.
     expect(collapse(theme)).toContain(
       '--font-geist-mono: "GeistMono", ui-monospace, SFMono-Regular,',
     )
     expect(collapse(theme)).toContain('Courier New, monospace;')
+    expect(collapse(theme)).toContain(
+      '--font-montreal-mono: "GeistMono", ui-monospace, SFMono-Regular',
+    )
   })
 
   it('resolves the preflight mono stack to montrealMono without re-typing --font-mono', () => {
@@ -182,8 +179,7 @@ describe('recovered design tokens', () => {
       'geist-sans-variable.woff2',
       'geist-mono-variable.woff2',
       'montreal-variable.woff2',
-      'montreal-mono-400.woff2',
-      'montreal-mono-500.woff2',
+      'inter-variable.woff2',
     ]
     for (const font of fonts) {
       expect(css, `missing self-hosted font ${font}`).toContain(`/fonts/${font}`)
@@ -226,9 +222,9 @@ describe('recovered design tokens', () => {
 
   it('transcribes the remaining hand-written base rules from the compiled tail', () => {
     expect(css).toContain('html {\n  scroll-behavior: smooth;\n}')
-    expect(css).toContain('input,\ntextarea {\n  color: #fffbf2;\n}')
+    expect(css).toContain('input,\ntextarea {\n  color: #F7F6F3;\n}')
     expect(css).toContain(
-      'input::placeholder,\ntextarea::placeholder {\n  color: #dfe2db;\n}',
+      'input::placeholder,\ntextarea::placeholder {\n  color: #C1BBAE;\n}',
     )
     expect(css).toContain('body:after,\nbody:before {')
     expect(css).toContain('z-index: 30;')

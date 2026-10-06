@@ -39,7 +39,7 @@
     </script>
     <link
       rel="preload"
-      href="/_next/static/media/montreal-mono-400.woff2"
+      href="/_next/static/media/inter-variable.woff2"
       as="font"
       crossorigin=""
       type="font/woff2"
@@ -53,7 +53,7 @@
    overrides all live at the TAIL of this file and are grouped under banners:
      - "homepage background"  hero overlay over /assets/images/homepage.jpg
      - "rising-lines"         rising-line particle effect that replaces the hero image
-     - "palette"              brand colours: black #000000, #2E2E30 body
+     - "palette"              brand colours: black #232328, #232322 body
    Editing notes:
      - CSS-only changes are safe (the DOM is rebuilt by JS on hydration, but
        styles persist).
@@ -62,13 +62,13 @@
      - Assets referenced as /assets/images/... live under public/assets/images.
    ============================================================================ */
 @font-face {
-  font-family: GeistSans;
-  src: url(/_next/static/media/geist-sans-variable.woff2) format("woff2");
+  font-family: Inter;
+  src: url(/_next/static/media/inter-variable.woff2) format("woff2");
   font-display: optional;
   font-weight: 100 900;
 }
 @font-face {
-  font-family: GeistSans Fallback;
+  font-family: Inter Fallback;
   src: local("Arial");
   ascent-override: 85.83%;
   descent-override: 20.53%;
@@ -76,63 +76,60 @@
   size-adjust: 107.19%;
 }
 .__className_fb8f2c {
-  font-family: GeistSans, GeistSans Fallback;
+  font-family: Inter, Inter Fallback;
 }
 .__variable_fb8f2c {
-  --font-geist-sans: "GeistSans", "GeistSans Fallback";
+  --font-geist-sans: "Inter", "Inter Fallback";
 }
 @font-face {
-  font-family: GeistMono;
-  src: url(/_next/static/media/geist-mono-variable.woff2) format("woff2");
+  font-family: Inter;
+  src: url(/fonts/Inter-Regular.ttf) format("woff2");
   font-display: optional;
   font-weight: 100 900;
 }
 .__className_f910ec {
-  font-family: GeistMono, ui-monospace, SFMono-Regular, Roboto Mono, Menlo,
+  font-family: Inter, ui-monospace, SFMono-Regular, Roboto Mono, Menlo,
     Monaco, Liberation Mono, DejaVu Sans Mono, Courier New, monospace;
 }
 .__variable_f910ec {
-  --font-geist-mono: "GeistMono", ui-monospace, SFMono-Regular, Roboto Mono,
+  --font-geist-mono: "Inter", ui-monospace, SFMono-Regular, Roboto Mono,
     Menlo, Monaco, Liberation Mono, DejaVu Sans Mono, Courier New, monospace;
 }
 @font-face {
-  font-family: montreal;
-  src: url(/_next/static/media/montreal-variable.woff2) format("woff2");
+  font-family: Bebas Neue;
+  src: url(/fonts/Inter-Regular.ttf) format("woff2");
   font-display: optional;
   font-weight: 200 900;
   font-style: normal;
 }
 @font-face {
-  font-family: montreal Fallback;
+  font-family: Bebas Neue Fallback;
   src: local("Arial");
   ascent-override: 72.86%;
   descent-override: 18.4%;
   line-gap-override: 0%;
   size-adjust: 131.49%;
 }
-.__className_a8863e {
-  font-family: montreal, montreal Fallback;
-  font-style: normal;
-}
+.__className_a8863e { font-family: "Bebas Neue", Impact, "Arial Black", sans-serif; font-style: normal; }
 .__variable_a8863e {
-  --font-montreal: "montreal", "montreal Fallback";
+  --font-heading: "Bebas Neue", Impact, "Arial Black", sans-serif;
 }
 @font-face {
-  font-family: montrealMono;
-  src: url(/_next/static/media/montreal-mono-400.woff2) format("woff2");
+  font-family: Inter;
+  src: url(/_next/static/media/inter-variable.woff2) format("woff2");
   font-display: optional;
   font-weight: 400;
   font-style: normal;
 }
 @font-face {
-  font-family: montrealMono;
-  src: url(/_next/static/media/montreal-mono-500.woff2) format("woff2");
+  font-family: Inter;
+  src: url(/_next/static/media/inter-variable.woff2) format("woff2");
   font-display: optional;
   font-weight: 500;
   font-style: normal;
 }
 @font-face {
-  font-family: montrealMono Fallback;
+  font-family: Inter Fallback;
   src: local("Arial");
   ascent-override: 72.86%;
   descent-override: 18.4%;
@@ -140,10 +137,10 @@
   size-adjust: 131.49%;
 }
 .__className_c4ef81 {
-  font-family: montrealMono, montrealMono Fallback;
+  font-family: Inter, Inter Fallback;
 }
 .__variable_c4ef81 {
-  --font-montreal-mono: "montrealMono", "montrealMono Fallback";
+  --font-body: "Inter", "Inter Fallback", system-ui, sans-serif;
 }
 @font-face {
   font-family: Inter;
@@ -355,7 +352,7 @@ html.lenis body {
 :after,
 :before {
   box-sizing: border-box;
-  border: 0 solid #dfe2db;
+  border: 0 solid #E5E4DF;
 }
 :after,
 :before {
@@ -468,8 +465,8 @@ ul {
   margin: 0;
   padding: 0;
 }
-input::-moz-placeholder,textarea::-moz-placeholder {  color: #dfe2db;}
-input::placeholder,textarea::placeholder {  color: #dfe2db;}
+input::-moz-placeholder,textarea::-moz-placeholder {  color: #E5E4DF;}
+input::placeholder,textarea::placeholder {  color: #E5E4DF;}
 [role="button"],
 button {
   cursor: pointer;
@@ -544,7 +541,7 @@ kbd,
 pre,
 samp {
   font-family: var(
-    --font-montreal-mono,
+    --font-body,
     ui-monospace,
     SFMono-Regular,
     Menlo,
@@ -1426,8 +1423,8 @@ textarea:focus {
 .bg-white\/80 {
   background-color: rgb(255 255 255/0.8);
 }
-.bg-\[linear-gradient\(0deg\2c _\#000000\2c _\#000000\)\] {
-  background-image: linear-gradient(0deg, #000000, #000000);
+.bg-\[linear-gradient\(0deg\2c _\#232328\2c _\#232328\)\] {
+  background-image: linear-gradient(0deg, #232328, #232328);
 }
 .bg-cover {
   background-size: cover;
@@ -1537,9 +1534,7 @@ textarea:focus {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     Liberation Mono, Courier New, monospace;
 }
-.font-montrealMono {
-  font-family: var(--font-montreal-mono);
-}
+.font-Inter { font-family: "Inter", "Inter Fallback", system-ui, sans-serif; }
 .text-5xl {
   font-size: 3rem;
   line-height: 1;
@@ -1845,23 +1840,23 @@ html {
   line-height: 96.5%;
 }
 :root {
-  --color-background: #2E2E30;
-  --color-foreground: #fffbf2;
-  --color-primary: #c10206;
-  --color-primary-strong: #a50113;
-  --color-secondary-100: #fffbf2;
-  --color-secondary-200: #dfe2db;
-  --color-secondary-300: #dfe2db;
-  --color-secondary-400: #c10206;
-  --color-secondary-50: #fffbf2;
-  --color-secondary-75: #dfe2db;
-  --color-accent-200: #fffbf2;
-  --color-text-bg: #fffbf2;
-  --color-accent-400: #dfe2db;
-  --color-accent-500: #dfe2db;
-  --color-accent-600: #a50113;
-  --color-error: #a50113;
-  --color-ad1a1a: #c10206;
+  --color-background: #232322;
+  --color-foreground: #F7F6F3;
+  --color-primary: #C1BBAE;
+  --color-primary-strong: #C1BBAE;
+  --color-secondary-100: #F7F6F3;
+  --color-secondary-200: #E5E4DF;
+  --color-secondary-300: #E5E4DF;
+  --color-secondary-400: #C1BBAE;
+  --color-secondary-50: #F7F6F3;
+  --color-secondary-75: #E5E4DF;
+  --color-accent-200: #F7F6F3;
+  --color-text-bg: #F7F6F3;
+  --color-accent-400: #E5E4DF;
+  --color-accent-500: #E5E4DF;
+  --color-accent-600: #C1BBAE;
+  --color-error: #C1BBAE;
+  --color-ad1a1a: #C1BBAE;
   --text-mono: clamp(0.6rem, 0.5143rem + 0.3571vi, 0.9rem);
   --text-skill: clamp(0.8rem, 0.5143rem + 0.3571vi, 0.9rem);
   --text-base-small: 1rem;
@@ -2516,34 +2511,34 @@ html {
   }
 }
 .pointer-events-auto.rounded-full.justify-center.overflow-hidden.flex.h-fit.w-fit.items-center {
-  background-color: #c10206;
+  background-color: #C1BBAE;
 }
 .pointer-events-auto.rounded-full .bg-\[var\(--color-accent-600\)\] {
-  background-color: #a50113;
+  background-color: #C1BBAE;
 }
 body {
-  background-color: #2E2E30;
+  background-color: #232322;
 }
 .bg-\[var\(--color-secondary-300\)\] {
-  background-color: #000000;
+  background-color: #232328;
 }
 .bg-\[var\(--color-secondary-400\)\] {
-  background-color: #000000;
+  background-color: #232328;
 }
 .bg-\[var\(--color-secondary-50\)\] {
-  background-color: #000000;
-  color: #fffbf2;
+  background-color: #232328;
+  color: #F7F6F3;
 }
 input,
 textarea {
-  color: #fffbf2;
+  color: #F7F6F3;
 }
 input::placeholder,
 textarea::placeholder {
-  color: #dfe2db;
+  color: #E5E4DF;
 }
 .pointer-events-auto.rounded-full.justify-center.overflow-hidden.flex.h-fit.w-fit.items-center * {
-  color: #fffbf2;
+  color: #F7F6F3;
 }
 
 /* ---- homepage background ---- */
@@ -2557,17 +2552,17 @@ section.mb-\[-100svh\] {
 /* ---- section separation ---- */
 #Services .section-padding {
   background-image: radial-gradient(1100px 420px at 50% 0%, rgba(0, 0, 0, 0.045), transparent 62%);
-  background-color: #000000;
+  background-color: #232328;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 #Works .section-padding {
   background-image: radial-gradient(1100px 420px at 50% 0%, rgba(0, 0, 0, 0.055), transparent 62%);
-  background-color: #000000;
+  background-color: #232328;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 #About .section-padding {
   background-image: radial-gradient(1100px 420px at 50% 0%, rgba(0, 0, 0, 0.04), transparent 62%);
-  background-color: #000000;
+  background-color: #232328;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 a:focus,
@@ -2584,9 +2579,9 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #fffbf2;
+  outline: 2px solid #F7F6F3;
   outline-offset: 3px;
-  box-shadow: 0 0 0 2px #2E2E30;
+  box-shadow: 0 0 0 2px #232322;
 }
 .skip-link {
   position: fixed;
@@ -2594,8 +2589,8 @@ select:focus-visible,
   top: 0;
   z-index: 99999;
   padding: 0.75rem 1rem;
-  background: #fffbf2;
-  color: #2E2E30;
+  background: #F7F6F3;
+  color: #232322;
   font-weight: 600;
   border-radius: 0 0 0.5rem 0;
 }
@@ -2652,14 +2647,14 @@ section.mb-\[-100svh\] > .section-padding-equal {
 }
 
 /* ===== palette: Guardsman Red / Madder / Aesthetic White / Pale Powder / Aurora Black / Rich Black (added) ===== */
-.bg-\[linear-gradient\(0deg\2c _\#000000\2c _\#000000\)\] {
+.bg-\[linear-gradient\(0deg\2c _\#232328\2c _\#232328\)\] {
   background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/assets/images/letshappen.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 section.mb-\[-100svh\] {
-  background-color: #2E2E30;
+  background-color: #232322;
 }
 
 /* ===== services card 3 sticky offset (added) ===== */
@@ -2680,7 +2675,21 @@ section.mb-\[-100svh\] {
 /* ===== services sticky fixes: card 3 hold spacer (added) ===== */
 .h-\[8em\] {
   height: 8em;
-}</style>
+}<style data-precedence="next">h1,h2,h3,h4,h5,h6{font-family:"Bebas Neue",Impact,"Arial Black",sans-serif;letter-spacing:-0.025em;}</style><style id="yn-typography-style">@font-face { font-family: 'Bebas Neue'; src: url(/fonts/BebasNeue-Regular.ttf) format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Inter'; src: url(/fonts/Inter-Regular.ttf) format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Inter'; src: url(/fonts/Inter-SemiBold.ttf) format('truetype'); font-weight: 600; }
+@font-face { font-family: 'Inter'; src: url(/fonts/Inter-Medium.ttf) format('truetype'); font-weight: 500; }
+@font-face { font-family: 'Architects Daughter'; src: url(/fonts/ArchitectsDaughter-Regular.ttf) format('truetype'); font-weight: 400; }
+:root { --font-headline: 'Bebas Neue', Impact, 'Arial Black', sans-serif; --font-body: 'Inter', system-ui, -apple-system, sans-serif; --font-accent: 'Architects Daughter', system-ui, sans-serif; }
+body, html, .font-Inter, .font-geist-sans { font-family: var(--font-body); font-size: 18px; line-height: 1.65; letter-spacing: 0; }
+@media (max-width: 768px) { body, html { font-size: 16px; line-height: 1.65; } }
+h1 { font-family: var(--font-headline); font-weight: 400; font-size: 64px; line-height: 1.06; letter-spacing: -0.025em; }
+h2, h3, h4, h5, h6 { font-family: var(--font-headline); font-weight: 400; font-size: 32px; line-height: 1.18; letter-spacing: -0.015em; }
+@media (max-width: 768px) { h1 { font-size: 40px; line-height: 1.06; } h2, h3, h4, h5, h6 { font-size: 26px; line-height: 1.18; } }
+button, [role="button"], a[href="#Contact"], .button, input[type="submit"] { font-family: var(--font-body); font-weight: 600; font-size: 14px; line-height: 1.2; letter-spacing: 0.015em; }
+caption, figcaption, .caption, .author, .page-meta, .meta { font-family: var(--font-body); font-weight: 500; font-size: 12px; line-height: 1.4; letter-spacing: 0.04em; }
+.accent-notes, .accent, .note, .notes { font-family: var(--font-accent); font-size: 18px; line-height: 1.2; }
+</style>
     <link
       rel="preload"
       as="script"
@@ -2733,7 +2742,7 @@ section.mb-\[-100svh\] {
       type="text/javascript"
     ></script>
     <meta name="next-size-adjust" content="" />
-    <meta name="theme-color" content="#2E2E30" />
+    <meta name="theme-color" content="#232322" />
     <link rel="canonical" href="https://yesheyngedup.com/" />
     <link rel="sitemap" href="/sitemap.xml" />
     <title>Yeshey Ngedup - Backend & Database Developer</title>
@@ -2820,7 +2829,7 @@ section.mb-\[-100svh\] {
     ></script>
   </head>
   <body
-    class="font-montrealMono __variable_a8863e __variable_c4ef81 __variable_f367f3 antialiased"
+    class="font-Inter __variable_a8863e __variable_c4ef81 __variable_f367f3 antialiased"
   >
     <div
       class="fixed top-0 left-0 z-[15] flex h-screen w-screen bg-secondary-400"
@@ -4694,7 +4703,7 @@ class="section-padding rounded-t-3xl bg-[var(--color-secondary-400)] text-[var(-
         class="section-padding-x translate-y-[-20vh] sm:translate-y-[-80vh] py-[var(--space-lg)]"
       >
         <div
-          class="relative flex h-full w-full flex-col items-center justify-between rounded-md bg-[linear-gradient(0deg,_#000000,_#000000)] bg-cover border border-white/10 shadow-lg backdrop-blur-xl p-[var(--space-md)]"
+          class="relative flex h-full w-full flex-col items-center justify-between rounded-md bg-[linear-gradient(0deg,_#232328,_#232328)] bg-cover border border-white/10 shadow-lg backdrop-blur-xl p-[var(--space-md)]"
         >
           <h2
             class="max-w-[10ch] text-center text-[length:var(--text-heading-1)] font-semibold uppercase text-[var(--color-accent-400)]"
@@ -5105,13 +5114,13 @@ document.getElementById('contact-form').addEventListener('submit', async (e) => 
       (self.__next_f=self.__next_f||[]).push([0])
     </script>
     <script type="text/javascript">
-      self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:I[8815,[\"177\",\"static/chunks/app/app-layout.js\"],\"default\"]\n3:I[7555,[],\"\"]\n4:I[1295,[],\"\"]\n5:I[6874,[\"592\",\"static/chunks/c15bf2b0-d67976aba37a88f8.js\",\"874\",\"static/chunks/874-8179e1aff5ec9a87.js\",\"6\",\"static/chunks/6-37ca770f622b4e06.js\",\"974\",\"static/chunks/app/home-page.js\"],\"\"]\n6:I[9960,[\"874\",\"static/chunks/874-8179e1aff5ec9a87.js\",\"345\",\"static/chunks/app/not-found-page.js\"],\"default\"]\n7:I[1966,[\"592\",\"static/chunks/c15bf2b0-d67976aba37a88f8.js\",\"874\",\"static/chunks/874-8179e1aff5ec9a87.js\",\"6\",\"static/chunks/6-37ca770f622b4e06.js\",\"974\",\"static/chunks/app/home-page.js\"],\"default\"]\n8:I[6929,[\"592\",\"static/chunks/c15bf2b0-d67976aba37a88f8.js\",\"874\",\"static/chunks/874-8179e1aff5ec9a87.js\",\"6\",\"static/chunks/6-37ca770f622b4e06.js\",\"974\",\"static/chunks/app/home-page.js\"],\"default\"]\n9:I[8922,[\"592\",\"static/chunks/c15bf2b0-d67976aba37a88f8.js\",\"874\",\"static/chunks/874-8179e1aff5ec9a87.js\",\"6\",\"static/chunks/6-37ca770f622b4e06.js\",\"974\",\"static/chunks/app/home-page.js\"],\"default\"]\na:I[9605,[\"592\",\"static/chunks/c15bf2b0-d67976aba37a88f8.js\",\"874\",\"static/chunks/874-8179e1aff5ec9a87.js\",\"6\",\"static/chunks/6-37ca770f622b4e06.js\",\"974\",\"static/chunks/app/home-page.js\"],\"default\"]\nb:I[9665,[],\"MetadataBoundary\"]\nd:I[9665,[],\"OutletBoundary\"]\n10:I[4911,[],\"AsyncMetadataOutlet\"]\n12:I[9665,[],\"ViewportBoundary\"]\n14:I[6614,[],\"\"]\n:HL[\"/_next/static/media/geist-sans-variable.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/geist-mono-variable.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/montreal-variable.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/montreal-mono-500.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/montreal-mono-400.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/inter-variable.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\""])
+      self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:I[8815,[\"177\",\"static/chunks/app/app-layout.js\"],\"default\"]\n3:I[7555,[],\"\"]\n4:I[1295,[],\"\"]\n5:I[6874,[\"592\",\"static/chunks/c15bf2b0-d67976aba37a88f8.js\",\"874\",\"static/chunks/874-8179e1aff5ec9a87.js\",\"6\",\"static/chunks/6-37ca770f622b4e06.js\",\"974\",\"static/chunks/app/home-page.js\"],\"\"]\n6:I[9960,[\"874\",\"static/chunks/874-8179e1aff5ec9a87.js\",\"345\",\"static/chunks/app/not-found-page.js\"],\"default\"]\n7:I[1966,[\"592\",\"static/chunks/c15bf2b0-d67976aba37a88f8.js\",\"874\",\"static/chunks/874-8179e1aff5ec9a87.js\",\"6\",\"static/chunks/6-37ca770f622b4e06.js\",\"974\",\"static/chunks/app/home-page.js\"],\"default\"]\n8:I[6929,[\"592\",\"static/chunks/c15bf2b0-d67976aba37a88f8.js\",\"874\",\"static/chunks/874-8179e1aff5ec9a87.js\",\"6\",\"static/chunks/6-37ca770f622b4e06.js\",\"974\",\"static/chunks/app/home-page.js\"],\"default\"]\n9:I[8922,[\"592\",\"static/chunks/c15bf2b0-d67976aba37a88f8.js\",\"874\",\"static/chunks/874-8179e1aff5ec9a87.js\",\"6\",\"static/chunks/6-37ca770f622b4e06.js\",\"974\",\"static/chunks/app/home-page.js\"],\"default\"]\na:I[9605,[\"592\",\"static/chunks/c15bf2b0-d67976aba37a88f8.js\",\"874\",\"static/chunks/874-8179e1aff5ec9a87.js\",\"6\",\"static/chunks/6-37ca770f622b4e06.js\",\"974\",\"static/chunks/app/home-page.js\"],\"default\"]\nb:I[9665,[],\"MetadataBoundary\"]\nd:I[9665,[],\"OutletBoundary\"]\n10:I[4911,[],\"AsyncMetadataOutlet\"]\n12:I[9665,[],\"ViewportBoundary\"]\n14:I[6614,[],\"\"]\n:HL[\"/_next/static/media/inter-variable.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/fonts/Inter-Regular.ttf\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/fonts/Inter-Regular.ttf\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/inter-variable.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/inter-variable.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/inter-variable.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\""])
     </script>
     <script type="text/javascript">
       self.__next_f.push([1,"}]\n:HL[\"/_next/static/css/main-styles.css\",\"style\"]\n"])
     </script>
     <script type="text/javascript">
-      self.__next_f.push([1,"0:{\"P\":null,\"b\":\"3NFJVB3YitrIiZqJ0Bx5h\",\"p\":\"\",\"c\":[\"\",\"\"],\"i\":false,\"f\":[[[\"\",{\"children\":[\"__PAGE__\",{}]},\"$undefined\",\"$undefined\",true],[\"\",[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/css/main-styles.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"className\":\"__variable_fb8f2c __variable_f910ec\",\"children\":[\"$\",\"body\",null,{\"className\":\"\\n          font-montrealMono     \\n          __variable_a8863e\\n          __variable_c4ef81\\n          __variable_f367f3\\n          antialiased\\n        \",\"children\":[\"$\",\"$L2\",null,{\"children\":[\"$\",\"$L3\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L4\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[\"$\",\"div\",null,{\"className\":\"min-h-screen flex flex-col items-center justify-center bg-white text-center px-4\",\"children\":[[\"$\",\"h1\",null,{\"className\":\"text-5xl font-bold text-gray-900 mb-4\",\"children\":\"404\"}],[\"$\",\"p\",null,{\"className\":\"text-xl text-gray-700 mb-6\",\"children\":\"Oops! The page you're looking for doesn't exist.\"}],[\"$\",\"$L5\",null,{\"href\":\"/\",\"children\":[\"$\",\"$L6\",null,{\"text\":\"Go Home\"}]}]]}],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]}]}]}]]}],{\"children\":[\"__PAGE__\",[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"$L7\",null,{}],[\"$\",\"header\",null,{\"className\":\"absolute top-0 z-40 w-full\",\"children\":[\"$\",\"div\",null,{\"className\":\" section-padding-x mt-[var(--space-md)] flex flex-row items-start justify-between gap-x-[var(--gap-fluid)] lg:grid lg:grid-cols-12 lg:items-center \",\"children\":[[\"$\",\"div\",null,{\"className\":\"col-span-8 flex flex-col items-start gap-x-[var(--space-2xl)] gap-y-[var(--space-3xs)] lg:flex-row lg:items-center\",\"children\":[\"$\",\"span\",null,{\"className\":\" block w-fit max-w-[14ch] text-balance font-medium leading-snug text-[var(--color-secondary-100)] text-[length:var(--text-base)] sm:max-w-max md:text-[length:var(--text-base-small)] 2xl:text-[length:var(--text-base)] \",\"children\":[\"$\",\"$L8\",null,{\"delay\":1500,\"children\":\"Web Developer \u0026 Designer\"}]}]}],[\"$\",\"nav\",null,{\"className\":\"col-span-4 flex justify-end text-[length:var(--text-base)] md:text-[length:var(--text-base-small)] 2xl:text-[length:var(--text-base)] \",\"children\":[\"$\",\"ul\",null,{\"className\":\" m-0 flex flex-col items-start text-[var(--color-secondary-100)] gap-y-[var(--space-3xs)] md:flex-row md:items-center md:gap-x-[var(--space-2xs)] md:gap-y-0 font-medium  \",\"children\":[[\"$\",\"$L8\",\"Services\",{\"delay\":1500,\"children\":[\"$\",\"li\",\"Services\",{\"className\":\"flex leading-normal  md:leading-snug\",\"children\":[\"$\",\"$L5\",null,{\"href\":\"/#Services\",\"className\":\"group relative block h-fit  overflow-hidden font-medium cursor-pointer select-none\",\"children\":[[\"$\",\"span\",null,{\"className\":\"block w-full transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-0 group-hover:-translate-y-full\",\"children\":\"Services\"}],[\"$\",\"span\",null,{\"aria-hidden\":\"true\",\"className\":\"absolute top-0 left-0 w-full block transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-full group-hover:translate-y-0\",\"children\":\"Services\"}]]}]}]}],[\"$\",\"$L8\",\"Works\",{\"delay\":1500,\"children\":[\"$\",\"li\",\"Works\",{\"className\":\"flex leading-normal  md:leading-snug\",\"children\":[\"$\",\"$L5\",null,{\"href\":\"/#Works\",\"className\":\"group relative block h-fit  overflow-hidden font-medium cursor-pointer select-none\",\"children\":[[\"$\",\"span\",null,{\"className\":\"block w-full transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-0 group-hover:-translate-y-full\",\"children\":\"Works\"}],[\"$\",\"span\",null,{\"aria-hidden\":\"true\",\"className\":\"absolute top-0 left-0 w-full block transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-full group-hover:translate-y-0\",\"children\":\"Works\"}]]}]}]}],[\"$\",\"$L8\",\"About\",{\"delay\":1500,\"children\":[\"$\",\"li\",\"About\",{\"className\":\"flex leading-normal  md:leading-snug\",\"children\":[\"$\",\"$L5\",null,{\"href\":\"/#About\",\"className\":\"group relative block h-fit  overflow-hidden font-medium cursor-pointer select-none\",\"children\":[[\"$\",\"span\",null,{\"className\":\"block w-full transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-0 group-hover:-translate-y-full\",\"children\":\"About\"}],[\"$\",\"span\",null,{\"aria-hidden\":\"true\",\"className\":\"absolute top-0 left-0 w-full block transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-full group-hover:translate-y-0\",\"children\":\"About\"}]]}]}]}],[\"$\",\"$L8\",\"Contact\",{\"delay\":1500,\"children\":[\"$\",\"li\",\"Contact\",{\"className\":\"flex leading-normal  md:leading-snug\",\"children\":[\"$\",\"$L5\",null,{\"href\":\"/#Contact\",\"className\":\"group relative block h-fit  overflow-hidden font-medium cursor-pointer select-none\",\"children\":[[\"$\",\"span\",null,{\"className\":\"block w-full transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-0 group-hover:-translate-y-full\",\"children\":\"Contact\"}],[\"$\",\"span\",null,{\"aria-hidden\":\"true\",\"className\":\"absolute top-0 left-0 w-full block transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-full group-hover:translate-y-0\",\"children\":\"Contact\"}]]}]}]}]]}]}]]}]}],[\"$\",\"$L9\",null,{}],[\"$\",\"$La\",null,{}]],[\"$\",\"$Lb\",null,{\"children\":\"$Lc\"}],null,[\"$\",\"$Ld\",null,{\"children\":[\"$Le\",\"$Lf\",[\"$\",\"$L10\",null,{\"promise\":\"$@11\"}]]}]]}],{},null,false]},null,false],[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$1\",\"3jVu_mJhq6HmGh8jpn1pN\",{\"children\":[[\"$\",\"$L12\",null,{\"children\":\"$L13\"}],[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"}]]}],null]}],false]],\"m\":\"$undefined\",\"G\":[\"$14\",\"$undefined\"],\"s\":false,\"S\":true}\n"])
+      self.__next_f.push([1,"0:{\"P\":null,\"b\":\"3NFJVB3YitrIiZqJ0Bx5h\",\"p\":\"\",\"c\":[\"\",\"\"],\"i\":false,\"f\":[[[\"\",{\"children\":[\"__PAGE__\",{}]},\"$undefined\",\"$undefined\",true],[\"\",[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/css/main-styles.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"className\":\"__variable_fb8f2c __variable_f910ec\",\"children\":[\"$\",\"body\",null,{\"className\":\"\\n          font-Inter     \\n          __variable_a8863e\\n          __variable_c4ef81\\n          __variable_f367f3\\n          antialiased\\n        \",\"children\":[\"$\",\"$L2\",null,{\"children\":[\"$\",\"$L3\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L4\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[\"$\",\"div\",null,{\"className\":\"min-h-screen flex flex-col items-center justify-center bg-white text-center px-4\",\"children\":[[\"$\",\"h1\",null,{\"className\":\"text-5xl font-bold text-gray-900 mb-4\",\"children\":\"404\"}],[\"$\",\"p\",null,{\"className\":\"text-xl text-gray-700 mb-6\",\"children\":\"Oops! The page you're looking for doesn't exist.\"}],[\"$\",\"$L5\",null,{\"href\":\"/\",\"children\":[\"$\",\"$L6\",null,{\"text\":\"Go Home\"}]}]]}],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]}]}]}]]}],{\"children\":[\"__PAGE__\",[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"$L7\",null,{}],[\"$\",\"header\",null,{\"className\":\"absolute top-0 z-40 w-full\",\"children\":[\"$\",\"div\",null,{\"className\":\" section-padding-x mt-[var(--space-md)] flex flex-row items-start justify-between gap-x-[var(--gap-fluid)] lg:grid lg:grid-cols-12 lg:items-center \",\"children\":[[\"$\",\"div\",null,{\"className\":\"col-span-8 flex flex-col items-start gap-x-[var(--space-2xl)] gap-y-[var(--space-3xs)] lg:flex-row lg:items-center\",\"children\":[\"$\",\"span\",null,{\"className\":\" block w-fit max-w-[14ch] text-balance font-medium leading-snug text-[var(--color-secondary-100)] text-[length:var(--text-base)] sm:max-w-max md:text-[length:var(--text-base-small)] 2xl:text-[length:var(--text-base)] \",\"children\":[\"$\",\"$L8\",null,{\"delay\":1500,\"children\":\"Web Developer \u0026 Designer\"}]}]}],[\"$\",\"nav\",null,{\"className\":\"col-span-4 flex justify-end text-[length:var(--text-base)] md:text-[length:var(--text-base-small)] 2xl:text-[length:var(--text-base)] \",\"children\":[\"$\",\"ul\",null,{\"className\":\" m-0 flex flex-col items-start text-[var(--color-secondary-100)] gap-y-[var(--space-3xs)] md:flex-row md:items-center md:gap-x-[var(--space-2xs)] md:gap-y-0 font-medium  \",\"children\":[[\"$\",\"$L8\",\"Services\",{\"delay\":1500,\"children\":[\"$\",\"li\",\"Services\",{\"className\":\"flex leading-normal  md:leading-snug\",\"children\":[\"$\",\"$L5\",null,{\"href\":\"/#Services\",\"className\":\"group relative block h-fit  overflow-hidden font-medium cursor-pointer select-none\",\"children\":[[\"$\",\"span\",null,{\"className\":\"block w-full transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-0 group-hover:-translate-y-full\",\"children\":\"Services\"}],[\"$\",\"span\",null,{\"aria-hidden\":\"true\",\"className\":\"absolute top-0 left-0 w-full block transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-full group-hover:translate-y-0\",\"children\":\"Services\"}]]}]}]}],[\"$\",\"$L8\",\"Works\",{\"delay\":1500,\"children\":[\"$\",\"li\",\"Works\",{\"className\":\"flex leading-normal  md:leading-snug\",\"children\":[\"$\",\"$L5\",null,{\"href\":\"/#Works\",\"className\":\"group relative block h-fit  overflow-hidden font-medium cursor-pointer select-none\",\"children\":[[\"$\",\"span\",null,{\"className\":\"block w-full transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-0 group-hover:-translate-y-full\",\"children\":\"Works\"}],[\"$\",\"span\",null,{\"aria-hidden\":\"true\",\"className\":\"absolute top-0 left-0 w-full block transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-full group-hover:translate-y-0\",\"children\":\"Works\"}]]}]}]}],[\"$\",\"$L8\",\"About\",{\"delay\":1500,\"children\":[\"$\",\"li\",\"About\",{\"className\":\"flex leading-normal  md:leading-snug\",\"children\":[\"$\",\"$L5\",null,{\"href\":\"/#About\",\"className\":\"group relative block h-fit  overflow-hidden font-medium cursor-pointer select-none\",\"children\":[[\"$\",\"span\",null,{\"className\":\"block w-full transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-0 group-hover:-translate-y-full\",\"children\":\"About\"}],[\"$\",\"span\",null,{\"aria-hidden\":\"true\",\"className\":\"absolute top-0 left-0 w-full block transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-full group-hover:translate-y-0\",\"children\":\"About\"}]]}]}]}],[\"$\",\"$L8\",\"Contact\",{\"delay\":1500,\"children\":[\"$\",\"li\",\"Contact\",{\"className\":\"flex leading-normal  md:leading-snug\",\"children\":[\"$\",\"$L5\",null,{\"href\":\"/#Contact\",\"className\":\"group relative block h-fit  overflow-hidden font-medium cursor-pointer select-none\",\"children\":[[\"$\",\"span\",null,{\"className\":\"block w-full transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-0 group-hover:-translate-y-full\",\"children\":\"Contact\"}],[\"$\",\"span\",null,{\"aria-hidden\":\"true\",\"className\":\"absolute top-0 left-0 w-full block transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-full group-hover:translate-y-0\",\"children\":\"Contact\"}]]}]}]}]]}]}]]}]}],[\"$\",\"$L9\",null,{}],[\"$\",\"$La\",null,{}]],[\"$\",\"$Lb\",null,{\"children\":\"$Lc\"}],null,[\"$\",\"$Ld\",null,{\"children\":[\"$Le\",\"$Lf\",[\"$\",\"$L10\",null,{\"promise\":\"$@11\"}]]}]]}],{},null,false]},null,false],[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$1\",\"3jVu_mJhq6HmGh8jpn1pN\",{\"children\":[[\"$\",\"$L12\",null,{\"children\":\"$L13\"}],[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"}]]}],null]}],false]],\"m\":\"$undefined\",\"G\":[\"$14\",\"$undefined\"],\"s\":false,\"S\":true}\n"])
     </script>
     <script type="text/javascript">
       self.__next_f.push([1,"15:\"$Sreact.suspense\"\n16:I[4911,[],\"AsyncMetadata\"]\nc:[\"$\",\"$15\",null,{\"fallback\":null,\"children\":[\"$\",\"$L16\",null,{\"promise\":\"$@17\"}]}]\n"])
@@ -5120,7 +5129,7 @@ document.getElementById('contact-form').addEventListener('submit', async (e) => 
       self.__next_f.push([1,"f:null\n"])
     </script>
     <script type="text/javascript">
-      self.__next_f.push([1,"13:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}],[\"$\",\"meta\",\"2\",{\"name\":\"theme-color\",\"content\":\"#2E2E30\"}]]\ne:null\n"])
+      self.__next_f.push([1,"13:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}],[\"$\",\"meta\",\"2\",{\"name\":\"theme-color\",\"content\":\"#232322\"}]]\ne:null\n"])
     </script>
     <script type="text/javascript">
       self.__next_f.push([1,"17:{\"metadata\":[[\"$\",\"title\",\"0\",{\"children\":\"Yeshey Ngedup - Backend & Database Developer\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"Portfolio website of Yeshey Ngedup showcasing projects, skills, and contact information.\"}],[\"$\",\"meta\",\"2\",{\"name\":\"keywords\",\"content\":\"Yeshey Ngedup,Backend Developer,Database Developer,Portfolio,Web Developer,Python,JavaScript,PostgreSQL\"}],[\"$\",\"meta\",\"3\",{\"name\":\"creator\",\"content\":\"Yeshey Ngedup\"}],[\"$\",\"meta\",\"4\",{\"property\":\"og:title\",\"content\":\"Yeshey Ngedup - Backend & Database Developer\"}],[\"$\",\"meta\",\"5\",{\"property\":\"og:description\",\"content\":\"Explore the portfolio of Yeshey Ngedup. Backend projects, database design, 2D assets, and more.\"}],[\"$\",\"meta\",\"7\",{\"property\":\"og:site_name\",\"content\":\"Yeshey Ngedup Portfolio\"}],[\"$\",\"meta\",\"9\",{\"property\":\"og:image:width\",\"content\":\"1200\"}],[\"$\",\"meta\",\"10\",{\"property\":\"og:image:height\",\"content\":\"630\"}],[\"$\",\"meta\",\"11\",{\"property\":\"og:image:alt\",\"content\":\"Yeshey Ngedup Portfolio\"}],[\"$\",\"meta\",\"12\",{\"property\":\"og:type\",\"content\":\"website\"}],[\"$\",\"meta\",\"13\",{\"name\":\"twitter:card\",\"content\":\"summary_large_image\"}],[\"$\",\"meta\",\"14\",{\"name\":\"twitter:creator\",\"content\":\"@yeshey_ngedup\"}],[\"$\",\"meta\",\"15\",{\"name\":\"twitter:title\",\"content\":\"Yeshey Ngedup - Backend & Database Developer\"}],[\"$\",\"meta\",\"16\",{\"name\":\"twitter:description\",\"content\":\"Backend projects, database design, 2D assets, and contact info.\"}],[\"$\",\"link\",\"18\",{\"rel\":\"icon\",\"type\":\"image/png\",\"sizes\":\"256x256\",\"href\":\"/favicon.png\"}],[\"$\",\"link\",\"19\",{\"rel\":\"icon\",\"href\":\"/favicon.ico\"}]],\"error\":null,\"digest\":\"$undefined\"}\n11:{\"metadata\":\"$17:metadata\",\"error\":null,\"digest\":\"$undefined\"}\n"])
@@ -5224,7 +5233,7 @@ document.getElementById('contact-form').addEventListener('submit', async (e) => 
           opacity: 100,
           scale: 7,
           showHorizon: true,
-          horizonColor: "#C10206",
+          horizonColor: "#C1BBAE",
           horizonOpacity: 85
         };
 
