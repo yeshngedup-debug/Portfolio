@@ -5,6 +5,81 @@ import { NextResponse } from 'next/server'
 import { db } from '@/server/db/client'
 import { SEED_SETTINGS, SEED_SERVICES, SEED_PROJECTS, SEED_SKILL_GROUPS, SEED_SKILLS, SEED_SOCIAL_LINKS } from '@/server/db/seed'
 
+/**
+ * One slice of the template, flagged by whether it is script
+ * content. Replacements behave differently in each: markup
+ * segments escape HTML entities, script segments (the RSC
+ * flight payload and JSON-LD blocks) keep the raw value so
+ * the embedded JSON stays valid, with only `</` neutralised
+ * so a value cannot close the script block early.
+ */
+type Segment = { text: string; isScript: boolean }
+
+/**
+ * Splits the template at <script> boundaries. The opening tag
+ * stays with the markup before it; the closing tag starts the
+ * next markup segment, so both tags are treated as markup.
+ */
+function segmentByScripts(template: string): Segment[] {
+  const segments: Segment[] = []
+  const openTag = /<script\b[^>]*>/i
+  let rest = template
+  for (;;) {
+    const open = openTag.exec(rest)
+    if (!open) {
+      segments.push({ text: rest, isScript: false })
+      return segments
+    }
+    const openEnd = open.index + open[0].length
+    segments.push({ text: rest.slice(0, openEnd), isScript: false })
+    const close = /<\/script/i.exec(rest.slice(openEnd))
+    if (!close) {
+      segments.push({ text: rest.slice(openEnd), isScript: true })
+      return segments
+    }
+    segments.push({ text: rest.slice(openEnd, openEnd + close.index), isScript: true })
+    rest = rest.slice(openEnd + close.index)
+  }
+}
+
+/** Escapes a value for markup (text or attribute) context. */
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;')
+}
+
+/**
+ * Escapes a value destined for inside a script block: JSON-safe
+ * (backslash and quote) plus `</` → `<\/` so the value cannot
+ * terminate the block. `<\/` is valid JSON and decodes to `</`.
+ */
+function escapeScriptValue(value: string): string {
+  return value
+    .replaceAll('\\', '\\\\')
+    .replaceAll('"', '\\"')
+    .replaceAll('</', '<\\/')
+}
+
+/**
+ * Replaces every occurrence of a seed string with the DB value,
+ * escaping per segment. The seed itself is trusted (committed
+ * template text); only the replacement value is untrusted.
+ */
+function inject(segments: Segment[], seed: string, value: string): Segment[] {
+  const markupValue = escapeHtml(value)
+  const scriptValue = escapeScriptValue(value)
+  return segments.map((segment) => ({
+    ...segment,
+    text: segment.isScript
+      ? segment.text.replaceAll(seed, scriptValue)
+      : segment.text.replaceAll(seed, markupValue),
+  }))
+}
+
 export async function GET(_request: NextRequest) {
   const htmlPath = join(process.cwd(), 'public', 'index.html')
   let html = await readFile(htmlPath, 'utf8')
@@ -20,41 +95,46 @@ export async function GET(_request: NextRequest) {
     })
   }
 
-  const services = await db.query.services.findMany()
-  const projects = await db.query.projects.findMany()
-  const skillGroups = await db.query.skillGroups.findMany()
-  const skills = await db.query.skills.findMany()
-  const socials = await db.query.socialLinks.findMany()
+  // Explicit orderBy: the replacements below correlate rows with
+  // the seed arrays by index, and SQLite returns rows in an
+  // unspecified order without it.
+  const services = await db.query.services.findMany({ orderBy: (s, { asc }) => [asc(s.sortOrder)] })
+  const projects = await db.query.projects.findMany({ orderBy: (p, { asc }) => [asc(p.sortOrder)] })
+  const skillGroups = await db.query.skillGroups.findMany({ orderBy: (g, { asc }) => [asc(g.sortOrder)] })
+  const skills = await db.query.skills.findMany({ orderBy: (s, { asc }) => [asc(s.sortOrder)] })
+  const socials = await db.query.socialLinks.findMany({ orderBy: (s, { asc }) => [asc(s.sortOrder)] })
 
-  html = html.replaceAll(SEED_SETTINGS.siteTitle, settings.siteTitle)
-  html = html.replaceAll(SEED_SETTINGS.seoDescription, settings.seoDescription)
-  html = html.replaceAll(SEED_SETTINGS.heroName, settings.heroName)
-  html = html.replaceAll(SEED_SETTINGS.heroRoleLines.join(' '), settings.heroRoleLines.join(' '))
-  html = html.replaceAll(SEED_SETTINGS.heroBio, settings.heroBio)
-  html = html.replaceAll(SEED_SETTINGS.heroCtaLabel, settings.heroCtaLabel)
-  html = html.replaceAll(SEED_SETTINGS.availabilityLabel, settings.availabilityLabel)
+  let segments = segmentByScripts(html)
+
+  segments = inject(segments, SEED_SETTINGS.siteTitle, settings.siteTitle)
+  segments = inject(segments, SEED_SETTINGS.seoDescription, settings.seoDescription)
+  segments = inject(segments, SEED_SETTINGS.heroName, settings.heroName)
+  segments = inject(segments, SEED_SETTINGS.heroRoleLines.join(' '), settings.heroRoleLines.join(' '))
+  segments = inject(segments, SEED_SETTINGS.heroBio, settings.heroBio)
+  segments = inject(segments, SEED_SETTINGS.heroCtaLabel, settings.heroCtaLabel)
+  segments = inject(segments, SEED_SETTINGS.availabilityLabel, settings.availabilityLabel)
   if (SEED_SETTINGS.availabilityHref && settings.availabilityHref) {
-    html = html.replaceAll(SEED_SETTINGS.availabilityHref, settings.availabilityHref)
+    segments = inject(segments, SEED_SETTINGS.availabilityHref, settings.availabilityHref)
   }
-  html = html.replaceAll(SEED_SETTINGS.servicesHeading, settings.servicesHeading)
-  html = html.replaceAll(SEED_SETTINGS.worksHeading, settings.worksHeading)
-  html = html.replaceAll(SEED_SETTINGS.skillsHeading, settings.skillsHeading)
-  html = html.replaceAll(SEED_SETTINGS.aboutHeading, settings.aboutHeading)
-  html = html.replaceAll(SEED_SETTINGS.philosophyQuote, settings.philosophyQuote)
-  html = html.replaceAll(SEED_SETTINGS.contactHeading, settings.contactHeading)
+  segments = inject(segments, SEED_SETTINGS.servicesHeading, settings.servicesHeading)
+  segments = inject(segments, SEED_SETTINGS.worksHeading, settings.worksHeading)
+  segments = inject(segments, SEED_SETTINGS.skillsHeading, settings.skillsHeading)
+  segments = inject(segments, SEED_SETTINGS.aboutHeading, settings.aboutHeading)
+  segments = inject(segments, SEED_SETTINGS.philosophyQuote, settings.philosophyQuote)
+  segments = inject(segments, SEED_SETTINGS.contactHeading, settings.contactHeading)
   if (SEED_SETTINGS.closerHeading && settings.closerHeading) {
-    html = html.replaceAll(SEED_SETTINGS.closerHeading, settings.closerHeading)
+    segments = inject(segments, SEED_SETTINGS.closerHeading, settings.closerHeading)
   }
-  html = html.replaceAll(SEED_SETTINGS.localTimeZone, settings.localTimeZone)
+  segments = inject(segments, SEED_SETTINGS.localTimeZone, settings.localTimeZone)
   if (SEED_SETTINGS.footerNote && settings.footerNote) {
-    html = html.replaceAll(SEED_SETTINGS.footerNote, settings.footerNote)
+    segments = inject(segments, SEED_SETTINGS.footerNote, settings.footerNote)
   }
 
   for (let i = 0; i < SEED_SETTINGS.aboutBlocks.length; i++) {
     const seedBlock = SEED_SETTINGS.aboutBlocks[i]!
-    const rowBlock = settings.aboutBlocks[i]!
+    const rowBlock = settings.aboutBlocks[i]
     if (seedBlock && rowBlock && seedBlock.text) {
-      html = html.replaceAll(seedBlock.text, rowBlock.text)
+      segments = inject(segments, seedBlock.text, rowBlock.text)
     }
   }
 
@@ -62,10 +142,10 @@ export async function GET(_request: NextRequest) {
     const seed = SEED_SERVICES[i]!
     const row = services[i]
     if (!row) continue
-    html = html.replaceAll(seed.title, row.title)
-    html = html.replaceAll(seed.description, row.description)
+    segments = inject(segments, seed.title, row.title)
+    segments = inject(segments, seed.description, row.description)
     if (seed.tags.join(', ') !== row.tags.join(', ')) {
-      html = html.replaceAll(seed.tags.join(', '), row.tags.join(', '))
+      segments = inject(segments, seed.tags.join(', '), row.tags.join(', '))
     }
   }
 
@@ -73,34 +153,34 @@ export async function GET(_request: NextRequest) {
     const seed = SEED_PROJECTS[i]!
     const row = projects[i]
     if (!row) continue
-    html = html.replaceAll(seed.title, row.title)
-    html = html.replaceAll(seed.category, row.category)
-    html = html.replaceAll(seed.summary, row.summary)
+    segments = inject(segments, seed.title, row.title)
+    segments = inject(segments, seed.category, row.category)
+    segments = inject(segments, seed.summary, row.summary)
   }
 
   for (let i = 0; i < SEED_SKILL_GROUPS.length; i++) {
     const seed = SEED_SKILL_GROUPS[i]!
     const row = skillGroups[i]
     if (!row) continue
-    html = html.replaceAll(seed.title, row.title)
+    segments = inject(segments, seed.title, row.title)
   }
 
   for (let i = 0; i < SEED_SKILLS.length; i++) {
     const seed = SEED_SKILLS[i]!
     const row = skills[i]
     if (!row) continue
-    html = html.replaceAll(seed.name, row.name)
+    segments = inject(segments, seed.name, row.name)
   }
 
   for (let i = 0; i < SEED_SOCIAL_LINKS.length; i++) {
     const seed = SEED_SOCIAL_LINKS[i]!
     const row = socials[i]
     if (!row) continue
-    html = html.replaceAll(seed.label, row.label)
-    html = html.replaceAll(seed.url, row.url)
+    segments = inject(segments, seed.label, row.label)
+    segments = inject(segments, seed.url, row.url)
   }
 
-  return new NextResponse(html, {
+  return new NextResponse(segments.map((segment) => segment.text).join(''), {
     headers: {
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-cache, no-store, must-revalidate',
