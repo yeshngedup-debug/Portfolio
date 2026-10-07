@@ -1,22 +1,28 @@
-import { asc, eq } from 'drizzle-orm'
 import { cacheLife, cacheTag } from 'next/cache'
-import { db } from '../db/client'
-import { services } from '../db/schema'
+import { createPublicClient } from '@/lib/supabase/public'
+import { unwrap } from './query'
+import { toService, type Service } from './types'
 
-export type Service = typeof services.$inferSelect
+export type { Service }
 
 /**
  * The service cards the public site renders, in card order.
  *
- * `visible` is filtered and `sortOrder` is sorted in SQL, not in JS: a cached
- * function must return what the query returned, and re-ordering or filtering
- * here would mean the cache tag was applied to a different set of rows than
- * the ones a revalidation invalidates.
+ * Filtered and sorted in the query, not in JS: a cached function must return
+ * what the query returned. RLS enforces `visible` as well.
  */
 export async function getVisibleServices(): Promise<Service[]> {
   'use cache'
   cacheTag('services')
   cacheLife('hours')
 
-  return db.select().from(services).where(eq(services.visible, true)).orderBy(asc(services.sortOrder))
+  const rows = unwrap(
+    await createPublicClient()
+      .from('services')
+      .select('*')
+      .eq('visible', true)
+      .order('sort_order', { ascending: true }),
+    'getVisibleServices',
+  )
+  return rows.map(toService)
 }

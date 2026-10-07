@@ -1,0 +1,236 @@
+/*
+ * Login surface — layout and colour only. The type scale belongs to the
+ * generated globals.css (its h1, .caption, .accent-notes and button rules
+ * plus the 48rem breakpoint), so this file never sets font-size,
+ * font-family, weight or letter-spacing on those elements.
+ *
+ * Palette: Onyx #232322 canvas (the site's own background), Porcelain
+ * #F7F6F3 type, Silver Mist #C1BBAE accents, Pure White / Graphite Black
+ * #232328 for the primary action, Soft Stone #E5E4DF hairlines. Spacing
+ * comes from the sheet's --space-* tokens; radii follow its conventions
+ * (0.75rem inputs, 9999px pills, 0.5rem .rounded-lg).
+ */
+
+:global(body) {
+  background-color: #232322; /* Onyx — no white flash while the page paints */
+}
+
+.page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  min-height: 100svh;
+  padding: var(--space-xl) var(--space-md);
+  background-color: #232322; /* Onyx */
+  color: #f7f6f3; /* Porcelain */
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 30rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #c1bbae; /* Silver Mist */
+  text-transform: uppercase;
+}
+
+.headline {
+  margin: 0;
+  color: #f7f6f3; /* Porcelain — size and face come from the h1 rule */
+}
+
+.lede {
+  margin: 0;
+  max-width: 36ch;
+  /* Brand body line height: beats the sheet's generic p rule (132.5%). */
+  line-height: 1.65;
+}
+
+.email {
+  color: #c1bbae; /* Silver Mist */
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.label {
+  color: #c1bbae; /* Silver Mist */
+  text-transform: uppercase;
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-2xs) var(--space-xs);
+  /* A standalone form needs a visible field boundary; the sheet's own
+     inputs sit in a dark section with placeholders carrying the edge. */
+  border: 1px solid #c1bbae; /* Silver Mist */
+  border-radius: 0.75rem; /* the sheet's input radius */
+  background-color: transparent;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.input:hover {
+  border-color: #e5e4df; /* Soft Stone */
+}
+
+.input:focus-visible {
+  border-color: #f7f6f3; /* Porcelain */
+  outline-color: #c1bbae; /* Silver Mist ring, ~9:1 on the canvas */
+}
+
+.input[aria-invalid='true'] {
+  /* Non-colour cue that pairs with the error text below the field. */
+  border-style: dashed;
+}
+
+.error {
+  margin: 0;
+  padding: var(--space-2xs) var(--space-xs);
+  border-left: 3px solid #232328; /* Graphite Black */
+  border-radius: 0.5rem; /* .rounded-lg convention */
+  background-color: #c1bbae; /* Silver Mist */
+  color: #232322; /* Onyx — ~9:1 on Silver Mist */
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.submit {
+  padding: var(--space-2xs) var(--space-md);
+  border: 1px solid #f7f6f3;
+  border-radius: 9999px;
+  background-color: #f7f6f3; /* Porcelain */
+  color: #232328; /* Graphite Black */
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.submit:hover:not(:disabled) {
+  background-color: #c1bbae; /* Silver Mist */
+  border-color: #c1bbae;
+}
+
+.submit:focus-visible {
+  outline: 2px solid #c1bbae;
+  outline-offset: 2px;
+}
+
+.submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Continue is an <a>: the global .button class carries the CTA type. */
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xs) var(--space-md);
+  border: 1px solid #f7f6f3;
+  border-radius: 9999px;
+  background-color: #f7f6f3;
+  color: #232328;
+  text-decoration: none;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.primary:hover {
+  background-color: #c1bbae;
+  border-color: #c1bbae;
+}
+
+.primary:focus-visible {
+  outline: 2px solid #c1bbae;
+  outline-offset: 2px;
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xs) var(--space-md);
+  border: 1px solid #c1bbae;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: #c1bbae;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.secondary:hover {
+  background-color: #c1bbae;
+  color: #232322;
+}
+
+.secondary:focus-visible {
+  outline: 2px solid #c1bbae;
+  outline-offset: 2px;
+}
+
+.accent {
+  margin: 0;
+  color: #c1bbae; /* Silver Mist — Architects Daughter via .accent-notes */
+}
+
+.backLink {
+  margin: 0;
+}
+
+.backLink a {
+  color: #f7f6f3;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.3s;
+}
+
+.backLink a:hover {
+  color: #c1bbae;
+}
+
+.backLink a:focus-visible {
+  color: #c1bbae;
+  outline: 2px solid #c1bbae;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .submit,
+  .primary,
+  .secondary,
+  .backLink a {
+    transition: none;
+  }
+}

@@ -1,19 +1,23 @@
-import { asc, eq, isNotNull } from 'drizzle-orm'
 import { cacheLife, cacheTag } from 'next/cache'
-import { db } from '../db/client'
-import { socialLinks } from '../db/schema'
+import { createPublicClient } from '@/lib/supabase/public'
+import { unwrap } from './query'
+import { toSocialLink, type SocialLink } from './types'
 
-export type SocialLink = typeof socialLinks.$inferSelect
+export type { SocialLink }
 
-/** The footer social links, in display order. Invisible links are dropped in SQL. */
+/** The footer social links, in display order. Hidden links are filtered out (query + RLS). */
 export async function getVisibleSocialLinks(): Promise<SocialLink[]> {
   'use cache'
   cacheTag('socials')
   cacheLife('hours')
 
-  return db
-    .select()
-    .from(socialLinks)
-    .where(eq(socialLinks.visible, true))
-    .orderBy(asc(socialLinks.sortOrder))
+  const rows = unwrap(
+    await createPublicClient()
+      .from('social_links')
+      .select('*')
+      .eq('visible', true)
+      .order('sort_order', { ascending: true }),
+    'getVisibleSocialLinks',
+  )
+  return rows.map(toSocialLink)
 }

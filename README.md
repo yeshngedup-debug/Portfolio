@@ -3,17 +3,24 @@
 Portfolio site rebuilt as a Next.js 16 App Router application around the
 recovered static export. The public page is a React port of the export's
 client code and stylesheet, held to the original by a screenshot-diff
-fidelity gate. The database and auth layers are in place for the planned
-admin surface, which is not yet wired.
+fidelity gate. Content lives in Supabase (Postgres + Auth); the admin
+surface that edits it is the next phase.
 
 ## Quick start
 
+Content lives in Supabase project `kqioxzxekvttqfpuzfeg`, so every device sees the
+same data. `.env.local` needs `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (both public by design; RLS protects
+the data).
+
 ```bash
 npm install
-npm run setup        # db:migrate + db:seed (idempotent)
+npx supabase login                                   # once, opens the browser
+npx supabase link --project-ref kqioxzxekvttqfpuzfeg # once, asks for the DB password
+npm run db:push      # apply supabase/migrations (schema, RLS, initial content)
 npm run dev          # http://localhost:3000
 npm run verify       # typecheck + lint + test + build
-npm run test:visual  # fidelity gate (seed + build + capture + diff)
+npm run test:visual  # fidelity gate (build + capture + diff)
 ```
 
 ## Scripts
@@ -26,7 +33,8 @@ npm run test:visual  # fidelity gate (seed + build + capture + diff)
 | `typecheck` / `lint` | `tsc --noEmit` / ESLint 9 flat config |
 | `verify` | The four gates above, in order |
 | `test:visual` | Playwright fidelity capture + `scripts/compare-fidelity.mjs` |
-| `db:generate` / `db:migrate` / `db:seed` | Drizzle migrations and seed |
+| `db:push` | Apply `supabase/migrations` to the linked project |
+| `db:seed-sql` | Regenerate the initial-content migration from `seed-data.ts` |
 
 ## Architecture
 
@@ -54,20 +62,32 @@ npm run test:visual  # fidelity gate (seed + build + capture + diff)
   public/_oldnext`). Mapped to `public/_oldnext` it reproduces the committed
   baseline to within 0.03% per region, so it is the reference for DOM and
   computed-style questions.
-- **`src/server/db/`** — Drizzle schema (users, sessions, siteSettings,
-  services, projects, skillGroups, skills, socialLinks, media,
-  contactMessages, rateLimits, testimonials), libSQL/SQLite client with
-  `PRAGMA foreign_keys = ON`, idempotent seed transcribed from the live site.
+- **`supabase/migrations/`** — the schema (9 tables), Row Level Security
+  policies and the initial content. Visitors read published/visible rows
+  only; writes need a signed-in user listed in `public.admins`. The content
+  migration is generated from `src/server/content/seed-data.ts`, which is
+  transcribed from `public/index.html`.
+- **`src/lib/supabase/`** — clients: `public.ts` (signed-out, safe inside
+  `'use cache'`), `server.ts` (the signed-in user, per request), `client.ts`
+  (browser), plus `database.types.ts`.
 - **`src/server/content/`** — cached readers (`cacheTag` + `cacheLife('hours')`)
-  for settings, services, projects, skills, socials. Not used by the page yet.
-- **`src/server/auth/`** — Argon2id password hashing (pinned parameters,
-  `$argon2id$`-only verification) and SHA-256-hashed session tokens
-  (32-byte CSPRNG, 30-day TTL, SQL-enforced expiry). Cookie setting,
-  login/logout actions and `/admin` middleware are the next phase.
-- **`src/server/rate-limit.ts`** — atomic single-statement fixed-window
-  limiter (`ON CONFLICT DO UPDATE`), safe under the libSQL single-connection
-  file mode where transactions would fail.
-- **`src/instrumentation.ts`** — prunes expired sessions at server boot.
+  for settings, services, projects, skills, socials, mapping rows to typed
+  camelCase objects. Not used by the page yet.
+- **`src/proxy.ts`** — refreshes the Supabase session on `/admin` and
+  `/login` only.
+- **`src/app/login/`** — the CMS sign-in surface, built as a second root
+  layout so the fidelity-gated `(site)` tree stays untouched. The brand
+  type scale comes from the generated sheet's element rules (`h1`,
+  `.caption`, `.accent-notes`, `button`); this folder only owns layout
+  and colour in `login.module.css`. Sign-in runs as a **server action**
+  (`actions.ts`) — the CSP's `connect-src 'self'` rules out a browser
+  call to `*.supabase.co` — with the zod schema in `validation.ts` as
+  the boundary and `sanitizeNext` allowlisting the `?next=` redirect to
+  same-origin paths. Auth failures return one generic sentence to the
+  browser; status/code/message go to the server log only. `/admin` does
+  not exist yet, so a successful sign-in lands on the signed-in panel
+  at `/login` (`DEFAULT_NEXT`, switch it to `/admin` when the shell
+  lands).
 - **`next.config.ts`** — security headers (CSP, HSTS in production,
   X-Frame-Options, Referrer-Policy, Permissions-Policy).
 
@@ -82,21 +102,23 @@ run the spec with `CAPTURE_TARGET=baseline` against the oracle server.
 
 ## Caveat: the page is not CMS-driven yet
 
-The page reproduces the original's hardcoded content, so edits to the seeded
-database do not appear on it. Making it CMS-driven means feeding the content
+The page reproduces the original's hardcoded content, so edits in Supabase do
+not appear on it yet. Making it CMS-driven means feeding the content
 readers into the components while keeping the fidelity gate green.
 
 ## Tests
 
-Vitest covers password hashing, slug generation, schema, seed idempotency
-(the seed is pinned to `public/index.html`), content visibility, session
-lifecycle, the rate limiter (including concurrent bursts), and the
-stylesheet contract (`tests/unit/design-tokens.test.ts` checks that
+Vitest covers the access rules (`tests/integration/rls.test.ts` runs the real
+migrations on in-memory Postgres via PGlite and checks visitors, signed-in
+non-admins and admins), the content readers (mocked supabase-js), the
+seeded content (pinned to `public/index.html`), slug generation, the login
+boundary (credential schema plus the `?next=` same-origin allowlist), and
+the stylesheet contract (`tests/unit/design-tokens.test.ts` checks that
 `globals.css` matches the generator output, the sheet order and the font
 rules).
 
 ## Stack
 
-Next.js 16 · React 19 · TypeScript 5.9 (strict) · Drizzle + libSQL ·
+Next.js 16 · React 19 · TypeScript 5.9 (strict) · Supabase (Postgres, Auth, RLS) ·
 Tailwind v3 compiled CSS (verbatim) · GSAP · Framer Motion · Lenis ·
-Argon2id · Vitest 5 · Playwright
+Vitest 5 · Playwright

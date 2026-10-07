@@ -1,20 +1,9 @@
-import { createTempDbUrl } from '../helpers/temp-db'
-
 /**
- * Runs before any test module is imported, which matters because
- * `src/server/db/client.ts` reads `DATABASE_URL` when `db` is initialised at
- * module scope.
+ * Runs before any test module is imported.
  *
- * Pointing at a throwaway database keeps a test run from ever touching
- * `dev.db`. `??=` leaves an explicit `DATABASE_URL` alone so a single spec can
- * still choose its own. The directory is registered rather than deleted here,
- * because a worker still holds the SQLite file handle when its `afterAll`
- * runs — see `tests/setup/global.ts`.
+ * Unit tests mock supabase-js, so these values only need to exist. They are
+ * assigned with `=`, never `??=`: a developer's real project URL in the shell
+ * must never reach a test, so no test can ever talk to the live project.
  */
-process.env.DATABASE_URL ??= createTempDbUrl('portfolio-env-').url
-
-/**
- * Fixed so the Task 6+ auth tests hash deterministically. Not a real secret,
- * and never used outside tests — `tests/setup/env.ts` is test-only.
- */
-process.env.AUTH_SECRET ??= 'test-only-auth-secret'
+process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://test-project.supabase.co'
+process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_test'

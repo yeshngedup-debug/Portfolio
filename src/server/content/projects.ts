@@ -1,35 +1,39 @@
-import { and, asc, eq, isNotNull } from 'drizzle-orm'
 import { cacheLife, cacheTag } from 'next/cache'
-import { db } from '../db/client'
-import { projects } from '../db/schema'
+import { createPublicClient } from '@/lib/supabase/public'
+import { createServerSupabase } from '@/lib/supabase/server'
+import { unwrap } from './query'
+import { toProject, type Project } from './types'
 
-export type Project = typeof projects.$inferSelect
+export type { Project }
 
 /**
  * The work grid the public site renders, in card order.
  *
- * `publishedAt` is the only visibility control in this schema (`schema.ts` says
- * so on the column, and `status` is editorial state only), so `is not null` is
- * the whole predicate. Filtered in SQL rather than JS for the same reason as
- * the services read: what gets cached must be what the query returned.
+ * `published_at` is the only visibility control (`status` is editorial state
+ * only). Filtered in the query *and* by RLS: the explicit filter states the
+ * rule here, and RLS guarantees it even if this line is ever dropped.
  */
 export async function getPublishedProjects(): Promise<Project[]> {
   'use cache'
   cacheTag('projects')
   cacheLife('hours')
 
-  return db
-    .select()
-    .from(projects)
-    .where(isNotNull(projects.publishedAt))
-    .orderBy(asc(projects.sortOrder))
+  const rows = unwrap(
+    await createPublicClient()
+      .from('projects')
+      .select('*')
+      .not('published_at', 'is', null)
+      .order('sort_order', { ascending: true }),
+    'getPublishedProjects',
+  )
+  return rows.map(toProject)
 }
 
 /**
  * One published project, by slug, for the detail route.
  *
  * Returns `null` rather than throwing: an unknown slug and an unpublished slug
- * are both a 404 to the visitor, and letting the route decide keeps drafts from
+ * are both a 404 to the visitor, and keeping them identical keeps drafts from
  * being distinguishable from missing rows.
  */
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
@@ -37,49 +41,53 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
   cacheTag('projects')
   cacheLife('hours')
 
-  const rows = await db
-    .select()
-    .from(projects)
-    .where(and(eq(projects.slug, slug), isNotNull(projects.publishedAt)))
-    .limit(1)
-
-  return rows[0] ?? null
+  const row = unwrap(
+    await createPublicClient()
+      .from('projects')
+      .select('*')
+      .eq('slug', slug)
+      .not('published_at', 'is', null)
+      .limit(1),
+    'getProjectBySlug',
+  )[0]
+  return row ? toProject(row) : null
 }
 
 /**
  * Every project including drafts, for the admin list.
  *
- * Deliberately unfiltered — the CMS has to show the owner their drafts. The
- * `projects` cache tag is shared with the public reads on purpose: one tag
- * invalidates all four reads, so publishing a draft can never leave a stale
- * public list behind.
+ * **Not cached, and not the public client.** Drafts are only visible to an
+ * admin's session (RLS), and a cached function cannot read the session's
+ * cookies. A non-admin caller simply gets the published rows.
  */
 export async function getAllProjects(): Promise<Project[]> {
-  'use cache'
-  cacheTag('projects')
-  cacheLife('hours')
-
-  return db.select().from(projects).orderBy(asc(projects.sortOrder))
+  const supabase = await createServerSupabase()
+  const rows = unwrap(
+    await supabase.from('projects').select('*').order('sort_order', { ascending: true }),
+    'getAllProjects',
+  )
+  return rows.map(toProject)
 }
 
 /**
  * The rows `app/sitemap.ts` enumerates.
  *
- * Currently the same predicate and projection as `getPublishedProjects` — it
- * selects every column rather than the handful a sitemap needs, so that is the
- * seam to narrow once the route exists. It is kept as its own named function
- * because the sitemap and the work grid are allowed to diverge: the sitemap
- * must keep listing a project that is later hidden from the grid, and that
- * divergence is only visible if the two reads are separate.
+ * Currently the same query as `getPublishedProjects`, kept separate because
+ * the sitemap and the work grid are allowed to diverge (the sitemap must keep
+ * listing a project later hidden from the grid).
  */
 export async function getSitemapProjects(): Promise<Project[]> {
   'use cache'
   cacheTag('projects')
   cacheLife('hours')
 
-  return db
-    .select()
-    .from(projects)
-    .where(isNotNull(projects.publishedAt))
-    .orderBy(asc(projects.sortOrder))
+  const rows = unwrap(
+    await createPublicClient()
+      .from('projects')
+      .select('*')
+      .not('published_at', 'is', null)
+      .order('sort_order', { ascending: true }),
+    'getSitemapProjects',
+  )
+  return rows.map(toProject)
 }
