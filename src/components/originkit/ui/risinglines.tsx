@@ -33,6 +33,9 @@ export default function RisingLines(props: Props) {
     props = { ...COMPONENT_DEFAULTS, ...props }
     const {
         className,
+        id,
+        ariaHidden,
+        canvasId,
         particles,
         color,
         showHorizon,
@@ -429,6 +432,8 @@ export default function RisingLines(props: Props) {
     return (
         <div
             ref={containerRef}
+            id={id}
+            aria-hidden={ariaHidden}
             className={className}
             style={{
                 position: "relative",
@@ -443,6 +448,7 @@ export default function RisingLines(props: Props) {
         >
             <canvas
                 ref={canvasRef}
+                id={canvasId}
                 style={{
                     position: "absolute",
                     inset: 0,
@@ -457,6 +463,9 @@ export default function RisingLines(props: Props) {
 
 type Props = {
     className: string
+    id?: string
+    ariaHidden?: boolean
+    canvasId?: string
     particles: number // 0–1000 spark count at the 800×400 reference frame
     color: string
     // Whole-number panel inputs (scaled internally before use)
