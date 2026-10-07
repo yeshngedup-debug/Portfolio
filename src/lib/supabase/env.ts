@@ -15,7 +15,9 @@ export function supabaseEnv(): { url: string; publishableKey: string } {
 
   if (!url || !publishableKey) {
     throw new Error(
-      'Supabase is not configured: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local.',
+      'Supabase is not configured: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ' +
+        'in .env.local, or in the project environment variables of whatever platform is serving the build. ' +
+        'These are read on the server, so a missing value 500s every route the proxy touches.',
     )
   }
   return { url, publishableKey }
