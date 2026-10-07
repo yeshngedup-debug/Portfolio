@@ -35,6 +35,20 @@ const SECTIONS = {
   contact: '#Contact',
 } as const
 
+/**
+ * The hero renders the live month ("OCT'26") and the footer a
+ * live clock, so captures depend on the date. The baseline was
+ * captured in October 2026; shifting Date here keeps baseline and
+ * candidate comparable in any month.
+ *
+ * Use setSystemTime (a shifted clock that keeps ticking), NOT
+ * setFixedTime: gsap's ticker measures elapsed time with Date.now,
+ * so a frozen Date stalls every gsap tween (the hero logo, arrow
+ * and CTA never reveal) while Framer Motion, on performance.now,
+ * carries on.
+ */
+const FIXED_NOW = new Date('2026-10-07T10:00:00+06:00')
+
 const target = process.env.CAPTURE_TARGET ?? 'candidate'
 const outDir = join(process.cwd(), 'tests/visual', target)
 
@@ -51,6 +65,7 @@ test.describe(`fidelity capture → tests/visual/${target}`, () => {
       // not design. The export ships prefers-reduced-motion
       // handling, so reduced motion freezes the frames.
       await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.clock.setSystemTime(FIXED_NOW)
       await page.goto('/')
       await page.waitForTimeout(6_000)
       await page.evaluate(() => document.fonts.ready)
