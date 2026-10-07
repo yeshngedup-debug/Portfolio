@@ -5,6 +5,7 @@ import Footer from '@/components/footer'
 import Header from '@/components/header'
 import IntroOverlay from '@/components/fx/intro-overlay'
 import LenisProvider from '@/components/fx/lenis'
+import { Analytics } from '@vercel/analytics/next'
 
 export const metadata = {
   title: 'Yeshey Ngedup - Backend & Database Developer',
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       >
         <LenisProvider>
           <IntroOverlay />
+          <Analytics />
           <Header />
           {children}
           <Footer />

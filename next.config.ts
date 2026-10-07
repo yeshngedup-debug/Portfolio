@@ -21,7 +21,7 @@ const securityHeaders: Array<{ key: string; value: string }> = [
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data:",
       "font-src 'self'",
-      "connect-src 'self'",
+      "connect-src 'self' https://*.vercel-analytics.com",
       "frame-src 'none'",
       "object-src 'none'",
       "base-uri 'self'",
