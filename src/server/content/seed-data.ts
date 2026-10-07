@@ -1,5 +1,5 @@
 /**
- * The live site's content, transcribed from `public/index.html`.
+ * The live site's content, transcribed from `reference/index.html`.
  *
  * Pure data, in the app's camelCase shape. It is the single source for the
  * initial-content migration (`scripts/generate-seed-migration.ts` writes
@@ -17,7 +17,7 @@
 const SEED_PUBLISHED_AT = new Date('2025-01-01T00:00:00.000Z')
 
 /**
- * Every string below was read out of `public/index.html`, never from the plan
+ * Every string below was read out of `reference/index.html`, never from the plan
  * and never from memory. Six values in the plan were wrong and are corrected
  * here; `tests/unit/seed-data.test.ts` asserts each one against the page.
  *

@@ -6,9 +6,9 @@ import { describe, expect, it } from 'vitest'
 /**
  * The page's stylesheet is the recovered export's EFFECTIVE CSS,
  * generated verbatim by scripts/build-legacy-css.mjs:
- *   1. public/index.html inline block 1
+ *   1. reference/index.html inline block 1
  *   2. public/_oldnext/static/css/main-styles.css (linked at hydration)
- *   3. public/index.html yn-typography-style
+ *   3. reference/index.html yn-typography-style
  * That combination (served via scripts/oracle-server.mjs with /_next
  * mapped to public/_oldnext) reproduces the committed fidelity
  * baseline at <=0.03% per region, so these tests pin the generator
@@ -20,9 +20,9 @@ import { describe, expect, it } from 'vitest'
 const read = (p: string) => readFileSync(join(process.cwd(), p), 'utf8').replace(/\r\n/g, '\n')
 const css = read('src/app/globals.css')
 
-const SHEET_1 = '1/3 inline block 1 (public/index.html)'
+const SHEET_1 = '1/3 inline block 1 (reference/index.html)'
 const SHEET_2 = '2/3 main-styles.css (public/_oldnext'
-const SHEET_3 = '3/3 yn-typography-style (public/index.html)'
+const SHEET_3 = '3/3 yn-typography-style (reference/index.html)'
 
 describe('generated legacy stylesheet', () => {
   it('is exactly what the generator produces from the recovered sources', () => {

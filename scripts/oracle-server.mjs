@@ -2,7 +2,9 @@
 // /_next/* chunks resolvable (mapped to reference/_next), so
 // the page hydrates exactly as it did when the baseline was
 // captured. Use it to read computed styles / DOM truth.
-//   node scripts/oracle-server.mjs [port]
+//   node scripts/oracle-server.mjs [port] [nextRoot]
+// The export's index.html lives in reference/ — it cannot stay
+// in public/, or Vercel serves it at "/" and shadows the app route.
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname, join, normalize } from 'node:path'
@@ -21,11 +23,16 @@ const MIME = {
 
 createServer(async (req, res) => {
   let path = decodeURIComponent(new URL(req.url, 'http://x').pathname)
-  if (path === '/') path = '/index.html'
+  // The export's own document is no longer under public/, so "/" is
+  // served from reference/index.html; everything else still comes
+  // from public/ (assets, fonts, _oldnext).
+  if (path === '/') path = '@export/index.html'
   const isNext = path.startsWith('/_next/')
   const base = isNext ? join(root, nextRoot) : join(root, 'public')
-  const file = normalize(join(base, isNext ? path.slice('/_next'.length) : path))
-  if (!file.startsWith(base)) return res.writeHead(403).end()
+  const file = path === '@export/index.html'
+    ? join(root, 'reference', 'index.html')
+    : normalize(join(base, isNext ? path.slice('/_next'.length) : path))
+  if (path !== '@export/index.html' && !file.startsWith(base)) return res.writeHead(403).end()
   try {
     const data = await readFile(file)
     res.writeHead(200, { 'Content-Type': MIME[extname(file)] ?? 'application/octet-stream' })

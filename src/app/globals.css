@@ -2,7 +2,7 @@
    Verbatim effective stylesheet of the recovered export (see script). */
 
 /* ======================================================================
-   1/3 inline block 1 (public/index.html)
+   1/3 inline block 1 (reference/index.html)
    ====================================================================== */
 
 /* ============================================================================
@@ -5187,7 +5187,7 @@ section.mb-\[-100svh\] {
 }
 
 /* ======================================================================
-   3/3 yn-typography-style (public/index.html)
+   3/3 yn-typography-style (reference/index.html)
    ====================================================================== */
 
 @font-face { font-family: 'Bebas Neue'; src: url(/fonts/BebasNeue-Regular.ttf) format('truetype'); font-weight: 400; }

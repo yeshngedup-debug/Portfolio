@@ -13,7 +13,7 @@ import {
 /**
  * Guards the seeded content against drifting from the site being rebuilt.
  *
- * The check cannot be a raw substring search. `public/index.html` renders
+ * The check cannot be a raw substring search. `reference/index.html` renders
  * headings as one `<span>` per *character* and word-lines as `pr-2` spans with
  * no whitespace between them. Measured: `YESHEY` occurs 0 times, and "Build
  * the thing" is unfindable, though both are plainly on the page. So both sides
@@ -47,7 +47,7 @@ function decodeEntities(input: string): string {
 
 const squash = (input: string): string => decodeEntities(input).replace(/\s+/g, '')
 
-const rawHtml = readFileSync(join(process.cwd(), 'public/index.html'), 'utf8')
+const rawHtml = readFileSync(join(process.cwd(), 'reference/index.html'), 'utf8')
 const documentHaystack = squash(rawHtml)
 const visibleHaystack = squash(rawHtml.replace(/<[^>]*>/g, ' '))
 
@@ -55,7 +55,7 @@ function expectOnPage(value: string, label: string): void {
   const needle = squash(value)
   expect(
     documentHaystack.includes(needle) || visibleHaystack.includes(needle),
-    `${label} must appear in public/index.html`,
+    `${label} must appear in reference/index.html`,
   ).toBe(true)
 }
 
