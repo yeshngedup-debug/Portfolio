@@ -14,7 +14,12 @@ const messageSchema = z.object({
 export type ContactState = { ok: boolean; error?: string; fieldErrors?: Record<string, string[]> }
 
 // Naive per-IP throttle: one message per minute per source. In-memory on
-// purpose — enough to stop a script, no infra to run. Resets on cold start.
+// purpose — enough to stop a script, no infra to run. Resets on cold start
+// (Vercel serverless restarts frequently, so this bounds burst abuse within
+// a single function instance, not globally). The honeypot still works, and
+// RLS enforces status='new' on every insert.
+// TODO: upgrade to a durable store (Upstash Redis or a Supabase rate-limit
+// table) when abuse becomes a real problem.
 const lastSent = new Map<string, number>()
 const THROTTLE_MS = 60_000
 
