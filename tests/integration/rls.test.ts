@@ -175,12 +175,17 @@ describe('visitors (anon)', () => {
     ).rejects.toThrow(/permission denied/)
   })
 
-  it('cannot submit contact messages yet (no insert path until the form ships)', async () => {
+  it('can submit contact messages, but only with status new', async () => {
     await expect(
       as(visitor, (tx) =>
         tx.exec(`insert into public.contact_messages (name, email, message) values ('x','x@x.x','x')`),
       ),
-    ).rejects.toThrow(/permission denied/)
+    ).resolves.toBeDefined()
+    await expect(
+      as(visitor, (tx) =>
+        tx.exec(`insert into public.contact_messages (name, email, message, status) values ('x','x@x.x','x','read')`),
+      ),
+    ).rejects.toThrow()
   })
 })
 

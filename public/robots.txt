@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-vryd.onrender.com/sitemap.xml
+Sitemap: https://y3n0portfolio.vercel.app/sitemap.xml

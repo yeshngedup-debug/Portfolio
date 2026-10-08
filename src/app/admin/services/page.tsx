@@ -1,0 +1,44 @@
+import Link from 'next/link'
+import { createServerSupabase } from '@/lib/supabase/server'
+import styles from '../admin.module.css'
+
+export default async function ServicesPage() {
+  const supabase = await createServerSupabase()
+  const { data: services, error } = await supabase
+    .from('services')
+    .select('id, index_label, title, sort_order, visible')
+    .order('sort_order')
+  return (
+    <>
+      <div className={styles.row}>
+        <h1>Services</h1>
+        <Link href="/admin/services/new">+ New</Link>
+      </div>
+      {error ? <p className={styles.error}>{error.message}</p> : null}
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            <th>Index</th>
+            <th>Title</th>
+            <th>Visible</th>
+            <th>Order</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          {(services ?? []).map((s) => (
+            <tr key={s.id}>
+              <td>{s.index_label}</td>
+              <td>{s.title}</td>
+              <td>{s.visible ? 'yes' : 'no'}</td>
+              <td>{s.sort_order}</td>
+              <td>
+                <Link href={`/admin/services/${s.id}`}>Edit</Link>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )
+}

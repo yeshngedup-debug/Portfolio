@@ -23,11 +23,9 @@ export const LoginSchema = z.object({
  * (`?next=https://evil.example` would otherwise hand the user straight
  * to a phishing page after a legitimate login).
  *
- * '/login' is the interim default because it renders the signed-in panel —
- * the only safe landing spot while /admin does not exist yet. Switch this
- * to '/admin' when the admin shell lands.
+ * '/admin' — the admin shell shipped, so sign-ins land there now.
  */
-export const DEFAULT_NEXT = '/login'
+export const DEFAULT_NEXT = '/admin'
 
 /**
  * Allowlist for the post-login redirect target. Accepts anything the

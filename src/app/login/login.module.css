@@ -1,18 +1,11 @@
 /*
- * Login surface — layout and colour only. The type scale belongs to the
- * generated globals.css (its h1, .caption, .accent-notes and button rules
- * plus the 48rem breakpoint), so this file never sets font-size,
- * font-family, weight or letter-spacing on those elements.
- *
- * Palette: Onyx #232322 canvas (the site's own background), Porcelain
- * #F7F6F3 type, Silver Mist #C1BBAE accents, Pure White / Graphite Black
- * #232328 for the primary action, Soft Stone #E5E4DF hairlines. Spacing
- * comes from the sheet's --space-* tokens; radii follow its conventions
- * (0.75rem inputs, 9999px pills, 0.5rem .rounded-lg).
+ * Login surface — premium dark editorial, aligned with the admin CMS.
+ * Display: Bebas Neue. Meta: uppercase tracked labels, never decorative
+ * badges. Palette: Onyx canvas, Porcelain type, Silver Mist accents.
  */
 
 :global(body) {
-  background-color: #232322; /* Onyx — no white flash while the page paints */
+  background-color: #1c1c1a; /* Onyx — no white flash while the page paints */
 }
 
 .page {
@@ -21,11 +14,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-md);
+  gap: 2rem;
   min-height: 100svh;
-  padding: var(--space-xl) var(--space-md);
-  background-color: #232322; /* Onyx */
-  color: #f7f6f3; /* Porcelain */
+  padding: 4rem 1.5rem;
+  background:
+    radial-gradient(900px 480px at 70% -10%, rgba(193, 187, 174, 0.08), transparent 60%),
+    #1c1c1a;
+  color: #f7f6f3;
 }
 
 .page *,
@@ -37,101 +32,110 @@
 .panel {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: 1.25rem;
   width: 100%;
-  max-width: 30rem;
+  max-width: 28rem;
 }
 
 .eyebrow {
   margin: 0;
-  color: #c1bbae; /* Silver Mist */
+  color: #c1bbae;
+  font-size: 0.72rem;
+  font-weight: 600;
   text-transform: uppercase;
+  letter-spacing: 0.22em;
 }
 
 .headline {
   margin: 0;
-  color: #f7f6f3; /* Porcelain — size and face come from the h1 rule */
+  font-family: 'Bebas Neue', Impact, 'Arial Black', sans-serif;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  font-weight: 400;
 }
 
 .lede {
   margin: 0;
-  max-width: 36ch;
-  /* Brand body line height: beats the sheet's generic p rule (132.5%). */
+  max-width: 38ch;
+  color: #c1bbae;
   line-height: 1.65;
 }
 
 .email {
-  color: #c1bbae; /* Silver Mist */
+  color: #f7f6f3;
   overflow-wrap: anywhere;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: 1rem;
   margin: 0;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3xs);
+  gap: 0.35rem;
 }
 
 .label {
-  color: #c1bbae; /* Silver Mist */
+  color: #8b877c;
+  font-size: 0.72rem;
+  font-weight: 600;
   text-transform: uppercase;
+  letter-spacing: 0.14em;
 }
 
 .input {
   width: 100%;
-  padding: var(--space-2xs) var(--space-xs);
-  /* A standalone form needs a visible field boundary; the sheet's own
-     inputs sit in a dark section with placeholders carrying the edge. */
-  border: 1px solid #c1bbae; /* Silver Mist */
-  border-radius: 0.75rem; /* the sheet's input radius */
-  background-color: transparent;
-  outline: 2px solid transparent;
-  outline-offset: 2px;
+  padding: 0.75rem 1rem;
+  border: 1px solid #3d3d38;
+  border-radius: 0.9rem;
+  background: rgba(247, 246, 243, 0.03);
+  color: inherit;
+  transition: border-color 0.25s, background-color 0.25s;
 }
 
 .input:hover {
-  border-color: #e5e4df; /* Soft Stone */
+  border-color: #55554f;
 }
 
 .input:focus-visible {
-  border-color: #f7f6f3; /* Porcelain */
-  outline-color: #c1bbae; /* Silver Mist ring, ~9:1 on the canvas */
+  outline: none;
+  border-color: #c1bbae;
+  box-shadow: 0 0 0 2px rgba(193, 187, 174, 0.35);
 }
 
 .input[aria-invalid='true'] {
-  /* Non-colour cue that pairs with the error text below the field. */
   border-style: dashed;
+  border-color: #d89a92;
 }
 
 .error {
   margin: 0;
-  padding: var(--space-2xs) var(--space-xs);
-  border-left: 3px solid #232328; /* Graphite Black */
-  border-radius: 0.5rem; /* .rounded-lg convention */
-  background-color: #c1bbae; /* Silver Mist */
-  color: #232322; /* Onyx — ~9:1 on Silver Mist */
-  font-weight: 500;
+  padding: 0.65rem 0.9rem;
+  border-left: 3px solid #d89a92;
+  background: rgba(216, 154, 146, 0.07);
+  border-radius: 0.5rem;
+  color: #d89a92;
   line-height: 1.4;
 }
 
 .submit {
-  padding: var(--space-2xs) var(--space-md);
+  padding: 0.75rem 1.5rem;
   border: 1px solid #f7f6f3;
   border-radius: 9999px;
-  background-color: #f7f6f3; /* Porcelain */
-  color: #232328; /* Graphite Black */
+  background-color: #f7f6f3;
+  color: #1c1c1a;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s, border-color 0.3s;
+  transition: background-color 0.25s, border-color 0.25s;
 }
 
 .submit:hover:not(:disabled) {
-  background-color: #c1bbae; /* Silver Mist */
+  background-color: #c1bbae;
   border-color: #c1bbae;
 }
 
@@ -141,7 +145,7 @@
 }
 
 .submit:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
@@ -149,21 +153,21 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-xs);
+  gap: 0.75rem;
 }
 
-/* Continue is an <a>: the global .button class carries the CTA type. */
 .primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-2xs) var(--space-md);
+  padding: 0.75rem 1.5rem;
   border: 1px solid #f7f6f3;
   border-radius: 9999px;
   background-color: #f7f6f3;
-  color: #232328;
+  color: #1c1c1a;
+  font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.3s, border-color 0.3s;
+  transition: background-color 0.25s, border-color 0.25s;
 }
 
 .primary:hover {
@@ -180,18 +184,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-2xs) var(--space-md);
-  border: 1px solid #c1bbae;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #55554f;
   border-radius: 9999px;
   background-color: transparent;
   color: #c1bbae;
   cursor: pointer;
-  transition: background-color 0.3s, color 0.3s;
+  transition: background-color 0.25s, color 0.25s;
 }
 
 .secondary:hover {
   background-color: #c1bbae;
-  color: #232322;
+  color: #1c1c1a;
 }
 
 .secondary:focus-visible {
@@ -201,28 +205,26 @@
 
 .accent {
   margin: 0;
-  color: #c1bbae; /* Silver Mist — Architects Daughter via .accent-notes */
+  color: #8b877c;
+  font-size: 0.85rem;
 }
 
 .backLink {
   margin: 0;
+  font-size: 0.85rem;
 }
 
 .backLink a {
-  color: #f7f6f3;
+  color: #c1bbae;
   text-decoration: underline;
   text-underline-offset: 3px;
-  transition: color 0.3s;
+  transition: color 0.25s;
 }
 
-.backLink a:hover {
-  color: #c1bbae;
-}
-
+.backLink a:hover,
 .backLink a:focus-visible {
-  color: #c1bbae;
-  outline: 2px solid #c1bbae;
-  outline-offset: 2px;
+  color: #f7f6f3;
+  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

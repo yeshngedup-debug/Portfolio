@@ -2,26 +2,38 @@
 
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useActionState, useLayoutEffect, useRef, useState } from 'react'
+import { sendContactMessage, type ContactState } from '@/app/actions/contact'
 import WordReveal from './fx/word-reveal'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const INITIAL_CONTACT_STATE: ContactState = { ok: false }
+
 /**
  * ContactForm — the `F` component of the home-page chunk.
  *
- * A mailto-powered form: validation runs on submit and on
- * Enter (which the form-level keydown otherwise swallows),
- * then navigates to a prefilled mailto: link. The honeypot
- * input silently discards bot submissions.
+ * Submits to the sendContactMessage server action: validation runs on
+ * submit and on Enter, the honeypot silently discards bot submissions,
+ * and a success state replaces the form note. Markup and classes are
+ * kept verbatim so the fidelity gate still passes.
  */
 function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [, setSubmitted] = useState('')
+  const [state, formAction, pending] = useActionState(sendContactMessage, INITIAL_CONTACT_STATE)
+
+  // Clear the fields once a message is accepted (derived-state pattern:
+  // compare against the previous action state during render).
+  const [prevState, setPrevState] = useState(state)
+  if (state !== prevState) {
+    setPrevState(state)
+    if (state.ok) setForm({ name: '', email: '', message: '' })
+  }
 
   const validate = () => {
     const errs: Record<string, string> = {}
+    if (!form.name.trim()) errs.name = 'Please enter your name.'
     if (form.email.trim() && !/^\S+@\S+\.\S+$/.test(form.email)) {
       errs.email = 'Please enter a valid email.'
     }
@@ -39,28 +51,11 @@ function ContactForm() {
   }
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const honeypot = (e.target as HTMLFormElement).elements.namedItem('hp')
-    if (honeypot && (honeypot as HTMLInputElement).value) return
     const errs = validate()
     if (Object.keys(errs).length > 0) {
+      e.preventDefault()
       setErrors(errs)
-      return
     }
-    const mailto =
-      'mailto:yeshngedup@gmail.com?subject=' +
-      encodeURIComponent('Project inquiry from ' + (form.name || 'visitor')) +
-      '&body=' +
-      encodeURIComponent(
-        'Name: ' +
-          form.name +
-          `\nEmail: ` +
-          form.email +
-          `\n\nMessage:\n` +
-          form.message,
-      )
-    window.location.href = mailto
-    setForm({ name: '', email: '', message: '' })
   }
 
   const handleEnter =
@@ -96,7 +91,7 @@ function ContactForm() {
       <form
         noValidate
         className="space-y-4 gform"
-        method="POST"
+        action={formAction}
         onSubmit={handleSubmit}
         onKeyDown={(e) => {
           if (e.key === 'Enter') e.preventDefault()
@@ -169,6 +164,7 @@ function ContactForm() {
         </div>
         <button
           type="submit"
+          disabled={pending}
           className={`
     w-full
     px-6 py-3 rounded-xl font-semibold tracking-wide text-[length:var(--text--small)]
@@ -177,12 +173,21 @@ function ContactForm() {
     bg-[var(--color-accent-200)] text-black hover:bg-white active:scale-[0.98] active:shadow-inner
   `}
         >
-          Send via email
+          {pending ? 'Sending…' : 'Send via email'}
         </button>
         <p className="text-[--color-accent-400] text-center">
-          Your email client should open shortly. Looking forward to hearing from
-          you!
+          {state.ok
+            ? 'Message sent — thank you. Looking forward to hearing from you!'
+            : state.error ?? 'Your message goes straight to my inbox.'}
         </p>
+        {state.fieldErrors &&
+          Object.values(state.fieldErrors)
+            .flat()
+            .map((msg) => (
+              <p key={msg} className="text-red-400 text-center text-sm">
+                {msg}
+              </p>
+            ))}
       </form>
     </section>
   )

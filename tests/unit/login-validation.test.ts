@@ -72,10 +72,8 @@ describe('sanitizeNext', () => {
     expect(sanitizeNext(value)).toBe(DEFAULT_NEXT)
   })
 
-  it('defaults to the login page itself until an admin shell exists', () => {
-    // The signed-in panel on /login is the only safe landing spot while
-    // /admin is unbuilt; switch this to '/admin' when the shell lands.
-    expect(DEFAULT_NEXT).toBe('/login')
+  it('defaults to /admin now that the admin shell exists', () => {
+    expect(DEFAULT_NEXT).toBe('/admin')
   })
 })
 
