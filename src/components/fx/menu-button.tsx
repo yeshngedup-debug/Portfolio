@@ -134,7 +134,7 @@ export default function MenuButton({ show }: { show: boolean }) {
       <motion.button
         initial={{ opacity: 0, scale: 0 }}
         animate={
-          open
+          show
             ? { opacity: 1, scale: 1 }
             : { opacity: 0, scale: 0, pointerEvents: 'none' }
         }

@@ -18,7 +18,7 @@ export default function ArrowButton({
 }) {
   return (
     <button
-      className="group pointer-events-auto relative flex h-fit w-fit items-center justify-center overflow-hidden rounded-full bg-[var(--color-secondary-300)] px-[var(--space-md)] sm:py-[var(--space-sm)] py-[var(--space-xs)] font-bold uppercase tracking-wide text-[#f1f0ed] sm:text-[length:var(--text-base)] text-[length:var(--text-base-small)]"
+      className="group pointer-events-auto relative flex h-fit w-fit items-center justify-center overflow-hidden rounded-full bg-[var(--color-secondary-300)] px-[var(--space-md)] sm:py-[var(--space-sm)] py-[var(--space-xs)] font-bold uppercase tracking-wide text-[#232322] sm:text-[length:var(--text-base)] text-[length:var(--text-base-small)]"
       {...rest}
     >
       <span className="absolute inset-0 z-10 block overflow-hidden">
