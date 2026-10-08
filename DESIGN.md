@@ -1,19 +1,19 @@
 ---
 # gstack: design-md-format=spec
 name: Yeshey Ngedup — Portfolio CMS
-description: Dark, precise, backend-engineer aesthetic. Onyx canvas, silver accents, Bebas display type.
+description: Playful, airy pastel CMS with rounded forms and lowercase branding.
 colors:
-  primary: "#f7f6f3"
-  on-primary: "#0a0a09"
-  surface: "#161614"
-  text: "#f7f6f3"
-  text-muted: "#8f8b80"
-  text-faint: "#6f6c64"
-  accent: "#c1bbae"
-  border: "#2c2c29"
-  success: "#9db98a"
-  warning: "#d8c58f"
-  error: "#d89a92"
+  primary: "#2b2620"
+  on-primary: "#fdf7ef"
+  surface: "#ffffff"
+  text: "#2b2620"
+  text-muted: "#8a7f70"
+  text-faint: "#b0a596"
+  accent: "#ffb59e"
+  border: "#f0e4d3"
+  success: "#8fca9f"
+  warning: "#e8c98f"
+  error: "#e88f7a"
 typography:
   display:
     fontFamily: Bebas Neue
@@ -64,7 +64,7 @@ components:
 
 ## Overview
 
-**Creative North Star:** Dark, precise, backend-engineer tooling. The admin and login surfaces should feel like the public portfolio's younger, harder-working sibling — same onyx/porcelain/silver family, more utility, less poetry.
+**Creative North Star:** Playful, airy, pastel content studio. Rounded blocks, soft geometry, lowercase branding — a CMS that feels friendly instead of corporate, while keeping the public site's craft.
 **Product context:** Portfolio site + content CMS. Users: visitors (public), one admin (Yeshey). Categories: developer portfolio, lightweight headless CMS. Type: marketing site + internal tool.
 **Mode per surface:** Public = Experience / Persuade. `/login` = Operate (credential gate). `/admin` = Operate (CRUD).
 **Key characteristics:**

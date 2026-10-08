@@ -66,20 +66,32 @@ export default async function LoginPage({
     <main className={styles.page}>
       <section className={styles.panel} aria-labelledby="login-heading">
         <LoginMotion>
-          <p className={`caption ${styles.eyebrow}`}>YN Lion · Portfolio CMS</p>
+          <p className={`caption ${styles.eyebrow}`}>yn lion · portfolio cms</p>
           <h1 id="login-heading" className={styles.headline}>
-            {email ? 'Signed in' : 'Sign in'}
+            {email ? 'signed in' : 'welcome back'}
           </h1>
           {email ? (
             <SessionPanel email={email} next={next} />
           ) : (
             <LoginForm next={next} />
           )}
+          <p className={`caption ${styles.backLink}`}>
+            <Link href="/">← back to the site</Link>
+          </p>
         </LoginMotion>
       </section>
-      <p className={`caption ${styles.backLink}`}>
-        <Link href="/">← Back to the site</Link>
-      </p>
+
+      <aside className={styles.hero} aria-hidden="true">
+        <span className={styles.shapeCircle} />
+        <span className={styles.shapeSemicircle} />
+        <span className={styles.shapeTriangle} />
+        <span className={styles.shapeDot} />
+        <h2 className={styles.heroTitle}>make it feel like yours.</h2>
+        <p className={styles.heroSub}>
+          A small, fast content studio for projects, services, and the story
+          behind them.
+        </p>
+      </aside>
     </main>
   )
 }
