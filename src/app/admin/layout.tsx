@@ -37,7 +37,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       <body className="font-Inter __variable_a8863e __variable_c4ef81 __variable_f367f3 antialiased">
         <div className={styles.shell}>
           <aside className={styles.sidebar}>
-            <p className={styles.brand}>yn · cms</p>
+            <p className={styles.brand}>YN · CMS</p>
             <nav aria-label="Admin sections">
               {NAV.map((item) => (
                 <Link key={item.href} href={item.href} className={styles.navLink}>

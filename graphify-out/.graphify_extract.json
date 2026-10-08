@@ -1,0 +1,2883 @@
+{
+  "nodes": [
+    {
+      "id": "src_app_site_layout_rootlayout",
+      "label": "RootLayout",
+      "file_type": "code",
+      "source_file": "src/app/(site)/layout.tsx",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_site_page_page",
+      "label": "Page",
+      "file_type": "code",
+      "source_file": "src/app/(site)/page.tsx",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_actions_contact_contactstate",
+      "label": "ContactState",
+      "file_type": "code",
+      "source_file": "src/app/actions/contact.ts",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_actions_contact_sendcontactmessage",
+      "label": "sendContactMessage",
+      "file_type": "code",
+      "source_file": "src/app/actions/contact.ts",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_admin_fade_in_adminfadein",
+      "label": "AdminFadeIn",
+      "file_type": "code",
+      "source_file": "src/app/admin/admin-fade-in.tsx",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_guard_requireadmin",
+      "label": "requireAdmin",
+      "file_type": "code",
+      "source_file": "src/app/admin/guard.ts",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_media_page_mediapage",
+      "label": "MediaPage",
+      "file_type": "code",
+      "source_file": "src/app/admin/media/page.tsx",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_messages_actions_updatemessagestatus",
+      "label": "updateMessageStatus",
+      "file_type": "code",
+      "source_file": "src/app/admin/messages/actions.ts",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_messages_actions_deletemessage",
+      "label": "deleteMessage",
+      "file_type": "code",
+      "source_file": "src/app/admin/messages/actions.ts",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_messages_message_actions_messageactions",
+      "label": "MessageActions",
+      "file_type": "code",
+      "source_file": "src/app/admin/messages/message-actions.tsx",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_projects_actions_projectformstate",
+      "label": "ProjectFormState",
+      "file_type": "code",
+      "source_file": "src/app/admin/projects/actions.ts",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_projects_actions_createproject",
+      "label": "createProject",
+      "file_type": "code",
+      "source_file": "src/app/admin/projects/actions.ts",
+      "source_location": "L64",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_projects_actions_updateproject",
+      "label": "updateProject",
+      "file_type": "code",
+      "source_file": "src/app/admin/projects/actions.ts",
+      "source_location": "L80",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_projects_actions_deleteproject",
+      "label": "deleteProject",
+      "file_type": "code",
+      "source_file": "src/app/admin/projects/actions.ts",
+      "source_location": "L96",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_projects_new_page_newprojectpage",
+      "label": "NewProjectPage",
+      "file_type": "code",
+      "source_file": "src/app/admin/projects/new/page.tsx",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_services_actions_serviceformstate",
+      "label": "ServiceFormState",
+      "file_type": "code",
+      "source_file": "src/app/admin/services/actions.ts",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_services_actions_createservice",
+      "label": "createService",
+      "file_type": "code",
+      "source_file": "src/app/admin/services/actions.ts",
+      "source_location": "L37",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_services_actions_updateservice",
+      "label": "updateService",
+      "file_type": "code",
+      "source_file": "src/app/admin/services/actions.ts",
+      "source_location": "L49",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_services_actions_deleteservice",
+      "label": "deleteService",
+      "file_type": "code",
+      "source_file": "src/app/admin/services/actions.ts",
+      "source_location": "L64",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_services_new_page_newservicepage",
+      "label": "NewServicePage",
+      "file_type": "code",
+      "source_file": "src/app/admin/services/new/page.tsx",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_settings_actions_settingsformstate",
+      "label": "SettingsFormState",
+      "file_type": "code",
+      "source_file": "src/app/admin/settings/actions.ts",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_settings_actions_updatesettings",
+      "label": "updateSettings",
+      "file_type": "code",
+      "source_file": "src/app/admin/settings/actions.ts",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_settings_page_settingspage",
+      "label": "SettingsPage",
+      "file_type": "code",
+      "source_file": "src/app/admin/settings/page.tsx",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_skills_actions_skillgroupformstate",
+      "label": "SkillGroupFormState",
+      "file_type": "code",
+      "source_file": "src/app/admin/skills/actions.ts",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_skills_actions_createskillgroup",
+      "label": "createSkillGroup",
+      "file_type": "code",
+      "source_file": "src/app/admin/skills/actions.ts",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_skills_actions_updateskillgroup",
+      "label": "updateSkillGroup",
+      "file_type": "code",
+      "source_file": "src/app/admin/skills/actions.ts",
+      "source_location": "L51",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_skills_actions_deleteskillgroup",
+      "label": "deleteSkillGroup",
+      "file_type": "code",
+      "source_file": "src/app/admin/skills/actions.ts",
+      "source_location": "L74",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_skills_new_page_newskillgrouppage",
+      "label": "NewSkillGroupPage",
+      "file_type": "code",
+      "source_file": "src/app/admin/skills/new/page.tsx",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_socials_actions_socialformstate",
+      "label": "SocialFormState",
+      "file_type": "code",
+      "source_file": "src/app/admin/socials/actions.ts",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_socials_actions_createsocial",
+      "label": "createSocial",
+      "file_type": "code",
+      "source_file": "src/app/admin/socials/actions.ts",
+      "source_location": "L30",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_socials_actions_updatesocial",
+      "label": "updateSocial",
+      "file_type": "code",
+      "source_file": "src/app/admin/socials/actions.ts",
+      "source_location": "L42",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_socials_actions_deletesocial",
+      "label": "deleteSocial",
+      "file_type": "code",
+      "source_file": "src/app/admin/socials/actions.ts",
+      "source_location": "L57",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_admin_socials_new_page_newsocialpage",
+      "label": "NewSocialPage",
+      "file_type": "code",
+      "source_file": "src/app/admin/socials/new/page.tsx",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_login_actions_loginaction",
+      "label": "loginAction",
+      "file_type": "code",
+      "source_file": "src/app/login/actions.ts",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_login_actions_logoutaction",
+      "label": "logoutAction",
+      "file_type": "code",
+      "source_file": "src/app/login/actions.ts",
+      "source_location": "L54",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_login_auth_errors_describeauthfailure",
+      "label": "describeAuthFailure",
+      "file_type": "code",
+      "source_file": "src/app/login/auth-errors.ts",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_login_auth_errors_collectfielderrors",
+      "label": "collectFieldErrors",
+      "file_type": "code",
+      "source_file": "src/app/login/auth-errors.ts",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_login_layout_loginrootlayout",
+      "label": "LoginRootLayout",
+      "file_type": "code",
+      "source_file": "src/app/login/layout.tsx",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_login_login_motion_loginmotion",
+      "label": "LoginMotion",
+      "file_type": "code",
+      "source_file": "src/app/login/login-motion.tsx",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_login_session_panel_sessionpanel",
+      "label": "SessionPanel",
+      "file_type": "code",
+      "source_file": "src/app/login/session-panel.tsx",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_login_validation_sanitizenext",
+      "label": "sanitizeNext",
+      "file_type": "code",
+      "source_file": "src/app/login/validation.ts",
+      "source_location": "L35",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_app_login_validation_loginstate",
+      "label": "LoginState",
+      "file_type": "code",
+      "source_file": "src/app/login/validation.ts",
+      "source_location": "L55",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_homepage_homepage",
+      "label": "HomePage",
+      "file_type": "code",
+      "source_file": "src/components/HomePage.tsx",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_fx_arrow_button_arrowbutton",
+      "label": "ArrowButton",
+      "file_type": "code",
+      "source_file": "src/components/fx/arrow-button.tsx",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_fx_char_reveal_charreveal",
+      "label": "CharReveal",
+      "file_type": "code",
+      "source_file": "src/components/fx/char-reveal.tsx",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_fx_custom_cursor_customcursor",
+      "label": "CustomCursor",
+      "file_type": "code",
+      "source_file": "src/components/fx/custom-cursor.tsx",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_fx_lenis_uselenis",
+      "label": "useLenis",
+      "file_type": "code",
+      "source_file": "src/components/fx/lenis.tsx",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_fx_lenis_lenisprovider",
+      "label": "LenisProvider",
+      "file_type": "code",
+      "source_file": "src/components/fx/lenis.tsx",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_fx_link_with_arrow_linkwitharrow",
+      "label": "LinkWithArrow",
+      "file_type": "code",
+      "source_file": "src/components/fx/link-with-arrow.tsx",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_fx_reveal_reveal",
+      "label": "Reveal",
+      "file_type": "code",
+      "source_file": "src/components/fx/reveal.tsx",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_fx_scramble_text_scrambletext",
+      "label": "ScrambleText",
+      "file_type": "code",
+      "source_file": "src/components/fx/scramble-text.tsx",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_fx_word_reveal_wordreveal",
+      "label": "WordReveal",
+      "file_type": "code",
+      "source_file": "src/components/fx/word-reveal.tsx",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_services_section_servicessection",
+      "label": "ServicesSection",
+      "file_type": "code",
+      "source_file": "src/components/services-section.tsx",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_lib_action_result_actionresult",
+      "label": "ActionResult",
+      "file_type": "code",
+      "source_file": "src/lib/action-result.ts",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_lib_action_result_ok",
+      "label": "ok",
+      "file_type": "code",
+      "source_file": "src/lib/action-result.ts",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_lib_action_result_fail",
+      "label": "fail",
+      "file_type": "code",
+      "source_file": "src/lib/action-result.ts",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_lib_slug_slugify",
+      "label": "slugify",
+      "file_type": "code",
+      "source_file": "src/lib/slug.ts",
+      "source_location": "L48",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_lib_supabase_database_types_json",
+      "label": "Json",
+      "file_type": "code",
+      "source_file": "src/lib/supabase/database.types.ts",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_lib_supabase_database_types_database",
+      "label": "Database",
+      "file_type": "code",
+      "source_file": "src/lib/supabase/database.types.ts",
+      "source_location": "L128",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_lib_supabase_database_types_tablename",
+      "label": "TableName",
+      "file_type": "code",
+      "source_file": "src/lib/supabase/database.types.ts",
+      "source_location": "L177",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_lib_supabase_database_types_tables",
+      "label": "Tables",
+      "file_type": "code",
+      "source_file": "src/lib/supabase/database.types.ts",
+      "source_location": "L178",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_lib_supabase_database_types_tablesinsert",
+      "label": "TablesInsert",
+      "file_type": "code",
+      "source_file": "src/lib/supabase/database.types.ts",
+      "source_location": "L179",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_lib_supabase_database_types_tablesupdate",
+      "label": "TablesUpdate",
+      "file_type": "code",
+      "source_file": "src/lib/supabase/database.types.ts",
+      "source_location": "L180",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_lib_supabase_env_supabaseenv",
+      "label": "supabaseEnv",
+      "file_type": "code",
+      "source_file": "src/lib/supabase/env.ts",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_lib_supabase_public_createpublicclient",
+      "label": "createPublicClient",
+      "file_type": "code",
+      "source_file": "src/lib/supabase/public.ts",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_lib_supabase_server_createserversupabase",
+      "label": "createServerSupabase",
+      "file_type": "code",
+      "source_file": "src/lib/supabase/server.ts",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_proxy_proxy",
+      "label": "proxy",
+      "file_type": "code",
+      "source_file": "src/proxy.ts",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_projects_getpublishedprojects",
+      "label": "getPublishedProjects",
+      "file_type": "code",
+      "source_file": "src/server/content/projects.ts",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_projects_getprojectbyslug",
+      "label": "getProjectBySlug",
+      "file_type": "code",
+      "source_file": "src/server/content/projects.ts",
+      "source_location": "L39",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_projects_getallprojects",
+      "label": "getAllProjects",
+      "file_type": "code",
+      "source_file": "src/server/content/projects.ts",
+      "source_location": "L63",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_projects_getsitemapprojects",
+      "label": "getSitemapProjects",
+      "file_type": "code",
+      "source_file": "src/server/content/projects.ts",
+      "source_location": "L79",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_query_unwrap",
+      "label": "unwrap",
+      "file_type": "code",
+      "source_file": "src/server/content/query.ts",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_seed_sql_buildseedsql",
+      "label": "buildSeedSql",
+      "file_type": "code",
+      "source_file": "src/server/content/seed-sql.ts",
+      "source_location": "L65",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_services_getvisibleservices",
+      "label": "getVisibleServices",
+      "file_type": "code",
+      "source_file": "src/server/content/services.ts",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_settings_getsitesettings",
+      "label": "getSiteSettings",
+      "file_type": "code",
+      "source_file": "src/server/content/settings.ts",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_skills_getskillgroups",
+      "label": "getSkillGroups",
+      "file_type": "code",
+      "source_file": "src/server/content/skills.ts",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_socials_getvisiblesociallinks",
+      "label": "getVisibleSocialLinks",
+      "file_type": "code",
+      "source_file": "src/server/content/socials.ts",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_aboutblock",
+      "label": "AboutBlock",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_projectlink",
+      "label": "ProjectLink",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_sitesettings",
+      "label": "SiteSettings",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L39",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_tositesettings",
+      "label": "toSiteSettings",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L72",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_service",
+      "label": "Service",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L105",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_toservice",
+      "label": "toService",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L120",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_project",
+      "label": "Project",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L135",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_toproject",
+      "label": "toProject",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L164",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_skill",
+      "label": "Skill",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L190",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_toskill",
+      "label": "toSkill",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L199",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_skillgroup",
+      "label": "SkillGroup",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L211",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_toskillgroup",
+      "label": "toSkillGroup",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L220",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_sociallink",
+      "label": "SocialLink",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L231",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_server_content_types_tosociallink",
+      "label": "toSocialLink",
+      "file_type": "code",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L243",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_generate_seed_migration",
+      "label": "migration",
+      "type": "module",
+      "description": "Module/file: scripts_generate_seed_migration",
+      "source_file": "scripts/generate-seed-migration.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_actions_contact",
+      "label": "contact",
+      "type": "module",
+      "description": "Module/file: src_app_actions_contact",
+      "source_file": "src/app/actions/contact.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_guard",
+      "label": "guard",
+      "type": "module",
+      "description": "Module/file: src_app_admin_guard",
+      "source_file": "src/app/admin/guard.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_layout",
+      "label": "layout",
+      "type": "module",
+      "description": "Module/file: src_app_admin_layout",
+      "source_file": "src/app/admin/layout.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_media_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_admin_media_page",
+      "source_file": "src/app/admin/media/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_messages_actions",
+      "label": "actions",
+      "type": "module",
+      "description": "Module/file: src_app_admin_messages_actions",
+      "source_file": "src/app/admin/messages/actions.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_messages_message_actions",
+      "label": "actions",
+      "type": "module",
+      "description": "Module/file: src_app_admin_messages_message_actions",
+      "source_file": "src/app/admin/messages/message-actions.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_messages_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_admin_messages_page",
+      "source_file": "src/app/admin/messages/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_admin_page",
+      "source_file": "src/app/admin/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_projects_actions",
+      "label": "actions",
+      "type": "module",
+      "description": "Module/file: src_app_admin_projects_actions",
+      "source_file": "src/app/admin/projects/actions.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_projects_id_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_admin_projects_id_page",
+      "source_file": "src/app/admin/projects/[id]/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_projects_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_admin_projects_page",
+      "source_file": "src/app/admin/projects/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_projects_project_form",
+      "label": "form",
+      "type": "module",
+      "description": "Module/file: src_app_admin_projects_project_form",
+      "source_file": "src/app/admin/projects/project-form.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_services_actions",
+      "label": "actions",
+      "type": "module",
+      "description": "Module/file: src_app_admin_services_actions",
+      "source_file": "src/app/admin/services/actions.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_services_id_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_admin_services_id_page",
+      "source_file": "src/app/admin/services/[id]/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_services_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_admin_services_page",
+      "source_file": "src/app/admin/services/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_services_service_form",
+      "label": "form",
+      "type": "module",
+      "description": "Module/file: src_app_admin_services_service_form",
+      "source_file": "src/app/admin/services/service-form.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_settings_actions",
+      "label": "actions",
+      "type": "module",
+      "description": "Module/file: src_app_admin_settings_actions",
+      "source_file": "src/app/admin/settings/actions.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_settings_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_admin_settings_page",
+      "source_file": "src/app/admin/settings/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_settings_settings_form",
+      "label": "form",
+      "type": "module",
+      "description": "Module/file: src_app_admin_settings_settings_form",
+      "source_file": "src/app/admin/settings/settings-form.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_skills_actions",
+      "label": "actions",
+      "type": "module",
+      "description": "Module/file: src_app_admin_skills_actions",
+      "source_file": "src/app/admin/skills/actions.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_skills_id_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_admin_skills_id_page",
+      "source_file": "src/app/admin/skills/[id]/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_skills_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_admin_skills_page",
+      "source_file": "src/app/admin/skills/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_skills_skill_group_form",
+      "label": "form",
+      "type": "module",
+      "description": "Module/file: src_app_admin_skills_skill_group_form",
+      "source_file": "src/app/admin/skills/skill-group-form.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_socials_actions",
+      "label": "actions",
+      "type": "module",
+      "description": "Module/file: src_app_admin_socials_actions",
+      "source_file": "src/app/admin/socials/actions.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_socials_id_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_admin_socials_id_page",
+      "source_file": "src/app/admin/socials/[id]/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_socials_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_admin_socials_page",
+      "source_file": "src/app/admin/socials/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_admin_socials_social_form",
+      "label": "form",
+      "type": "module",
+      "description": "Module/file: src_app_admin_socials_social_form",
+      "source_file": "src/app/admin/socials/social-form.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_login_actions",
+      "label": "actions",
+      "type": "module",
+      "description": "Module/file: src_app_login_actions",
+      "source_file": "src/app/login/actions.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_login_login_form",
+      "label": "form",
+      "type": "module",
+      "description": "Module/file: src_app_login_login_form",
+      "source_file": "src/app/login/login-form.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_login_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_login_page",
+      "source_file": "src/app/login/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_login_session_panel",
+      "label": "panel",
+      "type": "module",
+      "description": "Module/file: src_app_login_session_panel",
+      "source_file": "src/app/login/session-panel.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_login_validation",
+      "label": "validation",
+      "type": "module",
+      "description": "Module/file: src_app_login_validation",
+      "source_file": "src/app/login/validation.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_site_layout",
+      "label": "layout",
+      "type": "module",
+      "description": "Module/file: src_app_site_layout",
+      "source_file": "src/app/(site)/layout.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_app_site_page",
+      "label": "page",
+      "type": "module",
+      "description": "Module/file: src_app_site_page",
+      "source_file": "src/app/(site)/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_components_about_section",
+      "label": "section",
+      "type": "module",
+      "description": "Module/file: src_components_about_section",
+      "source_file": "src/components/about-section.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_components_closer_section",
+      "label": "section",
+      "type": "module",
+      "description": "Module/file: src_components_closer_section",
+      "source_file": "src/components/closer-section.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_components_footer",
+      "label": "footer",
+      "type": "module",
+      "description": "Module/file: src_components_footer",
+      "source_file": "src/components/footer.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_components_fx_menu_button",
+      "label": "button",
+      "type": "module",
+      "description": "Module/file: src_components_fx_menu_button",
+      "source_file": "src/components/fx/menu-button.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_components_header",
+      "label": "header",
+      "type": "module",
+      "description": "Module/file: src_components_header",
+      "source_file": "src/components/header.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_components_hero",
+      "label": "hero",
+      "type": "module",
+      "description": "Module/file: src_components_hero",
+      "source_file": "src/components/hero.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_components_homepage",
+      "label": "homepage",
+      "type": "module",
+      "description": "Module/file: src_components_homepage",
+      "source_file": "src/components/HomePage.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_components_services_section",
+      "label": "section",
+      "type": "module",
+      "description": "Module/file: src_components_services_section",
+      "source_file": "src/components/services-section.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_components_works_section",
+      "label": "section",
+      "type": "module",
+      "description": "Module/file: src_components_works_section",
+      "source_file": "src/components/works-section.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_lib_supabase_public",
+      "label": "public",
+      "type": "module",
+      "description": "Module/file: src_lib_supabase_public",
+      "source_file": "src/lib/supabase/public.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_lib_supabase_server",
+      "label": "server",
+      "type": "module",
+      "description": "Module/file: src_lib_supabase_server",
+      "source_file": "src/lib/supabase/server.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_proxy",
+      "label": "proxy",
+      "type": "module",
+      "description": "Module/file: src_proxy",
+      "source_file": "src/proxy.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_server_content_projects",
+      "label": "projects",
+      "type": "module",
+      "description": "Module/file: src_server_content_projects",
+      "source_file": "src/server/content/projects.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_server_content_services",
+      "label": "services",
+      "type": "module",
+      "description": "Module/file: src_server_content_services",
+      "source_file": "src/server/content/services.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_server_content_settings",
+      "label": "settings",
+      "type": "module",
+      "description": "Module/file: src_server_content_settings",
+      "source_file": "src/server/content/settings.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_server_content_skills",
+      "label": "skills",
+      "type": "module",
+      "description": "Module/file: src_server_content_skills",
+      "source_file": "src/server/content/skills.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_server_content_socials",
+      "label": "socials",
+      "type": "module",
+      "description": "Module/file: src_server_content_socials",
+      "source_file": "src/server/content/socials.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "src_server_content_types",
+      "label": "types",
+      "type": "module",
+      "description": "Module/file: src_server_content_types",
+      "source_file": "src/server/content/projects.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "tests_unit_action_result_test",
+      "label": "test",
+      "type": "module",
+      "description": "Module/file: tests_unit_action_result_test",
+      "source_file": "tests/unit/action-result.test.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "tests_unit_auth_errors_test",
+      "label": "test",
+      "type": "module",
+      "description": "Module/file: tests_unit_auth_errors_test",
+      "source_file": "tests/unit/auth-errors.test.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "tests_unit_content_readers_test",
+      "label": "test",
+      "type": "module",
+      "description": "Module/file: tests_unit_content_readers_test",
+      "source_file": "tests/unit/content-readers.test.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "tests_unit_login_validation_test",
+      "label": "test",
+      "type": "module",
+      "description": "Module/file: tests_unit_login_validation_test",
+      "source_file": "tests/unit/login-validation.test.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "tests_unit_seed_sql_test",
+      "label": "test",
+      "type": "module",
+      "description": "Module/file: tests_unit_seed_sql_test",
+      "source_file": "tests/unit/seed-sql.test.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "tests_unit_slug_test",
+      "label": "test",
+      "type": "module",
+      "description": "Module/file: tests_unit_slug_test",
+      "source_file": "tests/unit/slug.test.ts",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "y_personal_serious_portfolio_src_app_login_page_readsessionemail",
+      "label": "readsessionemail",
+      "type": "module",
+      "description": "Module/file: y_personal_serious_portfolio_src_app_login_page_readsessionemail",
+      "source_file": "src/app/login/page.tsx",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "portfolio_cms",
+      "label": "Portfolio CMS",
+      "type": "concept",
+      "description": "Next.js 16 App Router portfolio site with Supabase CMS",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "static_export_recovery",
+      "label": "Static Export Recovery",
+      "type": "concept",
+      "description": "Original site recovered from static export, React ported from client chunks",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "fidelity_gate",
+      "label": "Fidelity Gate",
+      "type": "concept",
+      "description": "Playwright screenshot-diff test holding the port to the original design",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "supabase_content_layer",
+      "label": "Supabase Content Layer",
+      "type": "concept",
+      "description": "server/content modules reading projects/services/skills/socials/settings from Supabase",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "rls_security",
+      "label": "RLS Security",
+      "type": "concept",
+      "description": "Row Level Security policies protecting all content tables",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "admin_cms",
+      "label": "Admin CMS",
+      "type": "concept",
+      "description": "CRUD admin surface at /admin with auth guard and admin list check",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "contact_inbox",
+      "label": "Contact Inbox",
+      "type": "concept",
+      "description": "contact_messages table + server action + Gmail SMTP delivery",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "proxy_middleware",
+      "label": "Proxy/Middleware",
+      "type": "concept",
+      "description": "src/proxy.ts refreshing Supabase session cookies for admin routes",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "login_surface",
+      "label": "Login Surface",
+      "type": "concept",
+      "description": "/login with server action auth, zod validation, open-redirect protection",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "design_system",
+      "label": "Design System",
+      "type": "concept",
+      "description": "DESIGN.md spec with pastel tokens, Bebas Neue display, Inter body",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "gsap_animation",
+      "label": "GSAP Animation",
+      "type": "concept",
+      "description": "framer-motion + gsap for scroll-triggered reveals, intro overlay, custom cursor",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "lenis_smooth_scroll",
+      "label": "Lenis Smooth Scroll",
+      "type": "concept",
+      "description": "lenis library for smooth scrolling provider",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "legacy_css_generator",
+      "label": "Legacy CSS Generator",
+      "type": "concept",
+      "description": "scripts/build-legacy-css.mjs concatenating export styles into globals.css",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "oracle_server",
+      "label": "Oracle Server",
+      "type": "concept",
+      "description": "scripts/oracle-server.mjs serving the original export for fidelity comparison",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "src_server_content_projects",
+      "target": "src_server_content_types",
+      "relation": "re_exports",
+      "context": "export",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/projects.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_services",
+      "target": "src_server_content_types",
+      "relation": "re_exports",
+      "context": "export",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/services.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_settings",
+      "target": "src_server_content_types",
+      "relation": "re_exports",
+      "context": "export",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/settings.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_skills",
+      "target": "src_server_content_types",
+      "relation": "re_exports",
+      "context": "export",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/skills.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_socials",
+      "target": "src_server_content_types",
+      "relation": "re_exports",
+      "context": "export",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/socials.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_generate_seed_migration",
+      "target": "src_server_content_seed_sql_buildseedsql",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-seed-migration.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_site_layout",
+      "target": "src_components_fx_lenis_lenisprovider",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/(site)/layout.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_site_page",
+      "target": "src_components_homepage_homepage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/(site)/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_actions_contact",
+      "target": "src_lib_supabase_public_createpublicclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/actions/contact.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_guard",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/guard.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_layout",
+      "target": "src_app_admin_guard_requireadmin",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/layout.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_layout",
+      "target": "src_app_admin_admin_fade_in_adminfadein",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/layout.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_media_page",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/media/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_messages_actions",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/messages/actions.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_messages_message_actions",
+      "target": "src_app_admin_messages_actions_deletemessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/messages/message-actions.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_messages_message_actions",
+      "target": "src_app_admin_messages_actions_updatemessagestatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/messages/message-actions.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_messages_page",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/messages/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_messages_page",
+      "target": "src_app_admin_messages_message_actions_messageactions",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/messages/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_page",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_projects_id_page",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/projects/[id]/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_projects_id_page",
+      "target": "src_app_admin_projects_actions_deleteproject",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/projects/[id]/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_projects_actions",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/projects/actions.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_projects_page",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/projects/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_projects_project_form",
+      "target": "src_app_admin_projects_actions_createproject",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/projects/project-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_projects_project_form",
+      "target": "src_app_admin_projects_actions_updateproject",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/projects/project-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_projects_project_form",
+      "target": "src_app_admin_projects_actions_projectformstate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/projects/project-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_services_id_page",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/services/[id]/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_services_id_page",
+      "target": "src_app_admin_services_actions_deleteservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/services/[id]/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_services_actions",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/services/actions.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_services_page",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/services/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_services_service_form",
+      "target": "src_app_admin_services_actions_createservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/services/service-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_services_service_form",
+      "target": "src_app_admin_services_actions_updateservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/services/service-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_services_service_form",
+      "target": "src_app_admin_services_actions_serviceformstate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/services/service-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_settings_actions",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/settings/actions.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_settings_page",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/settings/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_settings_settings_form",
+      "target": "src_app_admin_settings_actions_updatesettings",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/settings/settings-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_settings_settings_form",
+      "target": "src_app_admin_settings_actions_settingsformstate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/settings/settings-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_skills_id_page",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/skills/[id]/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_skills_id_page",
+      "target": "src_app_admin_skills_actions_deleteskillgroup",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/skills/[id]/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_skills_actions",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/skills/actions.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_skills_page",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/skills/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_skills_skill_group_form",
+      "target": "src_app_admin_skills_actions_createskillgroup",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/skills/skill-group-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_skills_skill_group_form",
+      "target": "src_app_admin_skills_actions_updateskillgroup",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/skills/skill-group-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_skills_skill_group_form",
+      "target": "src_app_admin_skills_actions_skillgroupformstate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/skills/skill-group-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_socials_id_page",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/socials/[id]/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_socials_id_page",
+      "target": "src_app_admin_socials_actions_deletesocial",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/socials/[id]/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_socials_actions",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/socials/actions.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_socials_page",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/socials/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_socials_social_form",
+      "target": "src_app_admin_socials_actions_createsocial",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/socials/social-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_socials_social_form",
+      "target": "src_app_admin_socials_actions_updatesocial",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/socials/social-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_admin_socials_social_form",
+      "target": "src_app_admin_socials_actions_socialformstate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/socials/social-form.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_login_actions",
+      "target": "src_lib_action_result_fail",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/actions.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_login_actions",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/actions.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_login_actions",
+      "target": "src_app_login_auth_errors_collectfielderrors",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/actions.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_login_actions",
+      "target": "src_app_login_auth_errors_describeauthfailure",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/actions.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_login_actions",
+      "target": "src_app_login_validation_sanitizenext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/actions.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_login_actions",
+      "target": "src_app_login_validation_loginstate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/actions.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_login_login_form",
+      "target": "src_app_login_actions_loginaction",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/login-form.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_login_page",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_login_page",
+      "target": "src_app_login_login_motion_loginmotion",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_login_page",
+      "target": "src_app_login_session_panel_sessionpanel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_login_page",
+      "target": "src_app_login_validation_sanitizenext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_login_session_panel",
+      "target": "src_app_login_actions_logoutaction",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/session-panel.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_app_login_validation",
+      "target": "src_lib_action_result_actionresult",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/validation.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_homepage",
+      "target": "src_components_services_section_servicessection",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/HomePage.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_about_section",
+      "target": "src_components_fx_char_reveal_charreveal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/about-section.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_about_section",
+      "target": "src_components_fx_link_with_arrow_linkwitharrow",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/about-section.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_about_section",
+      "target": "src_components_fx_scramble_text_scrambletext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/about-section.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_about_section",
+      "target": "src_components_fx_word_reveal_wordreveal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/about-section.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_closer_section",
+      "target": "src_app_actions_contact_sendcontactmessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/closer-section.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_closer_section",
+      "target": "src_app_actions_contact_contactstate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/closer-section.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_closer_section",
+      "target": "src_components_fx_word_reveal_wordreveal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/closer-section.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_footer",
+      "target": "src_components_fx_link_with_arrow_linkwitharrow",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/footer.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_fx_menu_button",
+      "target": "src_components_fx_lenis_uselenis",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/fx/menu-button.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_fx_menu_button",
+      "target": "src_components_fx_link_with_arrow_linkwitharrow",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/fx/menu-button.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_fx_menu_button",
+      "target": "src_components_fx_scramble_text_scrambletext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/fx/menu-button.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_fx_menu_button",
+      "target": "src_components_fx_custom_cursor_customcursor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/fx/menu-button.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_header",
+      "target": "src_components_fx_reveal_reveal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/header.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_hero",
+      "target": "src_components_fx_arrow_button_arrowbutton",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/hero.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_hero",
+      "target": "src_components_fx_char_reveal_charreveal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/hero.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_hero",
+      "target": "src_components_fx_word_reveal_wordreveal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/hero.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_services_section",
+      "target": "src_components_fx_char_reveal_charreveal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/services-section.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_services_section",
+      "target": "src_components_fx_word_reveal_wordreveal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/services-section.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_works_section",
+      "target": "src_components_fx_char_reveal_charreveal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/works-section.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_works_section",
+      "target": "src_components_fx_scramble_text_scrambletext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/works-section.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_works_section",
+      "target": "src_components_fx_word_reveal_wordreveal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/works-section.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_lib_supabase_public",
+      "target": "src_lib_supabase_database_types_database",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/supabase/public.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_lib_supabase_public",
+      "target": "src_lib_supabase_env_supabaseenv",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/supabase/public.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_lib_supabase_server",
+      "target": "src_lib_supabase_database_types_database",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/supabase/server.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_lib_supabase_server",
+      "target": "src_lib_supabase_env_supabaseenv",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/supabase/server.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_proxy",
+      "target": "src_lib_supabase_env_supabaseenv",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/proxy.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_projects",
+      "target": "src_lib_supabase_public_createpublicclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/projects.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_projects",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/projects.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_projects",
+      "target": "src_server_content_query_unwrap",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/projects.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_projects",
+      "target": "src_server_content_types_toproject",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/projects.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_projects",
+      "target": "src_server_content_types_project",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/projects.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_services",
+      "target": "src_lib_supabase_public_createpublicclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/services.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_services",
+      "target": "src_server_content_query_unwrap",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/services.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_services",
+      "target": "src_server_content_types_toservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/services.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_services",
+      "target": "src_server_content_types_service",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/services.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_settings",
+      "target": "src_lib_supabase_public_createpublicclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/settings.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_settings",
+      "target": "src_server_content_query_unwrap",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/settings.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_settings",
+      "target": "src_server_content_types_tositesettings",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/settings.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_settings",
+      "target": "src_server_content_types_sitesettings",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/settings.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_skills",
+      "target": "src_lib_supabase_public_createpublicclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/skills.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_skills",
+      "target": "src_server_content_query_unwrap",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/skills.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_skills",
+      "target": "src_server_content_types_toskill",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/skills.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_skills",
+      "target": "src_server_content_types_toskillgroup",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/skills.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_skills",
+      "target": "src_server_content_types_skill",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/skills.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_skills",
+      "target": "src_server_content_types_skillgroup",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/skills.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_socials",
+      "target": "src_lib_supabase_public_createpublicclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/socials.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_socials",
+      "target": "src_server_content_query_unwrap",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/socials.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_socials",
+      "target": "src_server_content_types_tosociallink",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/socials.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_socials",
+      "target": "src_server_content_types_sociallink",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/socials.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_server_content_types",
+      "target": "src_lib_supabase_database_types_tables",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/server/content/types.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_unit_action_result_test",
+      "target": "src_lib_action_result_fail",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/unit/action-result.test.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_unit_action_result_test",
+      "target": "src_lib_action_result_ok",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/unit/action-result.test.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_unit_action_result_test",
+      "target": "src_lib_action_result_actionresult",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/unit/action-result.test.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_unit_auth_errors_test",
+      "target": "src_app_login_auth_errors_collectfielderrors",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/unit/auth-errors.test.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_unit_auth_errors_test",
+      "target": "src_app_login_auth_errors_describeauthfailure",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/unit/auth-errors.test.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_unit_content_readers_test",
+      "target": "src_lib_supabase_database_types_tables",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/unit/content-readers.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_unit_login_validation_test",
+      "target": "src_app_login_validation_sanitizenext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/unit/login-validation.test.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_unit_seed_sql_test",
+      "target": "src_server_content_seed_sql_buildseedsql",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/unit/seed-sql.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_unit_slug_test",
+      "target": "src_lib_slug_slugify",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/unit/slug.test.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "y_personal_serious_portfolio_src_app_login_page_readsessionemail",
+      "target": "src_lib_supabase_server_createserversupabase",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/page.tsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "supabase_content_layer",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "uses"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "admin_cms",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "managed_by"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "login_surface",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "auth"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "design_system",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "styled_by"
+    },
+    {
+      "source": "admin_cms",
+      "target": "login_surface",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "guards"
+    },
+    {
+      "source": "admin_cms",
+      "target": "contact_inbox",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "manages"
+    },
+    {
+      "source": "admin_cms",
+      "target": "proxy_middleware",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "session_refresh"
+    },
+    {
+      "source": "contact_inbox",
+      "target": "rls_security",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "protected_by"
+    },
+    {
+      "source": "supabase_content_layer",
+      "target": "rls_security",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "protected_by"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "fidelity_gate",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "verified_by"
+    },
+    {
+      "source": "fidelity_gate",
+      "target": "oracle_server",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "compares_against"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "gsap_animation",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "animated_by"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "lenis_smooth_scroll",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "scrolls_via"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "legacy_css_generator",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "styled_from"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "static_export_recovery",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "rebuilt_from"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

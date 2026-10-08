@@ -17,7 +17,7 @@ export default function LoginForm({ next }: { next: string }) {
 
   return (
     <>
-      <p className={styles.lede}>sign in to manage the content behind this site.</p>
+      <p className={styles.lede}>Sign in to manage the content behind this site.</p>
 
       <form action={formAction} className={styles.form} noValidate>
         <input type="hidden" name="next" value={next} />
@@ -74,12 +74,12 @@ export default function LoginForm({ next }: { next: string }) {
         </div>
 
         <button type="submit" className={styles.submit} disabled={pending}>
-          {pending ? 'signing in…' : 'sign in'}
+          {pending ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
 
       <p className={`accent-notes ${styles.accent}`}>
-        admin access only — your session stays in this browser.
+        Admin access only — your session stays in this browser.
       </p>
     </>
   )

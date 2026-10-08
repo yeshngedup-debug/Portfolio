@@ -1,0 +1,240 @@
+{
+  "nodes": [
+    {
+      "id": "portfolio_cms",
+      "label": "Portfolio CMS",
+      "type": "concept",
+      "description": "Next.js 16 App Router portfolio site with Supabase CMS",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "static_export_recovery",
+      "label": "Static Export Recovery",
+      "type": "concept",
+      "description": "Original site recovered from static export, React ported from client chunks",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "fidelity_gate",
+      "label": "Fidelity Gate",
+      "type": "concept",
+      "description": "Playwright screenshot-diff test holding the port to the original design",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "supabase_content_layer",
+      "label": "Supabase Content Layer",
+      "type": "concept",
+      "description": "server/content modules reading projects/services/skills/socials/settings from Supabase",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "rls_security",
+      "label": "RLS Security",
+      "type": "concept",
+      "description": "Row Level Security policies protecting all content tables",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "admin_cms",
+      "label": "Admin CMS",
+      "type": "concept",
+      "description": "CRUD admin surface at /admin with auth guard and admin list check",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "contact_inbox",
+      "label": "Contact Inbox",
+      "type": "concept",
+      "description": "contact_messages table + server action + Gmail SMTP delivery",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "proxy_middleware",
+      "label": "Proxy/Middleware",
+      "type": "concept",
+      "description": "src/proxy.ts refreshing Supabase session cookies for admin routes",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "login_surface",
+      "label": "Login Surface",
+      "type": "concept",
+      "description": "/login with server action auth, zod validation, open-redirect protection",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "design_system",
+      "label": "Design System",
+      "type": "concept",
+      "description": "DESIGN.md spec with pastel tokens, Bebas Neue display, Inter body",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "gsap_animation",
+      "label": "GSAP Animation",
+      "type": "concept",
+      "description": "framer-motion + gsap for scroll-triggered reveals, intro overlay, custom cursor",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "lenis_smooth_scroll",
+      "label": "Lenis Smooth Scroll",
+      "type": "concept",
+      "description": "lenis library for smooth scrolling provider",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "legacy_css_generator",
+      "label": "Legacy CSS Generator",
+      "type": "concept",
+      "description": "scripts/build-legacy-css.mjs concatenating export styles into globals.css",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    },
+    {
+      "id": "oracle_server",
+      "label": "Oracle Server",
+      "type": "concept",
+      "description": "scripts/oracle-server.mjs serving the original export for fidelity comparison",
+      "source_file": "README.md",
+      "confidence": "EXTRACTED",
+      "community": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "portfolio_cms",
+      "target": "supabase_content_layer",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "uses"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "admin_cms",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "managed_by"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "login_surface",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "auth"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "design_system",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "styled_by"
+    },
+    {
+      "source": "admin_cms",
+      "target": "login_surface",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "guards"
+    },
+    {
+      "source": "admin_cms",
+      "target": "contact_inbox",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "manages"
+    },
+    {
+      "source": "admin_cms",
+      "target": "proxy_middleware",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "session_refresh"
+    },
+    {
+      "source": "contact_inbox",
+      "target": "rls_security",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "protected_by"
+    },
+    {
+      "source": "supabase_content_layer",
+      "target": "rls_security",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "protected_by"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "fidelity_gate",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "verified_by"
+    },
+    {
+      "source": "fidelity_gate",
+      "target": "oracle_server",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "compares_against"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "gsap_animation",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "animated_by"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "lenis_smooth_scroll",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "scrolls_via"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "legacy_css_generator",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "styled_from"
+    },
+    {
+      "source": "portfolio_cms",
+      "target": "static_export_recovery",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "relation": "rebuilt_from"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+}
