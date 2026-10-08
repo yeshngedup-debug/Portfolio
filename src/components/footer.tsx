@@ -14,7 +14,7 @@ const MENU = [
 
 const SOCIALS = [
   { text: 'Linkedin', href: 'https://linkedin.com/in/yeshey-ngedup-644489414' },
-  { text: 'Instagram', href: 'https://www.instagram.com/yeshey.ngedup/' },
+  { text: 'Instagram', href: 'https://www.instagram.com/yeno_2025/' },
   { text: 'Github', href: 'https://github.com/yeshngedup-debug' },
 ]
 

@@ -292,7 +292,7 @@ const SOCIAL_LINKS = [
     id: 'social-instagram',
     platform: 'instagram',
     label: 'Instagram',
-    url: 'https://www.instagram.com/yeshey.ngedup/',
+    url: 'https://www.instagram.com/yeno_2025/',
     iconKey: 'instagram',
     sortOrder: 2,
     visible: true,
