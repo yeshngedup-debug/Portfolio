@@ -86,11 +86,11 @@ function MobileMenu({
           <ul className="flex flex-nowrap justify-start gap-x-[var(--space-2xs)]">
             <LinkWithArrow
               target="_blank"
-              href="https://www.linkedin.com/in/yeshey-ngedup/"
+              href="https://linkedin.com/in/yeshey-ngedup-644489414"
             >
               LinkedIn
             </LinkWithArrow>
-            <LinkWithArrow target="_blank" href="https://github.com/">
+            <LinkWithArrow target="_blank" href="https://github.com/yeshngedup-debug">
               Github
             </LinkWithArrow>
           </ul>

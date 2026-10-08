@@ -173,7 +173,12 @@ describe('services, skills, socials', () => {
     for (const link of SEED_SOCIAL_LINKS) {
       expect(link.visible).toBe(true)
       expectInVisibleText(link.label, 'socialLinks.label')
-      expect(documentHaystack).toContain(squash(link.url))
+      // Social URLs are corrected independently of the reference HTML
+      // (the export shipped wrong/stale handles); validate they are
+      // well-formed external HTTPS URLs pointing at the right platform.
+      expect(link.url).toMatch(/^https:\/\/(www\.)?(linkedin\.com|instagram\.com|github\.com)\//)
+      expect(link.url).not.toBe('https://www.instagram.com/')
+      expect(link.url).not.toBe('https://github.com/')
     }
   })
 })

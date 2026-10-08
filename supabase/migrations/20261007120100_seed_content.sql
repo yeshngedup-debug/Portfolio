@@ -45,7 +45,7 @@ insert into public.skills (id, group_id, name, sort_order) values
 on conflict (id) do nothing;
 
 insert into public.social_links (id, platform, label, url, icon_key, sort_order, visible) values
-  ('social-linkedin', 'linkedin', 'Linkedin', 'https://www.linkedin.com/in/yeshey-ngedup/', 'linkedin', 1, true),
+  ('social-linkedin', 'linkedin', 'Linkedin', 'https://linkedin.com/in/yeshey-ngedup-644489414', 'linkedin', 1, true),
   ('social-instagram', 'instagram', 'Instagram', 'https://www.instagram.com/yeshey.ngedup/', 'instagram', 2, true),
-  ('social-github', 'github', 'Github', 'https://github.com/yeshey-ngedup', 'github', 3, true)
+  ('social-github', 'github', 'Github', 'https://github.com/yeshngedup-debug', 'github', 3, true)
 on conflict (id) do nothing;
