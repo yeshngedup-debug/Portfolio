@@ -40,7 +40,14 @@ if (process.env.NODE_ENV === 'production') {
 
 const nextConfig: NextConfig = {
   cacheComponents: false,
-  allowedDevOrigins: ['10.2.0.2'],
+  /**
+   * Next 16 blocks dev resources (HMR, entry chunks) from any origin that is
+   * not listed here, which leaves React unable to hydrate: the page serves
+   * fine but every client-revealed element stays at opacity 0. Reach the dev
+   * server by any of these hosts; a new one shows up as an explicit warning
+   * naming the origin to add. Production ignores this entirely.
+   */
+  allowedDevOrigins: ['localhost', '10.2.0.2', '192.168.56.1'],
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }]
   },
