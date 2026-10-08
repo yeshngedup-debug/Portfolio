@@ -5205,3 +5205,13 @@ button, [role="button"], a[href="#Contact"], .button, input[type="submit"] { fon
 caption, figcaption, .caption, .author, .page-meta, .meta { font-family: var(--font-body); font-weight: 500; font-size: 12px; line-height: 1.4; letter-spacing: 0.04em; }
 .accent-notes, .accent, .note, .notes { font-family: var(--font-accent); font-size: 18px; line-height: 1.2; }
 
+
+/* ======================================================================
+   fix-up: intro-curtain fail-safe (deliberate deviation, not verbatim)
+   ====================================================================== */
+
+/* Hidden by default; held open for the 2.6s the intro is meant to last, then
+   released to its own value when the animation ends. */
+@keyframes intro-curtain-show { 0%, 100% { visibility: visible; } }
+.intro-curtain { visibility: hidden; animation: intro-curtain-show 2.6s linear; }
+

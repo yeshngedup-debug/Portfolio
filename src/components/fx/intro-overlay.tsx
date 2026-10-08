@@ -11,6 +11,15 @@ import { useEffect, useState } from 'react'
  * (4s easeOut). It unmounts on animation complete — or
  * 2.6s after mount, whichever comes first — so the settled
  * capture the fidelity gate takes never includes it.
+ *
+ * The `intro-curtain` class is what keeps that guarantee honest. This is a
+ * client component, so every dismissal above runs only if the scripts load
+ * and hydrate — and the curtain sits at z-15 over the whole viewport with an
+ * SVG path that resolves to black (its `fill-secondary-400` has no rule in
+ * the generated stylesheet). Any failure to run JS therefore left a black
+ * screen on top of an otherwise complete document, with nothing able to
+ * clear it. The stylesheet yields the same class 2.6s after load regardless,
+ * so a healthy page is untouched and a broken one recovers by itself.
  */
 function Overlay({ onAnimationComplete }: { onAnimationComplete: () => void }) {
   const controls = useAnimation()
@@ -24,7 +33,7 @@ function Overlay({ onAnimationComplete }: { onAnimationComplete: () => void }) {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 z-[15] flex h-screen w-screen bg-secondary-400 "
+      className="intro-curtain fixed top-0 left-0 z-[15] flex h-screen w-screen bg-secondary-400 "
       initial={{ y: '0vh' }}
       animate={controls}
       onAnimationComplete={onAnimationComplete}
