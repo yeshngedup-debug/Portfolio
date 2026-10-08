@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { createServerSupabase } from '@/lib/supabase/server'
 import LoginForm from './login-form'
+import LoginMotion from './login-motion'
 import SessionPanel from './session-panel'
 import styles from './login.module.css'
 import { sanitizeNext } from './validation'
@@ -64,15 +65,17 @@ export default async function LoginPage({
   return (
     <main className={styles.page}>
       <section className={styles.panel} aria-labelledby="login-heading">
-        <p className={`caption ${styles.eyebrow}`}>YN Lion · Portfolio CMS</p>
-        <h1 id="login-heading" className={styles.headline}>
-          {email ? 'Signed in' : 'Sign in'}
-        </h1>
-        {email ? (
-          <SessionPanel email={email} next={next} />
-        ) : (
-          <LoginForm next={next} />
-        )}
+        <LoginMotion>
+          <p className={`caption ${styles.eyebrow}`}>YN Lion · Portfolio CMS</p>
+          <h1 id="login-heading" className={styles.headline}>
+            {email ? 'Signed in' : 'Sign in'}
+          </h1>
+          {email ? (
+            <SessionPanel email={email} next={next} />
+          ) : (
+            <LoginForm next={next} />
+          )}
+        </LoginMotion>
       </section>
       <p className={`caption ${styles.backLink}`}>
         <Link href="/">← Back to the site</Link>

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { preload } from 'react-dom'
 import '../globals.css'
 import { requireAdmin } from './guard'
+import AdminFadeIn from './admin-fade-in'
 import styles from './admin.module.css'
 
 export const metadata: Metadata = {
@@ -46,7 +47,9 @@ export default async function AdminLayout({ children }: { children: ReactNode })
             </nav>
             <p className={styles.user}>{email}</p>
           </aside>
-          <main className={styles.main}>{children}</main>
+          <main className={styles.main}>
+            <AdminFadeIn>{children}</AdminFadeIn>
+          </main>
         </div>
       </body>
     </html>

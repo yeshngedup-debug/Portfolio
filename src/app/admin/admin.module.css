@@ -1,13 +1,5 @@
-/*
- * Admin surface — premium dark editorial treatment.
- * Canvas: deep onyx with a faint radial wash. Display type: Bebas Neue
- * (the sheet's own display face). Body/UI: Inter. Mono numerals via the
- * sheet's tabular conventions. No generated-class conflicts: module CSS
- * wins over globals by specificity on .page-level selectors.
- */
-
 :global(body) {
-  background-color: #1c1c1a;
+  background-color: #0a0a09;
 }
 
 .shell {
@@ -15,8 +7,8 @@
   grid-template-columns: 15rem 1fr;
   min-height: 100svh;
   background:
-    radial-gradient(1200px 600px at 80% -10%, rgba(193, 187, 174, 0.07), transparent 60%),
-    #1c1c1a;
+    radial-gradient(1100px 520px at 70% -12%, rgba(193, 187, 174, 0.08), transparent 60%),
+    #0a0a09;
   color: #f7f6f3;
 }
 
@@ -24,52 +16,55 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 2rem 1.25rem;
-  border-right: 1px solid #33332f;
+  padding: 2.25rem 1.25rem;
+  border-right: 1px solid #222220;
 }
 
 .brand {
-  margin: 0 0 1.75rem;
+  margin: 0 0 2rem;
   font-family: 'Bebas Neue', Impact, sans-serif;
-  font-size: 1.75rem;
+  font-size: 2rem;
   letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .navLink {
   display: block;
-  padding: 0.55rem 0.75rem;
+  padding: 0.55rem 0.9rem;
   border-radius: 9999px;
-  color: #b9b4a8;
+  color: #8f8b80;
   font-size: 0.95rem;
   text-decoration: none;
-  transition: background-color 0.25s, color 0.25s;
+  transition: background-color 0.25s, color 0.25s, transform 0.25s;
 }
 
 .navLink:hover,
 .navLink:focus-visible {
-  background: #2a2a27;
+  background: #1a1a18;
   color: #f7f6f3;
+  transform: translateX(4px);
 }
 
 .user {
   margin-top: auto;
   padding-top: 2rem;
-  font-size: 0.78rem;
-  color: #8b877c;
+  font-size: 0.75rem;
+  color: #6f6c64;
   overflow-wrap: anywhere;
 }
 
 .main {
-  padding: 3.5rem 3rem;
-  max-width: 62rem;
+  padding: 4rem 3.5rem;
+  max-width: 64rem;
 }
 
 .main h1 {
   font-family: 'Bebas Neue', Impact, sans-serif;
-  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-size: clamp(3rem, 5vw, 4.5rem);
   letter-spacing: 0.02em;
-  line-height: 1;
-  margin: 0 0 2rem;
+  line-height: 0.95;
+  margin: 0 0 2.25rem;
+  text-transform: uppercase;
 }
 
 .table {
@@ -79,19 +74,24 @@
 
 .table th {
   text-align: left;
-  padding: 0.5rem 0.75rem;
-  color: #8b877c;
-  font-size: 0.72rem;
-  font-weight: 600;
+  padding: 0.6rem 0.75rem;
+  color: #6f6c64;
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  border-bottom: 1px solid #33332f;
+  letter-spacing: 0.18em;
+  border-bottom: 1px solid #222220;
 }
 
 .table td {
-  padding: 0.7rem 0.75rem;
-  border-bottom: 1px solid #2a2a27;
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid #181816;
   vertical-align: top;
+  transition: background-color 0.2s;
+}
+
+.table tbody tr:hover td {
+  background: rgba(247, 246, 243, 0.03);
 }
 
 .table a {
@@ -101,39 +101,39 @@
 
 .form {
   display: grid;
-  gap: 1rem;
-  max-width: 42rem;
+  gap: 1.1rem;
+  max-width: 44rem;
 }
 
 .field {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .label {
-  color: #8b877c;
-  font-size: 0.72rem;
-  font-weight: 600;
+  color: #8f8b80;
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
 }
 
 .input,
 .textarea,
 .select {
   width: 100%;
-  padding: 0.65rem 0.9rem;
-  border: 1px solid #3d3d38;
-  border-radius: 0.9rem;
-  background: rgba(247, 246, 243, 0.03);
+  padding: 0.8rem 1rem;
+  border: 1px solid #2c2c29;
+  border-radius: 1rem;
+  background: rgba(247, 246, 243, 0.04);
   color: inherit;
-  transition: border-color 0.25s, background-color 0.25s;
+  transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
 }
 
 .input:hover,
 .textarea:hover,
 .select:hover {
-  border-color: #55554f;
+  border-color: #4a4a44;
 }
 
 .input:focus-visible,
@@ -141,7 +141,7 @@
 .select:focus-visible {
   outline: none;
   border-color: #c1bbae;
-  box-shadow: 0 0 0 2px rgba(193, 187, 174, 0.35);
+  box-shadow: 0 0 0 3px rgba(193, 187, 174, 0.18);
 }
 
 .check {
@@ -152,30 +152,38 @@
 }
 
 .button {
-  padding: 0.65rem 1.5rem;
+  padding: 0.8rem 1.6rem;
   border: 1px solid #f7f6f3;
   border-radius: 9999px;
   background: #f7f6f3;
-  color: #1c1c1a;
-  font-weight: 600;
+  color: #0a0a09;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 0.25s, border-color 0.25s, transform 0.25s;
+  transition: background-color 0.3s, border-color 0.3s, transform 0.15s;
 }
 
 .button:hover:not(:disabled) {
   background: #c1bbae;
   border-color: #c1bbae;
+  transform: translateY(-1px);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .button:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 .danger {
   background: transparent;
   color: #d89a92;
-  border-color: #6e443f;
+  border-color: #5a3a36;
 }
 
 .danger:hover:not(:disabled) {
@@ -186,15 +194,15 @@
 
 .error {
   margin: 0;
-  padding: 0.65rem 0.9rem;
+  padding: 0.75rem 1rem;
   border-left: 3px solid #d89a92;
-  background: rgba(216, 154, 146, 0.07);
-  border-radius: 0.5rem;
+  background: rgba(216, 154, 146, 0.08);
+  border-radius: 0.6rem;
   color: #d89a92;
 }
 
 .muted {
-  color: #8b877c;
+  color: #6f6c64;
 }
 
 .row {
@@ -209,8 +217,15 @@
 
 .row a {
   color: #c1bbae;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
+  border-bottom: 1px solid #3a3a36;
+  padding-bottom: 2px;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.row a:hover {
+  color: #f7f6f3;
+  border-color: #c1bbae;
 }
 
 @media (max-width: 720px) {
@@ -219,10 +234,10 @@
   }
   .sidebar {
     border-right: none;
-    border-bottom: 1px solid #33332f;
+    border-bottom: 1px solid #222220;
   }
   .main {
-    padding: 2rem 1.25rem;
+    padding: 2.5rem 1.25rem;
   }
 }
 
@@ -231,7 +246,9 @@
   .input,
   .textarea,
   .select,
-  .button {
+  .button,
+  .table td,
+  .row a {
     transition: none;
   }
 }
