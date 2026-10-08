@@ -94,7 +94,11 @@ function ContactForm() {
         action={formAction}
         onSubmit={handleSubmit}
         onKeyDown={(e) => {
-          if (e.key === 'Enter') e.preventDefault()
+          // Prevent Enter from submitting the form from single-line inputs;
+          // textarea must keep Enter for multi-line typing.
+          if (e.key === 'Enter' && e.target instanceof HTMLInputElement) {
+            e.preventDefault()
+          }
         }}
       >
         <input
@@ -150,7 +154,6 @@ function ContactForm() {
             rows={5}
             value={form.message}
             onChange={handleChange}
-            onKeyDown={handleEnter('message')}
             required
             className="w-full placeholder:font-[400] font-normal rounded-xl px-4 py-3 bg-white/5 border border-white/10 text-[var(--color-text-bg)] placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 transition resize-none"
           />

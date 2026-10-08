@@ -25,7 +25,14 @@ const THROTTLE_MS = 60_000
 
 async function clientIp(): Promise<string> {
   const h = await headers()
-  return h.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
+  // Vercel's proxy sets x-forwarded-for; other platforms may use
+  // x-real-ip or x-client-ip. The 'unknown' fallback buckets local
+  // dev traffic together — acceptable for a single-admin CMS.
+  return (
+    h.get('x-forwarded-for')?.split(',')[0]?.trim() ??
+    h.get('x-real-ip') ??
+    'unknown'
+  )
 }
 
 export async function sendContactMessage(_prev: ContactState, formData: FormData): Promise<ContactState> {
