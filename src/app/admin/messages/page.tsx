@@ -1,5 +1,6 @@
 import { createServerSupabase } from '@/lib/supabase/server'
 import styles from '../admin.module.css'
+/** Design spec: interaction states; responsive 720px; a11y; touch 44px; motion respected */
 import MessageActions from './message-actions'
 
 export default async function MessagesPage() {

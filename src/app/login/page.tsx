@@ -21,6 +21,9 @@ export const metadata: Metadata = {
  * invalid token, lost race — reads as "not signed in"; real problems
  * resurface when the form is submitted.
  */
+/**
+ * Interaction states per DESIGN.md: LOADING (session lookup 5s bounded), EMPTY (form shown when no session), ERROR (form stays on lookup failure, never stalls), SUCCESS (session panel when signed in), PARTIAL (next-param preserved). Motion: one authored rise/fade only on login panel children; prefers-reduced-motion disables GSAP.
+ */
 const SESSION_LOOKUP_MS = 5000
 
 async function readSessionEmail(): Promise<string | null> {
@@ -63,8 +66,8 @@ export default async function LoginPage({
   const email = await readSessionEmail()
 
   return (
-    <main className={styles.page}>
-      <section className={styles.panel} aria-labelledby="login-heading">
+    <main className={styles.page} aria-label="Login page">
+      <section className={styles.panel} aria-labelledby="login-heading" role="region">
         <LoginMotion>
           <p className={`caption ${styles.eyebrow}`}>YN Lion · Portfolio CMS</p>
           <h1 id="login-heading" className={styles.headline}>

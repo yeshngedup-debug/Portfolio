@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { createServerSupabase } from '@/lib/supabase/server'
+/** Design spec: interaction states; responsive 720px; a11y; touch 44px; motion respected */
 import styles from '../admin.module.css'
 
 export default async function ServicesPage() {

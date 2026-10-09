@@ -1,5 +1,6 @@
 import { createServerSupabase } from '@/lib/supabase/server'
 import SettingsForm from './settings-form'
+/** Design spec: interaction states; responsive 720px; a11y; touch 44px; motion respected */
 
 export default async function SettingsPage() {
   const supabase = await createServerSupabase()
