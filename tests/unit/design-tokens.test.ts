@@ -54,6 +54,17 @@ describe('generated legacy stylesheet', () => {
     expect(css).toContain('url("/assets/images/homepage.webp")')
   })
 
+  it('applies the deliberate backdrop override (hero jpg, closer webp)', () => {
+    // Hero: section.mb-[-100svh] re-pointed from homepage.webp to homepage.jpg.
+    expect(css).toContain('url("/assets/images/homepage.jpg")')
+    // Closer: the class the app renders (…,#000000,…), not the static
+    // markup's …#232328…, so the "Let's Make It Happen" panel gets artwork.
+    const closer = '.bg-\\[linear-gradient\\(0deg\\2c _\\#000000\\2c _\\#000000\\)\\]'
+    const idx = css.indexOf(closer)
+    expect(idx, 'closer backdrop rule must exist').toBeGreaterThan(-1)
+    expect(css.slice(idx, idx + 400)).toContain('url("/assets/images/letshappen.webp")')
+  })
+
   it('drops the unterminated <style> fragment browsers discard from block 1', () => {
     expect(css).not.toContain('<style')
   })

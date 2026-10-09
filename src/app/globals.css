@@ -5215,3 +5215,21 @@ caption, figcaption, .caption, .author, .page-meta, .meta { font-family: var(--f
 @keyframes intro-curtain-show { 0%, 100% { visibility: visible; } }
 .intro-curtain { visibility: hidden; animation: intro-curtain-show 2.6s linear; }
 
+
+/* ======================================================================
+   custom-override: homepage + closer backdrops (deliberate deviation, not verbatim)
+   ====================================================================== */
+
+/* Hero backdrop. Sits on section.mb-[-100svh], behind #rising-lines-wrap
+   (z-index 0) and the hero content (z-index 1). */
+section.mb-\[-100svh\] {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/assets/images/homepage.jpg");
+}
+/* "Let's Make It Happen" panel, keyed to the class the app renders. */
+.bg-\[linear-gradient\(0deg\2c _\#000000\2c _\#000000\)\] {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.8)), url("/assets/images/letshappen.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
