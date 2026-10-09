@@ -1,5 +1,6 @@
 import { createServerSupabase } from '@/lib/supabase/server'
 import styles from '../admin.module.css'
+import Image from 'next/image'
 
 export default async function MediaPage() {
   const supabase = await createServerSupabase()
@@ -24,14 +25,14 @@ export default async function MediaPage() {
           {(media ?? []).length === 0 ? (
             <tr>
               <td colSpan={5} className={styles.muted}>
-                No media yet
+                No media uploaded yet. Drag an image or use the add-action in the toolbar above to get started.
               </td>
             </tr>
           ) : (
             (media ?? []).map((m) => (
               <tr key={m.id}>
                 <td>
-                  <img src={m.url} alt={m.alt ?? ''} style={{ maxWidth: '96px', maxHeight: '96px' }} />
+                  <Image src={m.url} alt={m.alt ?? ''} width={96} height={96} style={{ objectFit: 'contain' }} />
                 </td>
                 <td>{m.alt}</td>
                 <td>{m.mime}</td>

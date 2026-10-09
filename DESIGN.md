@@ -112,7 +112,20 @@ Pills (`9999px`) for buttons and nav links. Inputs and cards use 16px / 24px rad
 - Don't: nest cards inside cards; use whitespace and hairlines instead.
 - Don't: set body copy in Bebas or labels in non-tracked case.
 
-## Motion
+## Interaction States (added during design review — fix/security→frontend)
+For each admin feature (media / messages / projects / services / settings / skills / socials):
+- LOADING: route-change fade-up (existing); table skeleton if >200ms
+- EMPTY: warm message + primary action (e.g., "No media uploaded yet. Use add-action above.") — never bare "No items."
+- ERROR: page-level dusty-rose tint banner + `aria-invalid` dashed input borders; save-failure preserves form state
+- SUCCESS: brief silver confirmation on save/update, no modal required
+- PARTIAL: filter results shown with count ("3 of 12 shown")
+
+## Responsive & A11y per Page (added during design review)
+- Breakpoint 720px: sidebar collapses (existing); table switches to card-row layout on <720px for media/messages/projects/services
+- Keyboard: sidebar → main tab flow; nav links get focus visible (3px silver ring at 18%); table rows navigable by arrow + Enter
+- ARIA: sidebar=`<aside>` with `aria-label="Admin navigation"`; main=`<main>`; table=`role="table"`; input `aria-invalid` when error
+- Touch: 44px min on pill nav links and buttons
+- Motion: `prefers-reduced-motion` disables all GSAP; welcome message only, never loops
 
 - **Approach:** intentional — GSAP rise-and-fade entrances only.
 - **Easing:** enter `power3.out`; exit `power2.in`; hover `ease-out`.
