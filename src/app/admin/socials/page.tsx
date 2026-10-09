@@ -30,12 +30,12 @@ export default async function SocialsPage() {
         <tbody>
           {(socials ?? []).map((s) => (
             <tr key={s.id}>
-              <td>{s.platform}</td>
-              <td>{s.label}</td>
-              <td>{s.url}</td>
-              <td>{s.visible ? 'yes' : 'no'}</td>
-              <td>{s.sort_order}</td>
-              <td>
+              <td data-label="Platform">{s.platform}</td>
+              <td data-label="Label">{s.label}</td>
+              <td data-label="URL">{s.url}</td>
+              <td data-label="Visible">{s.visible ? 'yes' : 'no'}</td>
+              <td data-label="Order">{s.sort_order}</td>
+              <td data-label="Actions">
                 <Link href={`/admin/socials/${s.id}`}>Edit</Link>
               </td>
             </tr>

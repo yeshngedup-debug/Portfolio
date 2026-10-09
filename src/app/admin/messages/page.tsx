@@ -27,12 +27,12 @@ export default async function MessagesPage() {
         <tbody>
           {(messages ?? []).map((m) => (
             <tr key={m.id}>
-              <td>{m.name}</td>
-              <td>{m.email}</td>
-              <td>{typeof m.message === 'string' ? m.message.slice(0, 80) : ''}</td>
-              <td>{m.status}</td>
-              <td>{m.created_at ? new Date(m.created_at).toLocaleString() : ''}</td>
-              <td>
+              <td data-label="Name">{m.name}</td>
+              <td data-label="Email">{m.email}</td>
+              <td data-label="Message">{typeof m.message === 'string' ? m.message.slice(0, 80) : ''}</td>
+              <td data-label="Status">{m.status}</td>
+              <td data-label="Created">{m.created_at ? new Date(m.created_at).toLocaleString() : ''}</td>
+              <td data-label="Actions">
                 <MessageActions id={m.id} status={m.status} />
               </td>
             </tr>

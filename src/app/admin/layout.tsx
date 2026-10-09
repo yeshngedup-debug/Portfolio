@@ -1,27 +1,16 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
-import Link from 'next/link'
 import { preload } from 'react-dom'
 import '../globals.css'
 import { requireAdmin } from './guard'
 import AdminFadeIn from './admin-fade-in'
+import AdminNav from './admin-nav'
 import styles from './admin.module.css'
 
 export const metadata: Metadata = {
   title: 'Admin — Yeshey Ngedup CMS',
   robots: { index: false, follow: false },
 }
-
-const NAV = [
-  { href: '/admin', label: 'Overview' },
-  { href: '/admin/projects', label: 'Projects' },
-  { href: '/admin/services', label: 'Services' },
-  { href: '/admin/skills', label: 'Skills' },
-  { href: '/admin/socials', label: 'Socials' },
-  { href: '/admin/settings', label: 'Settings' },
-  { href: '/admin/media', label: 'Media' },
-  { href: '/admin/messages', label: 'Messages' },
-]
 
 /**
  * Admin root layout. No layout above it renders <html>/<body>, so this one
@@ -36,15 +25,9 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     <html lang="en" className="__variable_fb8f2c __variable_f910ec">
       <body className="font-Inter __variable_a8863e __variable_c4ef81 __variable_f367f3 antialiased">
         <div className={styles.shell}>
-          <aside className={styles.sidebar}>
+          <aside className={styles.sidebar} aria-label="Admin navigation">
             <p className={styles.brand}>YN · CMS</p>
-            <nav aria-label="Admin sections">
-              {NAV.map((item) => (
-                <Link key={item.href} href={item.href} className={styles.navLink}>
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
+            <AdminNav />
             <p className={styles.user}>{email}</p>
           </aside>
           <main className={styles.main}>

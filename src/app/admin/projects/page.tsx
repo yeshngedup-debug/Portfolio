@@ -29,11 +29,11 @@ export default async function ProjectsPage() {
         <tbody>
           {(projects ?? []).map((p) => (
             <tr key={p.id}>
-              <td>{p.title}</td>
-              <td>{p.status}</td>
-              <td>{p.published_at ? 'yes' : 'draft'}</td>
-              <td>{p.sort_order}</td>
-              <td>
+              <td data-label="Title">{p.title}</td>
+              <td data-label="Status">{p.status}</td>
+              <td data-label="Published">{p.published_at ? 'yes' : 'draft'}</td>
+              <td data-label="Order">{p.sort_order}</td>
+              <td data-label="Actions">
                 <Link href={`/admin/projects/${p.id}`}>Edit</Link>
               </td>
             </tr>

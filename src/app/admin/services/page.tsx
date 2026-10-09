@@ -29,11 +29,11 @@ export default async function ServicesPage() {
         <tbody>
           {(services ?? []).map((s) => (
             <tr key={s.id}>
-              <td>{s.index_label}</td>
-              <td>{s.title}</td>
-              <td>{s.visible ? 'yes' : 'no'}</td>
-              <td>{s.sort_order}</td>
-              <td>
+              <td data-label="Index">{s.index_label}</td>
+              <td data-label="Title">{s.title}</td>
+              <td data-label="Visible">{s.visible ? 'yes' : 'no'}</td>
+              <td data-label="Order">{s.sort_order}</td>
+              <td data-label="Actions">
                 <Link href={`/admin/services/${s.id}`}>Edit</Link>
               </td>
             </tr>

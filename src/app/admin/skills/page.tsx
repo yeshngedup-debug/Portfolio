@@ -28,10 +28,10 @@ export default async function SkillsPage() {
         <tbody>
           {(groups ?? []).map((g) => (
             <tr key={g.id}>
-              <td>{g.title}</td>
-              <td>{(skills ?? []).filter((s) => s.group_id === g.id).map((s) => s.name).join(', ')}</td>
-              <td>{g.sort_order}</td>
-              <td>
+              <td data-label="Group">{g.title}</td>
+              <td data-label="Skills">{(skills ?? []).filter((s) => s.group_id === g.id).map((s) => s.name).join(', ')}</td>
+              <td data-label="Order">{g.sort_order}</td>
+              <td data-label="Actions">
                 <Link href={`/admin/skills/${g.id}`}>Edit</Link>
               </td>
             </tr>

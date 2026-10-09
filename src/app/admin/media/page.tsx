@@ -31,13 +31,13 @@ export default async function MediaPage() {
           ) : (
             (media ?? []).map((m) => (
               <tr key={m.id}>
-                <td>
+                <td data-label="Preview">
                   <Image src={m.url} alt={m.alt ?? ''} width={96} height={96} style={{ objectFit: 'contain' }} />
                 </td>
-                <td>{m.alt}</td>
-                <td>{m.mime}</td>
-                <td>{m.bytes}</td>
-                <td>{m.id}</td>
+                <td data-label="Alt">{m.alt}</td>
+                <td data-label="MIME">{m.mime}</td>
+                <td data-label="Bytes">{m.bytes}</td>
+                <td data-label="ID">{m.id}</td>
               </tr>
             ))
           )}
