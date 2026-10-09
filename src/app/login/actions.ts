@@ -1,8 +1,10 @@
 'use server'
 
 import { redirect } from 'next/navigation'
+import { headers } from 'next/headers'
 import { fail } from '@/lib/action-result'
 import { createServerSupabase } from '@/lib/supabase/server'
+import { checkRateLimit } from '@/lib/rate-limit'
 import { collectFieldErrors, describeAuthFailure } from './auth-errors'
 import { LoginSchema, sanitizeNext, type LoginState } from './validation'
 
@@ -13,6 +15,18 @@ import { LoginSchema, sanitizeNext, type LoginState } from './validation'
  * exchange server-side and out of the page entirely.
  */
 export async function loginAction(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  // Rate limiting to prevent brute-force attacks on the login endpoint
+  const h = await headers()
+  const ip = (
+    h.get('x-forwarded-for')?.split(',')[0]?.trim() ??
+    h.get('x-real-ip') ??
+    'unknown'
+  )
+  const rateOk = await checkRateLimit(ip)
+  if (!rateOk.allowed) {
+    return { ok: false, fieldErrors: {}, formError: `Too many login attempts. Please try again in ${rateOk.retryAfter || 15} seconds.` }
+  }
+
   const parsed = LoginSchema.safeParse({
     email: formData.get('email'),
     password: formData.get('password'),
