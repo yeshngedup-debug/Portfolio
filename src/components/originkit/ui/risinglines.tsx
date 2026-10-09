@@ -14,7 +14,8 @@ const RenderTarget = {
  * particles: thin pixel-line "trail" sparks and softer circular glowing blobs.
  *
  * Visuals are layered back-to-front each frame:
- *   1. Opaque black background
+ *   1. Backdrop — opaque black by default, or cleared to transparent when
+ *      `background` is "transparent"/"none" (lets a host backdrop show through)
  *   2. (additive) Horizon blob — a single horizontally-stretched radial
  *      gradient anchored to the horizon line, bright in the center and fading
  *      out toward the left/right edges (only when `showHorizon` is on)
@@ -44,6 +45,7 @@ export default function RisingLines(props: Props) {
         opacity: opacityRaw,
         horizonOpacity: horizonOpacityRaw,
         scale: scaleRaw,
+        background,
         style,
     } = props
 
@@ -256,10 +258,16 @@ export default function RisingLines(props: Props) {
 
             const horizonY = getHorizonY(h)
 
-            // (1) Opaque black background — no trails for this look.
+            // (1) Backdrop — no trails for this look. Opaque black by default;
+            // cleared to transparent when `background` opts out, so a host
+            // backdrop (e.g. the hero's homepage.jpg) shows through the glow.
             ctx.globalCompositeOperation = "source-over"
-            ctx.fillStyle = "rgb(0,0,0)"
-            ctx.fillRect(0, 0, w, h)
+            if (background === "transparent" || background === "none") {
+                ctx.clearRect(0, 0, w, h)
+            } else {
+                ctx.fillStyle = background
+                ctx.fillRect(0, 0, w, h)
+            }
 
             // Switch to additive for all glow layers.
             ctx.globalCompositeOperation = "lighter"
@@ -426,6 +434,7 @@ export default function RisingLines(props: Props) {
         opacity,
         horizonOpacity,
         scale,
+        background,
         isStatic,
     ])
 
@@ -442,7 +451,10 @@ export default function RisingLines(props: Props) {
                 minWidth: 100,
                 minHeight: 60,
                 overflow: "hidden",
-                background: "#000",
+                background:
+                    background === "transparent" || background === "none"
+                        ? "transparent"
+                        : background,
                 ...style,
             }}
         >
@@ -475,6 +487,7 @@ type Props = {
     showHorizon: boolean // toggle horizon blob + its controls
     horizonColor: string
     horizonOpacity: number // 0–100 → ÷100 → 0–1
+    background: string // canvas backdrop; "transparent"/"none" clears it
     style?: React.CSSProperties
 }
 
@@ -488,4 +501,5 @@ const COMPONENT_DEFAULTS = {
     showHorizon: true,
     horizonColor: "#C918F8",
     horizonOpacity: 85,
+    background: "#000000",
 }

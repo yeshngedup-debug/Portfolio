@@ -31,6 +31,9 @@ export default function RisingLines({ style, ...props }: RisingLinesProps) {
     showHorizon: true,
     horizonColor: '#C1BBAE',
     horizonOpacity: 85,
+    // Clear the canvas so the hero section's backdrop (homepage.jpg) shows
+    // through behind the rising lines instead of being covered by black.
+    background: 'transparent',
     ...props,
   } as React.ComponentProps<typeof RisingLinesBase>
 
