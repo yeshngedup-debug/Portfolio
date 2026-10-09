@@ -14,10 +14,12 @@ export default function Reveal({
   children,
   delay = 600,
   className = '',
+  as: Tag = 'div',
 }: {
   children: React.ReactNode
   delay?: number
   className?: string
+  as?: 'div' | 'li'
 }) {
   const [visible, setVisible] = useState(false)
 
@@ -27,12 +29,12 @@ export default function Reveal({
   }, [delay])
 
   return (
-    <div
+    <Tag
       className={`transition-all duration-500 ease-in transform ${
         visible ? 'opacity-100' : 'opacity-0'
       } ${className}`}
     >
       {children}
-    </div>
+    </Tag>
   )
 }

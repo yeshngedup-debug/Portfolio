@@ -3,11 +3,16 @@
 /**
  * ArrowButton — module 9960 of the home-page chunk.
  *
- * The pill button behind the hero CTA. Two stacked layers:
- * a rounded-t-full highlight that slides up on hover, and
- * the label, which is painted twice (the text node and its
- * data-after pseudo-element) so the hover swap can slide
- * the current label up while the next slides in.
+ * The pill behind the hero CTA. Two stacked layers: a
+ * rounded-t-full highlight that slides up on hover, and the
+ * label, which is painted twice (the text node and its
+ * data-after pseudo-element) so the hover swap can slide the
+ * current label up while the next slides in.
+ *
+ * It renders a <span>: the hero wraps it in the next/link that
+ * is the actual interactive element, so the CTA has exactly one
+ * focusable control. (It used to be a <button> nested inside
+ * that <a>, which is invalid and ambiguous for assistive tech.)
  */
 export default function ArrowButton({
   text,
@@ -17,7 +22,7 @@ export default function ArrowButton({
   [key: string]: unknown
 }) {
   return (
-    <button
+    <span
       className="group pointer-events-auto relative flex h-fit w-fit items-center justify-center overflow-hidden rounded-full bg-[var(--color-secondary-300)] px-[var(--space-md)] sm:py-[var(--space-sm)] py-[var(--space-xs)] font-bold uppercase tracking-wide text-[#232322] sm:text-[length:var(--text-base)] text-[length:var(--text-base-small)]"
       {...rest}
     >
@@ -34,6 +39,6 @@ export default function ArrowButton({
           </span>
         </span>
       </span>
-    </button>
+    </span>
   )
 }

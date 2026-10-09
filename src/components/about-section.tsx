@@ -41,7 +41,7 @@ function SkillsGrid() {
               </h3>
               <ul className="space-y-3  md:text-base">
                 {skills.map((skill) => (
-                  <div
+                  <li
                     key={skill}
                     className="flex relative items-start gap-2  text-[var(--color-secondary-50)] c343:text-[length:var(--text-base)] text-[length:var(--text-skill)]"
                   >
@@ -49,7 +49,7 @@ function SkillsGrid() {
                       {' '}
                       <ScrambleText text={skill} delay={400} />
                     </LinkWithArrow>
-                  </div>
+                  </li>
                 ))}
               </ul>
             </div>

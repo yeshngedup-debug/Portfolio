@@ -30,7 +30,11 @@ export default function CharReveal({
 
   return (
     <div ref={ref} className="overflow-hidden">
+      {/* The per-character spans read as "Y-E-S-H-E-Y" to assistive tech, so
+          the real string is exposed here and the animated glyphs are hidden. */}
+      <span className="sr-only">{text}</span>
       <motion.span
+        aria-hidden="true"
         className={`${className}`}
         initial="hidden"
         animate={inView ? 'visible' : 'hidden'}
@@ -55,7 +59,7 @@ export default function CharReveal({
               },
             }}
           >
-            {char === ' ' ? ' ' : char}
+            {char === ' ' ? ' ' : char}
           </motion.span>
         ))}
       </motion.span>

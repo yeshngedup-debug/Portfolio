@@ -21,11 +21,14 @@ const MENU_ITEMS = ['Home', 'Services', 'Works', 'About', 'Contact']
 function MobileMenu({
   isOpen,
   setIsOpen,
+  triggerRef,
 }: {
   isOpen: boolean
   setIsOpen: (open: boolean) => void
+  triggerRef: React.RefObject<HTMLButtonElement | null>
 }) {
-  const ref = useRef<HTMLElement | null>(null)
+  const ref = useRef<HTMLDivElement | null>(null)
+  const wasOpen = useRef(false)
 
   useEffect(() => {
     const el = ref.current
@@ -46,9 +49,54 @@ function MobileMenu({
     }
   }, [isOpen])
 
+  // Dialog semantics: focus moves into the panel on open, Tab is trapped
+  // inside it, Escape closes, and focus returns to the trigger on close.
+  useEffect(() => {
+    const el = ref.current
+    if (!isOpen || !el) return
+    const focusables = () =>
+      Array.from(el.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'))
+    focusables()[0]?.focus()
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setIsOpen(false)
+        return
+      }
+      if (e.key !== 'Tab') return
+      const nodes = focusables()
+      if (nodes.length === 0) return
+      const first = nodes[0]
+      const last = nodes[nodes.length - 1]
+      if (!first || !last) return
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    el.addEventListener('keydown', onKeyDown)
+    return () => el.removeEventListener('keydown', onKeyDown)
+  }, [isOpen, setIsOpen])
+
+  useEffect(() => {
+    if (isOpen) {
+      wasOpen.current = true
+    } else if (wasOpen.current) {
+      wasOpen.current = false
+      triggerRef.current?.focus()
+    }
+  }, [isOpen, triggerRef])
+
   return (
     <div
-      ref={ref as never}
+      ref={ref}
+      id="mobile-menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site menu"
       className="fixed top-0  right-0 z-[99999999] h-screen w-screen justify-end backdrop-blur-xl text-[var(--color-accent-200)]"
       style={{ display: 'none' }}
     >
@@ -111,6 +159,7 @@ function MobileMenu({
  */
 export default function MenuButton({ show }: { show: boolean }) {
   const [open, setOpen] = useState(false)
+  const triggerRef = useRef<HTMLButtonElement | null>(null)
   const lenis = useLenis()
 
   useEffect(() => {
@@ -130,8 +179,17 @@ export default function MenuButton({ show }: { show: boolean }) {
 
   return (
     <div className="relative">
-      {show && <MobileMenu isOpen={open} setIsOpen={setOpen} />}
+      {show && (
+        <MobileMenu isOpen={open} setIsOpen={setOpen} triggerRef={triggerRef} />
+      )}
       <motion.button
+        ref={triggerRef}
+        type="button"
+        aria-label={open ? 'Close menu' : 'Open menu'}
+        aria-expanded={open}
+        aria-controls="mobile-menu"
+        aria-hidden={show ? undefined : true}
+        tabIndex={show ? 0 : -1}
         initial={{ opacity: 0, scale: 0 }}
         animate={
           show

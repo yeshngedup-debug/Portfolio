@@ -28,23 +28,26 @@ export default function Header() {
         <nav className="col-span-4 flex justify-end text-[length:var(--text-base)] md:text-[length:var(--text-base-small)] 2xl:text-[length:var(--text-base)] ">
           <ul className=" m-0 flex flex-col items-start text-[var(--color-secondary-100)] gap-y-[var(--space-3xs)] md:flex-row md:items-center md:gap-x-[var(--space-2xs)] md:gap-y-0 font-medium  ">
             {NAV.map((item) => (
-              <Reveal key={item.label} delay={1500}>
-                <li className="flex leading-normal  md:leading-snug">
-                  <a
-                    className="group relative block h-fit  overflow-hidden font-medium cursor-pointer select-none"
-                    href={item.href}
+              <Reveal
+                key={item.label}
+                as="li"
+                delay={1500}
+                className="flex leading-normal  md:leading-snug"
+              >
+                <a
+                  className="group relative block h-fit  overflow-hidden font-medium cursor-pointer select-none"
+                  href={item.href}
+                >
+                  <span className="block w-full transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-0 group-hover:-translate-y-full">
+                    {item.label}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-0 w-full block transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-full group-hover:translate-y-0"
                   >
-                    <span className="block w-full transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-0 group-hover:-translate-y-full">
-                      {item.label}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-0 left-0 w-full block transition-transform duration-[0.4s] ease-[cubic-bezier(.51,.92,.24,1.15)] translate-y-full group-hover:translate-y-0"
-                    >
-                      {item.label}
-                    </span>
-                  </a>
-                </li>
+                    {item.label}
+                  </span>
+                </a>
               </Reveal>
             ))}
           </ul>

@@ -32,7 +32,12 @@ export default function WordReveal({
 
   return (
     <div ref={ref} className="overflow-hidden">
+      {/* Each word is its own span with spacing from pr-2, so the animated
+          stream has no whitespace text nodes and reads run-together. Expose
+          the real string here and hide the animated glyphs from AT. */}
+      <span className="sr-only">{text}</span>
       <motion.span
+        aria-hidden="true"
         className={`${className}`}
         initial="hidden"
         animate={inView ? 'visible' : 'hidden'}

@@ -114,12 +114,16 @@ function ContactForm() {
             name="name"
             aria-label="Your name"
             placeholder="Your name"
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? 'contact-name-error' : undefined}
             onKeyDown={handleEnter('name')}
             value={form.name}
             onChange={handleChange}
             className="w-full placeholder:font-[400] font-normal text-[length:var(--text-base)] rounded-xl px-4 py-3 bg-white/5 border border-white/10 text-[var(--color-text-bg)] placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 transition"
           />
           <p
+            id="contact-name-error"
+            role="alert"
             className={`text-red-400 text-sm mt-1 h-5 transition-all duration-300 ${
               errors.name ? 'opacity-100 visible' : 'opacity-0 invisible'
             }`}
@@ -134,11 +138,15 @@ function ContactForm() {
             name="email"
             aria-label="Your email address"
             placeholder="Your email address"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'contact-email-error' : undefined}
             value={form.email}
             onChange={handleChange}
             className="w-full placeholder:font-[400]  text-[length:var(--text-base)] font-normal rounded-xl px-4 py-3 bg-white/5 border border-white/10 text-[var(--color-text-bg)] placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 transition"
           />
           <p
+            id="contact-email-error"
+            role="alert"
             className={`text-red-400 text-sm mt-1 transition-all duration-300 ${
               errors.email ? 'opacity-100 visible' : 'opacity-0 invisible'
             }`}
@@ -151,6 +159,8 @@ function ContactForm() {
             name="message"
             aria-label="Tell me about your business or project"
             placeholder="Tell me about your business or project"
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={errors.message ? 'contact-message-error' : undefined}
             rows={5}
             value={form.message}
             onChange={handleChange}
@@ -158,6 +168,8 @@ function ContactForm() {
             className="w-full placeholder:font-[400] font-normal rounded-xl px-4 py-3 bg-white/5 border border-white/10 text-[var(--color-text-bg)] placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 transition resize-none"
           />
           <p
+            id="contact-message-error"
+            role="alert"
             className={`text-red-400 text-sm mt-1 h-5 transition-all duration-300 ${
               errors.message ? 'opacity-100 visible' : 'opacity-0 invisible'
             }`}
@@ -178,7 +190,7 @@ function ContactForm() {
         >
           {pending ? 'Sending…' : 'Send via email'}
         </button>
-        <p className="text-[--color-accent-400] text-center">
+        <p role="status" aria-live="polite" className="text-[--color-accent-400] text-center">
           {state.ok
             ? 'Message sent — thank you. Looking forward to hearing from you!'
             : state.error ?? 'Your message goes straight to my inbox.'}
@@ -187,7 +199,7 @@ function ContactForm() {
           Object.values(state.fieldErrors)
             .flat()
             .map((msg) => (
-              <p key={msg} className="text-red-400 text-center text-sm">
+              <p key={msg} role="alert" className="text-red-400 text-center text-sm">
                 {msg}
               </p>
             ))}
