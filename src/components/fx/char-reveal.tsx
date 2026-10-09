@@ -2,6 +2,7 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { useMotionAllowed } from './reduced-motion'
 
 /**
  * CharReveal — the `u` component of the home-page chunk.
@@ -26,7 +27,11 @@ export default function CharReveal({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once })
+  const motionAllowed = useMotionAllowed()
   const chars = text.split('')
+  // Reduced motion: no reveal — render the settled state at once.
+  const animState = motionAllowed ? (inView ? 'visible' : 'hidden') : 'visible'
+  const initial = motionAllowed ? 'hidden' : false
 
   return (
     <div ref={ref} className="overflow-hidden">
@@ -36,16 +41,16 @@ export default function CharReveal({
       <motion.span
         aria-hidden="true"
         className={`${className}`}
-        initial="hidden"
-        animate={inView ? 'visible' : 'hidden'}
+        initial={initial}
+        animate={animState}
         variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
       >
         {chars.map((char, i) => (
           <motion.span
             key={i}
             className="inline-block"
-            initial="hidden"
-            animate={inView ? 'visible' : 'hidden'}
+            initial={initial}
+            animate={animState}
             variants={{
               hidden: { y: '100%', opacity: 0 },
               visible: {

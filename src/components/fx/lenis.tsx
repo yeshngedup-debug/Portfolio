@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { useMotionAllowed } from './reduced-motion'
 
 /**
  * LenisProvider — modules 7095 (context) and 8815
@@ -26,8 +27,10 @@ export function useLenis(): Lenis | null {
 
 export default function LenisProvider({ children }: { children: ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null)
+  const motionAllowed = useMotionAllowed()
 
   useEffect(() => {
+    if (!motionAllowed) return
     const instance = new Lenis()
     let raf = 0
     const loop = (time: number) => {
@@ -43,7 +46,7 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
       cancelAnimationFrame(raf)
       instance.destroy()
     }
-  }, [])
+  }, [motionAllowed])
 
   return (
     <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>

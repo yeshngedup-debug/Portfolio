@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useLayoutEffect, useRef } from 'react'
 import CharReveal from './fx/char-reveal'
 import LinkWithArrow from './fx/link-with-arrow'
+import { useMotionAllowed } from './fx/reduced-motion'
 import ScrambleText from './fx/scramble-text'
 import WordReveal from './fx/word-reveal'
 
@@ -72,8 +73,10 @@ function SkillsGrid() {
 export default function AboutSection() {
   const containerRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const motionAllowed = useMotionAllowed()
 
   useLayoutEffect(() => {
+    if (!motionAllowed) return
     const ctx = gsap.context(() => {
       gsap.to(contentRef.current, {
         scale: 0.95,
@@ -88,7 +91,7 @@ export default function AboutSection() {
       })
     }, containerRef)
     return () => ctx.revert()
-  }, [])
+  }, [motionAllowed])
 
   return (
     <section id="About" className="mt-[-2vh]">

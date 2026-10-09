@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react'
 import CharReveal from './fx/char-reveal'
+import { useMotionAllowed } from './fx/reduced-motion'
 import ScrambleText from './fx/scramble-text'
 import WordReveal from './fx/word-reveal'
 
@@ -133,6 +134,7 @@ const ProjectCard = forwardRef<
 export default function WorksSection() {
   const [activeIndex, setActiveIndex] = useState(0)
   const refs = useRef<HTMLDivElement[]>([])
+  const motionAllowed = useMotionAllowed()
 
   const registerRef = (el: HTMLDivElement | null) => {
     if (el && !refs.current.includes(el)) refs.current.push(el)
@@ -185,7 +187,13 @@ export default function WorksSection() {
             <div className="relative ">
               <div
                 className="absolute flex h-full w-fit flex-col transition-all duration-1000 ease-in-out"
-                style={{ transform: `translateY(${-100 * activeIndex}%)` }}
+                style={{
+                  transform: `translateY(${-100 * activeIndex}%)`,
+                  // Reduced motion: the index still tracks scroll (the
+                  // ScrollTriggers above only set state), but the number
+                  // snaps between values instead of sliding.
+                  transition: motionAllowed ? undefined : 'none',
+                }}
               >
                 {PROJECTS.map((_, i) => (
                   <span key={i} className="inline-block">

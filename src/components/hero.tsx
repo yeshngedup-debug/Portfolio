@@ -7,6 +7,7 @@ import { useEffect, useRef, useSyncExternalStore } from 'react'
 import ArrowButton from './fx/arrow-button'
 import CharReveal from './fx/char-reveal'
 import Link from 'next/link'
+import { useMotionAllowed } from './fx/reduced-motion'
 import RisingLines from './fx/RisingLines'
 import WordReveal from './fx/word-reveal'
 
@@ -21,14 +22,6 @@ const availabilityStamp = () => {
     .slice(-2)}`
 }
 const noopSubscribe = () => () => {}
-
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
-const subscribeMotion = (onChange: () => void) => {
-  const mq = window.matchMedia(REDUCED_MOTION)
-  mq.addEventListener('change', onChange)
-  return () => mq.removeEventListener('change', onChange)
-}
-const motionAllowedSnapshot = () => !window.matchMedia(REDUCED_MOTION).matches
 
 /**
  * Hero — the `K` hero block of the home-page chunk.
@@ -60,17 +53,14 @@ export default function Hero({
     () => '',
   )
   // Client-only (server snapshot false), like the inline script.
-  const motionAllowed = useSyncExternalStore(
-    subscribeMotion,
-    motionAllowedSnapshot,
-    () => false,
-  )
+  const motionAllowed = useMotionAllowed()
 
   // useEffect, not useLayoutEffect: #main is a later sibling,
   // so its ref is only attached once the whole commit's
   // layout phase has finished. In the chunk the refs and
   // this effect shared one component, so the order held.
   useEffect(() => {
+    if (!motionAllowed) return
     if (!mainRef.current || !heroInner.current) return
     const ctx = gsap.context(() => {
       gsap.to(heroInner.current, {
@@ -87,10 +77,27 @@ export default function Hero({
       })
     }, mainRef)
     return () => ctx.revert()
-  }, [mainRef])
+  }, [mainRef, motionAllowed])
 
   useEffect(() => {
-    gsap.to(logoClip.current, {
+    const logo = logoClip.current
+    const arrow = arrowSpan.current
+    const cta = ctaDiv.current
+    if (!motionAllowed) {
+      // Reduced motion: no tweens — show the settled state at once.
+      if (logo) {
+        logo.style.clipPath = 'inset(0% 0% 0% 0%)'
+        logo.style.scale = '1'
+        logo.style.opacity = '1'
+      }
+      if (arrow) arrow.style.opacity = '1'
+      if (cta) {
+        cta.style.opacity = '1'
+        cta.style.transform = 'none'
+      }
+      return
+    }
+    gsap.to(logo, {
       clipPath: 'inset(0% 0% 0% 0%)',
       scale: 1,
       opacity: 1,
@@ -98,20 +105,20 @@ export default function Hero({
       delay: 1.2,
       ease: 'power3.out',
     })
-    gsap.to(arrowSpan.current, {
+    gsap.to(arrow, {
       opacity: 1,
       duration: 2,
       delay: 1.1,
       ease: 'power3.out',
     })
-    gsap.to(ctaDiv.current, {
+    gsap.to(cta, {
       opacity: 1,
       duration: 1.2,
       translateY: 0,
       delay: 1.3,
       ease: 'power3.out',
     })
-  }, [])
+  }, [motionAllowed])
 
   return (
     <section className="mb-[-100svh] py-0 ">

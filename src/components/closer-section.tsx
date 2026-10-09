@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useActionState, useLayoutEffect, useRef, useState } from 'react'
 import { sendContactMessage, type ContactState } from '@/app/actions/contact'
+import { useMotionAllowed } from './fx/reduced-motion'
 import WordReveal from './fx/word-reveal'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -222,8 +223,10 @@ function ContactForm() {
  */
 export default function CloserSection() {
   const ref = useRef<HTMLDivElement>(null)
+  const motionAllowed = useMotionAllowed()
 
   useLayoutEffect(() => {
+    if (!motionAllowed) return
     const ctx = gsap.context(() => {
       gsap.to(ref.current, {
         y: -100,
@@ -237,7 +240,7 @@ export default function CloserSection() {
       })
     })
     return () => ctx.revert()
-  }, [])
+  }, [motionAllowed])
 
   return (
     <div

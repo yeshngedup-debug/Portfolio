@@ -2,6 +2,7 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { useMotionAllowed } from './reduced-motion'
 
 /**
  * WordReveal — the `f` component of the home-page chunk.
@@ -28,7 +29,11 @@ export default function WordReveal({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once })
+  const motionAllowed = useMotionAllowed()
   const words = text.split(' ')
+  // Reduced motion: no reveal — render the settled state at once.
+  const animState = motionAllowed ? (inView ? 'visible' : 'hidden') : 'visible'
+  const initial = motionAllowed ? 'hidden' : false
 
   return (
     <div ref={ref} className="overflow-hidden">
@@ -39,16 +44,16 @@ export default function WordReveal({
       <motion.span
         aria-hidden="true"
         className={`${className}`}
-        initial="hidden"
-        animate={inView ? 'visible' : 'hidden'}
+        initial={initial}
+        animate={animState}
         variants={{ hidden: {}, visible: {} }}
       >
         {words.map((word, i) => (
           <motion.span
             key={i}
             className="inline-block pr-2"
-            initial="hidden"
-            animate={inView ? 'visible' : 'hidden'}
+            initial={initial}
+            animate={animState}
             variants={{
               hidden: { y: '100%', opacity: 0 },
               visible: {

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { useLenis } from './lenis'
 import LinkWithArrow from './link-with-arrow'
+import { useMotionAllowed } from './reduced-motion'
 import ScrambleText from './scramble-text'
 import CustomCursor from './custom-cursor'
 
@@ -29,11 +30,18 @@ function MobileMenu({
 }) {
   const ref = useRef<HTMLDivElement | null>(null)
   const wasOpen = useRef(false)
+  const motionAllowed = useMotionAllowed()
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
     gsap.killTweensOf(el)
+    if (!motionAllowed) {
+      // Reduced motion: no slide — show/hide instantly.
+      el.style.display = isOpen ? 'flex' : 'none'
+      if (isOpen) el.style.transform = 'translateX(0px)'
+      return
+    }
     if (isOpen) {
       el.style.display = 'flex'
       gsap.fromTo(el, { x: '100%' }, { x: '0%', duration: 1.3, ease: 'power3.out' })
@@ -47,7 +55,7 @@ function MobileMenu({
         },
       })
     }
-  }, [isOpen])
+  }, [isOpen, motionAllowed])
 
   // Dialog semantics: focus moves into the panel on open, Tab is trapped
   // inside it, Escape closes, and focus returns to the trigger on close.

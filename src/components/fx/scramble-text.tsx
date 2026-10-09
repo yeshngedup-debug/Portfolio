@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
+import { useMotionAllowed } from './reduced-motion'
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
@@ -29,11 +30,13 @@ export default function ScrambleText({
   const textRef = useRef<HTMLSpanElement>(null)
   const inViewRef = useRef<HTMLSpanElement>(null)
   const inView = useInView(inViewRef, { once: true })
+  const motionAllowed = useMotionAllowed()
   const [done, setDone] = useState(false)
 
   useEffect(() => {
     let interval: ReturnType<typeof setInterval> | undefined
-    if (!inView || done || !textRef.current) return
+    // Reduced motion: never scramble — the settled text is already rendered.
+    if (!motionAllowed || !inView || done || !textRef.current) return
     const el = textRef.current
     let progress = 0
     const tickDelay = duration / (3 * text.length)
@@ -58,17 +61,22 @@ export default function ScrambleText({
       clearTimeout(timeout)
       if (interval) clearInterval(interval)
     }
-  }, [inView, delay, duration, text, done])
+  }, [inView, delay, duration, text, done, motionAllowed])
 
   return (
-    <span
-      ref={(node) => {
-        textRef.current = node
-        inViewRef.current = node
-      }}
-      className={`font-mono cursor-default ${className}`}
-    >
-      {text}
+    <span className={`font-mono cursor-default ${className}`}>
+      {/* The scramble overwrites the visible text with random glyphs while
+          it resolves, so expose the real string here and hide the glyphs. */}
+      <span className="sr-only">{text}</span>
+      <span
+        ref={(node) => {
+          textRef.current = node
+          inViewRef.current = node
+        }}
+        aria-hidden="true"
+      >
+        {text}
+      </span>
     </span>
   )
 }
