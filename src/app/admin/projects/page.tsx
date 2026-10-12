@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { createServerSupabase } from '@/lib/supabase/server'
-/** Design spec: interaction states; responsive 720px; a11y; touch 44px; motion respected */
 import styles from '../admin.module.css'
+
+/** Design spec: interaction states; responsive 720px; a11y; touch 44px; motion respected */
 
 export default async function ProjectsPage() {
   const supabase = await createServerSupabase()
