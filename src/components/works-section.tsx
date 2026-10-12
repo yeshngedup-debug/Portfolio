@@ -79,13 +79,11 @@ const ProjectCard = forwardRef<
   {
     index: number
     source: string
-    muxid: string
     type: string
     name: string
     link: string
-    blurDataUrl?: string
   }
->(function ProjectCard({ index, source, muxid, type, name, link }, ref) {
+>(function ProjectCard({ index, source, type, name, link }, ref) {
     return (
       <div ref={ref} className="@container " data-index={index}>
         <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`Project: ${name} (${type})`}>
@@ -210,11 +208,9 @@ export default function WorksSection() {
                 ref={registerRef}
                 index={i}
                 source={project.src}
-                muxid={project.muxid}
                 type={project.type}
                 name={project.name}
                 link={project.link}
-                blurDataUrl={project.blurDataUrl}
               />
             ))}
           </aside>
