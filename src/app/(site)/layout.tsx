@@ -47,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Header />
           {children}
           <Footer />
+          {/* eslint-disable react/no-danger */}
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
