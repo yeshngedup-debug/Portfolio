@@ -18,6 +18,15 @@
   gap: 0.25rem;
   padding: 2.25rem 1.25rem;
   border-right: 1px solid #2c2c29;
+  transition: width 0.3s ease, padding 0.3s ease;
+  width: 15rem;
+  overflow: hidden;
+}
+
+.shell:hover .sidebar {
+  width: 4.5rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
 }
 
 .brand {
