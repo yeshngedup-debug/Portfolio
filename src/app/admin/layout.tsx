@@ -8,7 +8,7 @@ import AdminNav from './admin-nav'
 import styles from './admin.module.css'
 
 export const metadata: Metadata = {
-  title: 'Admin — Yeshey Ngedup CMS',
+  title: 'Admin — Yeshey Ngedup freelancer CMS',
   robots: { index: false, follow: false },
 }
 

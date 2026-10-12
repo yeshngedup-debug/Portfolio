@@ -8,9 +8,9 @@ import LenisProvider from '@/components/fx/lenis'
 import { Analytics } from '@vercel/analytics/next'
 
 export const metadata = {
-  title: 'Yeshey Ngedup - Backend & Database Developer',
+  title: 'Yeshey Ngedup - freelancer',
   description:
-    'Portfolio website of Yeshey Ngedup showcasing projects, skills, and contact information.',
+    'Portfolio of Yeshey Ngedup — selected works (LHAKGAY, RIGPEL, Phudro Goenpa) showcasing backend architecture, database design, and 2D assets.',
 }
 
 /**
@@ -47,6 +47,22 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Header />
           {children}
           <Footer />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'ItemList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'LHAKGAY', url: '#' },
+                  { '@type': 'ListItem', position: 2, name: 'RIGPEL', url: '#' },
+                  { '@type': 'ListItem', position: 3, name: 'Phudro Goenpa', url: 'https://heritage-r6p0.onrender.com/' },
+                  { '@type': 'ListItem', position: 4, name: 'Project 04', url: '#' },
+                  { '@type': 'ListItem', position: 5, name: 'Project 05', url: '#' },
+                ],
+              }),
+            }}
+          />
         </LenisProvider>
       </body>
     </html>

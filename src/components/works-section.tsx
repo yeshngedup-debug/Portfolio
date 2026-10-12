@@ -88,7 +88,7 @@ const ProjectCard = forwardRef<
 >(function ProjectCard({ index, source, muxid, type, name, link }, ref) {
     return (
       <div ref={ref} className="@container " data-index={index}>
-        <a href={link} target="_blank" rel="noopener noreferrer">
+        <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`Project: ${name} (${type})`}>
           <div className="custom-cursor-area relative mt-5 flex aspect-[16/9] items-center justify-center overflow-clip rounded-md bg-[var(--color-secondary-300)] p-[var(--space-md)] sm:p-[var(--space-lg)] xl:p-[var(--space-2xl)]">
             {/* Plain img: the chunk's card carries fetchPriority,
                 which next/image does not forward. */}
