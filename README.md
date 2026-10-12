@@ -3,8 +3,7 @@
 Portfolio site rebuilt as a Next.js 16 App Router application around the
 recovered static export. The public page is a React port of the export's
 client code and stylesheet, held to the original by a screenshot-diff
-fidelity gate. Content lives in Supabase (Postgres + Auth); the admin
-surface that edits it is the next phase.
+fidelity gate. Content lives in Supabase (Postgres + Auth).
 
 ## Quick start
 

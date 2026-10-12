@@ -9,7 +9,6 @@ import styles from './login.module.css'
  */
 export default function SessionPanel({ email, next }: { email: string; next: string }) {
   // Continue appears whenever the redirect target is somewhere useful
-  // (the default, /admin, qualifies).
   const showContinue = next !== '/login'
 
   return (
@@ -32,7 +31,7 @@ export default function SessionPanel({ email, next }: { email: string; next: str
       </div>
 
       <p className={`accent-notes ${styles.accent}`}>
-        only listed admins can change content.
+        signed-in users can access content.
       </p>
     </>
   )

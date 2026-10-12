@@ -54,7 +54,7 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
 }
 
 /**
- * Every project including drafts, for the admin list.
+ * Every project includes drafts; cached readers only expose published rows.
  *
  * **Not cached, and not the public client.** Drafts are only visible to an
  * admin's session (RLS), and a cached function cannot read the session's

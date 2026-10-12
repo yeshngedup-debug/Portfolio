@@ -3,14 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { supabaseEnv } from './lib/supabase/env'
 
 /**
- * Refreshes the Supabase session cookie before admin pages render.
- *
- * Server Components cannot write cookies, so an expiring access token has to
- * be refreshed here and written onto both the forwarded request (so this
- * render sees it) and the response (so the browser keeps it).
- *
- * This is session upkeep, not authorization. Every admin page and action must
- * still check the user itself, and RLS is the final word on every query.
+ * Refreshes session cookies for authenticated routes.
  */
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request })
@@ -41,6 +34,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Only the admin surface uses sessions; the public site stays untouched.
-  matcher: ['/admin/:path*', '/login'],
+  matcher: ['/login'],
 }
