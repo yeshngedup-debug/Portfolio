@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://y3n0portfolio.vercel.app/sitemap.xml
