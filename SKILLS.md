@@ -1,0 +1,775 @@
+# Skills index
+
+771 skills in `~/.config/opencode/skills/`, generated 2026-12-17. Descriptions are shortened; read `<name>/SKILL.md` for the full instructions.
+
+- **academy-guide**: Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product — it recommends matching courses, tutorials, and use cases from...
+- **accessibility**: Design, implement, and audit accessible UI to WCAG 2.2 Level AA across Web, iOS, and Android — semantic ARIA roles and labels, accessibility traits and hints, focus management,...
+- **afk**: Works through a project while you're away, finding improvements and new ideas, building the best of them on a local branch and leaving a report for when you're back.
+- **agent-architecture-audit**: Full-stack diagnostic for agent and LLM applications.
+- **agent-eval**: Head-to-head comparison of coding agents (Claude Code, Aider, Codex, etc.) on custom tasks with pass rate, cost, time, and consistency metrics.
+- **agent-harness-construction**: Design and optimize AI agent action spaces, tool definitions, and observation formatting for higher completion rates.
+- **agent-introspection-debugging**: Structured self-debugging workflow for AI agent failures using capture, diagnosis, contained recovery, and introspection reports.
+- **agent-payment-x402**: Add x402 payment execution to AI agents with per-task budgets, spending controls, and non-custodial wallets.
+- **agent-reach**: 只读读取各平台内容：搜索、读帖、看评论、取字幕、查行情和职位。
+- **agent-runtime-gateway-smoke-test**: Verify a local agent API, temporary gateway tunnel, and remote sandbox callback with a tool-free task, then restore the original app connection.
+- **agent-security-hardening**: Security hardening guidance for AI agent frameworks that process untrusted content, invoke tools, write workspace files, manage runtime identifiers, or handle credentials.
+- **agent-self-evaluation**: Use after completing any non-trivial task.
+- **agent-sort**: Build an evidence-backed ECC install plan for a specific repo by sorting skills, commands, rules, hooks, and extras into DAILY vs LIBRARY buckets using parallel repo-aware...
+- **agentic-engineering**: Operate as an agentic engineer using eval-first execution, decomposition, and cost-aware model routing.
+- **agentic-os**: Build persistent multi-agent operating systems on Claude Code.
+- **agentic-tdd**: Test-driven development for behaviour a unit test cannot reach, by writing the expectation against the running app before writing the code.
+- **ai-first-engineering**: Engineering operating model for teams where AI agents generate a large share of implementation output.
+- **ai-regression-testing**: Regression testing strategies for AI-assisted development.
+- **algorithmic-art**: Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration.
+- **analog-found-footage-horror**: Analog, VHS, CRT, and found-footage horror aesthetics for Blender shots including camera imperfections and documentary framing.
+- **android-clean-architecture**: Clean Architecture patterns for Android and Kotlin Multiplatform projects — module structure, dependency rules, UseCases, Repositories, and data layer patterns.
+- **angular-developer**: Generates Angular code and provides architectural guidance.
+- **animate**: Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which...
+- **animate-expo**: Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which...
+- **animation**: Game-ready animation in Blender including walk/run/idle cycles, combat, mechanical animation, camera animation, constraints, Graph Editor, and NLA workflows via MCP.
+- **animation-performance**: Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation...
+- **animation-vocabulary**: Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term ("the bouncy thing when a popover opens" → Pop in; "the iOS...
+- **anime-style**: Anime and cel-shaded art direction for Blender with hard color breaks, toon shaders, clean silhouettes, and anime proportion language.
+- **api-connector-builder**: Build a new API connector or provider by matching the target repo's existing integration pattern exactly.
+- **api-design**: REST API design patterns including resource naming, status codes, pagination, filtering, error responses, versioning, and rate limiting for production APIs.
+- **api-review**: Produce the "Playwright 1.xx API Review" artifact for a range of commits - the public API additions and the breaking or behavior changes that affect existing users since the...
+- **apocalypse-worlds**: Apocalyptic and dystopian world art direction for Blender including post-apocalyptic, zombie, alien invasion, post-human, dystopian, and utopian contrast sets.
+- **apple-design**: Apple's approach to interface design and fluid, physical motion, translated for the web.
+- **archify**: Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HTML with dark/light...
+- **archify-review**: Review Archify issues, PRs, or code through value, cost, and impact to support evidence-based maintenance decisions.
+- **archify-tuning**: Improve Archify diagram accuracy, visual quality and complete authoring speed with fewer repairs.
+- **architecture-decision-records**: Capture architectural decisions as numbered ADR markdown files in docs/adr/ with context, alternatives considered, consequences, and an index README.
+- **archviz**: Architectural visualization in Blender for interiors/exteriors with real-world scale, camera composition, PBR materials, and still/animation delivery via MCP.
+- **article-writing**: Write articles, guides, blog posts, tutorials, newsletter issues, and other long-form content in a distinctive voice derived from supplied examples or brand guidance.
+- **ask-emil**: Ask which skill or flow fits your situation.
+- **ask-matt**: Ask which skill or flow fits your situation.
+- **ask-sonner**: Guide to Sonner, the React toast library — install and wire up the Toaster, pick the right toast() call, promise and loading toasts, updating, dismissing and persisting toasts,...
+- **asset-optimization**: Validates and optimizes Blender assets for polycount, topology, UV efficiency, material count, naming, collections, and game-ready performance.
+- **audit-my-app**: Sweep a whole running web app for what is broken, without writing a script or knowing the codebase.
+- **automation-audit-ops**: Evidence-first automation inventory and overlap audit workflow for ECC.
+- **autonomous-agent-harness**: Transform Claude Code into a fully autonomous agent system with persistent memory, scheduled operations, computer use, and task queuing.
+- **autonomous-loops**: Patterns and architectures for autonomous Claude Code loops — from simple sequential pipelines to RFC-driven multi-agent DAG systems.
+- **babysit-pr**: Monitor a pull request through review and CI.
+- **backend-patterns**: Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Next.js API routes.
+- **benchmark**: Measure performance baselines and detect regressions across browser Core Web Vitals (LCP, INP, CLS, page weight), API endpoint latency percentiles, and build/test feedback...
+- **benchmark-methodology**: Score a scoped competitor set into comparable profile cards: nine weighted dimensions (positioning, voice, visual craft, offer packaging, evidence, enterprise-readiness,...
+- **benchmark-optimization-loop**: Turn a user's improvement goal into a bounded benchmark-guided loop: define success and hard constraints, establish a baseline, test one-hypothesis variants, and promote the...
+- **bengali-nlp**: Bengali (Bangla) text processing patterns including Unicode normalization, script detection, tokenization, conjunct handling, and Bangla-specific NLP best practices for AI...
+- **better-accessibility**: Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom against WCAG 2.2.
+- **better-colors**: Builds and checks color systems by generating palettes, naming semantic tokens, converting between formats and measuring contrast.
+- **better-interface**: Reviews a screen, flow or whole interface across accessibility, layout, writing, typography, color and UI polish, and returns one ranked report.
+- **better-layout**: Sets grouping, alignment, reading order, responsive structure and room for translated text, so a layout holds up when it is resized, translated or mirrored.
+- **better-typography**: Sets and reviews how text renders, from the type scale and spacing to font features, wrapping, truncation and punctuation.
+- **better-ui**: Polishes surfaces, icons and motion with exact values for border radius, optical alignment, shadows, icon states and animation.
+- **better-writing**: Writes and reviews interface copy, from labels and errors to empty states and confirmations, so it matches the product's voice and tells people what to do next.
+- **biome-worlds**: Biome and setting art direction for Blender covering underwater, desert, arctic, jungle, underground, and floating-island environments.
+- **blender-director**: Use when starting any Blender asset task, planning a production pipeline, coordinating multiple disciplines, or matching a reference photo/concept art.
+- **blender-modeler**: Core Blender modeling specialist for Edit Mode, modifiers, collections, precision modeling, and scene organization.
+- **blender-motion-state-inspection**: Inspects Blender characters, rigs, poses, animation retargeting, ground contact, facing direction, or model-vs-motion alignment where screenshots alone are not enough.
+- **blueprint**: Turn a one-line objective into a step-by-step construction plan for multi-session, multi-agent engineering projects: one-PR-sized steps with self-contained context briefs,...
+- **body-horror-style**: Body horror art direction for Blender focusing on flesh wrongness, mutation, fusion, and visceral material storytelling.
+- **brand-discovery**: Run a structured, resumable multi-session brand identity interview across 8 modules (purpose, positioning, audience, personality, voice, narrative, founder tension) using...
+- **brand-guidelines**: Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel.
+- **brand-voice**: Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse that profile across content, outreach, and social workflows.
+- **brandkit**: Premium brand-kit image generation skill for creating high-end brand-guidelines boards, logo systems, identity decks, and visual-world presentations.
+- **break**: Renders a component you choose under every scenario that can reach it on a temporary page and stress tests it.
+- **break-ui**: Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin...
+- **brownfield-retrospective**: Run the ECC engineering process retroactively against an existing project slice.
+- **browser-qa**: Run automated post-deploy UI verification with a browser automation MCP (claude-in-chrome, Playwright, or Puppeteer): console-error and Core Web Vitals smoke checks, form and...
+- **brutalist-mood**: Brutalist and concrete-monument mood direction for Blender architecture and scenes with raw concrete, monumental scale, and austere composition.
+- **build-design**: Builds UI from a Figma file or a design image so it matches the design, using the project's existing tokens and components.
+- **bun-runtime**: Bun as runtime, package manager, bundler, and test runner.
+- **bunshin**: Summon shadow clones: genjutsu's full-scale pipeline for a whole website or web app, from scratch or as a full redesign.
+- **camera-cinematography**: Cinematic camera work in Blender including framing, lenses, composition, camera animation, and shot language beyond basic rendering setup via MCP.
+- **canary-watch**: Monitors and verifies deployed URLs after releases by checking HTTP endpoints, SSE streams, static assets, console errors, and performance regressions after deploys, merges, or...
+- **canvas-design**: Create beautiful visual art in .png and .pdf documents using design philosophy.
+- **carrier-relationship-management**: Manage truckload, LTL, and intermodal carrier portfolios: sourcing and FMCSA vetting, freight rate and fuel-surcharge negotiation, RFPs and routing guides, carrier scorecards,...
+- **cartoon-3d-short**: Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with...
+- **cartoon-style**: Cartoon art direction for Blender with squash-stretch readable shapes, bold colors, and graphic silhouettes for games and animation.
+- **cast**: Cast genjutsu on a UI - creative coding for motion, micro-interactions, and wow-factor.
+- **change-impact**: Perform evidence-backed impact analysis before changing code, data, interfaces, or governance documents, then compare the planned impact with the actual diff after implementation.
+- **character-archetypes**: Character archetype art direction for Blender covering fantasy races, horror creatures, roles (knight, assassin, detective), and body types (mecha, android, chibi, etc.).
+- **character-artist**: AAA character modeling for human anatomy, stylization, facial topology, clothing, hair, and animation-ready meshes.
+- **chibi-style**: Chibi and SD proportion art direction for Blender characters with oversized heads, simplified anatomy, and cute silhouette rules.
+- **chief-of-staff**: Pursue a long-running goal in a single session by co-ordinating subagents.
+- **choreograph**: Coordinate several elements that animate together — decide what moves, in what order, how much they overlap, and what stays still — so a group reads as one intentional motion...
+- **cisco-ios-patterns**: Cisco IOS and IOS-XE review patterns for show commands, config hierarchy, wildcard masks, ACL placement, interface hygiene, and safe change-window verification.
+- **ck**: Persistent per-project memory for Claude Code (Context Keeper) driven by deterministic Node.js /ck commands: init, save, resume, info, list, forget, and v1-to-v2 migrate, plus...
+- **claude-api**: Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.
+- **claude-handoff**: Hand the current conversation off to a fresh background agent that picks up the work immediately.
+- **click-path-audit**: Trace every user-facing button/touchpoint through its full state change sequence to find bugs where functions individually work but cancel each other out, produce wrong final...
+- **clickhouse-io**: ClickHouse database patterns, query optimization, analytics, and data engineering best practices for high-performance analytical workloads.
+- **cloth-sim**: Garment blockout, cloth simulation, pin groups, and bake to shape keys or caches for characters and props in Blender via MCP.
+- **code-review**: Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec...
+- **code-tour**: Create CodeTour `.tour` files — persona-targeted, step-by-step walkthroughs with real file and line anchors.
+- **codebase-design**: Shared vocabulary for designing deep modules.
+- **codebase-onboarding**: Analyze an unfamiliar codebase and generate a structured onboarding guide with architecture map, key entry points, conventions, and a starter CLAUDE.md.
+- **codehealth-mcp**: Real-time structural Code Health via CodeScene MCP — review before edits, verify score deltas after changes, gate commits and PRs.
+- **coding-standards**: Baseline cross-project coding conventions for naming, readability, immutability, and code-quality review.
+- **collision-proxy**: Collision proxy authoring for games including UCX/UHX naming, convex hulls, capsules, and simple collider meshes in Blender via MCP.
+- **comic-book-style**: Comic book and graphic-novel art direction for Blender with ink-line emphasis, halftone cues, and high-contrast framing.
+- **competitive-platform-analysis**: Use when scoping a competitive landscape — identifying, categorising, and score-filtering a competitor set before any benchmarking begins.
+- **competitive-report-structure**: Assemble scored competitor profile cards (from benchmark-methodology) into a decision-grade competitive report with landscape map, competitor tiers, benchmarking matrix,...
+- **compose-multiplatform-patterns**: Compose Multiplatform and Jetpack Compose patterns for KMP projects — state management, navigation, theming, performance, and platform-specific UI.
+- **compositing**: Blender compositor workflows for beauty stacks, render passes, color grade, glare, and delivery outputs via MCP.
+- **config-gc**: Garbage collection for your Claude Code configuration.
+- **config-health**: Runtime configuration integrity monitoring for Claude Code.
+- **configure-ecc**: Run the conversational ECC setup wizard inside the current harness: inventory the install, collect scope (user/project/local) and hook mode (off/minimal/standard/strict) in...
+- **connections-optimizer**: Reorganize the user's X and LinkedIn network with review-first pruning, add/follow recommendations, and channel-specific warm outreach drafted in the user's real voice.
+- **content-engine**: Create platform-native content systems for X, LinkedIn, TikTok, YouTube, newsletters, and repurposed multi-platform campaigns.
+- **content-hash-cache-pattern**: Cache expensive file processing results using SHA-256 content hashes — path-independent, auto-invalidating, with service layer separation.
+- **context-and-decisions**: Govern stable domain context with a narrowly scoped CONTEXT.md when needed, and route hard-to-reverse decisions to ECC's existing architecture-decision-records skill.
+- **context-budget**: Routes live context checks to the native Codex or Claude Code meter without scanning files, and performs a bounded static component audit only when explicitly requested.
+- **continuous-agent-loop**: Patterns for continuous autonomous agent loops with quality gates, evals, and recovery controls.
+- **continuous-learning**: [DEPRECATED - use continuous-learning-v2] Legacy v1 stop-hook skill extractor.
+- **continuous-learning-v2**: Instinct-based learning system that observes sessions via hooks, creates atomic instincts with confidence scoring, and evolves them into skills/commands/agents.
+- **contract-first**: Coordinate frontend/backend or service-to-service work through one authoritative machine-checkable contract (OpenAPI, AsyncAPI, Protocol Buffers, or JSON Schema), with...
+- **conventional-commit-review**: Reviews staged changes and drafts a Conventional Commits-compliant commit message with the right type, scope, and length.
+- **cosmic-eldritch-horror**: Cosmic, eldritch, and Lovecraftian horror art direction for Blender with non-Euclidean cues, impossible scale, and incomprehensible forms.
+- **cost-aware-llm-pipeline**: Cost optimization patterns for LLM API usage — model routing by task complexity, budget tracking, retry logic, and prompt caching.
+- **cost-tracking**: Track and report Claude Code token usage, spending, and budgets from the local ECC cost-tracker metrics log.
+- **council**: Trigger this if the user says 'council'.
+- **council-multi-model**: Add one optional external Codex critique after the existing council has produced a decision draft.
+- **counterparty-channel-discipline**: Per-channel strict prompts, mention gating, silent observation, and a communication autonomy policy for agents that sit in shared channels with external counterparties.
+- **cozy-wholesome-mood**: Cozy, cute, wholesome, relaxing, and peaceful mood direction for Blender assets and scenes.
+- **cpp-coding-standards**: C++ coding standards based on the C++ Core Guidelines (isocpp.github.io).
+- **cpp-testing**: Use only when writing/updating/fixing C++ tests, configuring GoogleTest/CTest, diagnosing failing or flaky tests, or adding coverage/sanitizers.
+- **creature-artist**: AAA creature modeling for fantasy, aliens, monsters, and organic creature design with believable anatomy and movement.
+- **crosspost**: Multi-platform content distribution across X, LinkedIn, Threads, and Bluesky.
+- **csharp-testing**: C# and .NET testing patterns with xUnit, FluentAssertions, mocking, integration tests, and test organization best practices.
+- **customer-billing-ops**: Operate customer billing workflows such as subscriptions, refunds, churn triage, billing-portal recovery, and plan analysis using connected billing tools like Stripe.
+- **customs-trade-compliance**: Codified customs and trade compliance expertise — HS/HTS tariff classification with GRI rules, commercial invoices and entry documentation, Incoterms 2020, FTA qualification...
+- **dark-gritty-mood**: Dark, grim, gritty, rusty, abandoned, decayed, industrial, lonely, and melancholic mood direction for Blender.
+- **dart-flutter-patterns**: Production-ready Dart and Flutter patterns covering null safety, immutable state with Freezed, async composition, widget architecture, state management (BLoC, Riverpod,...
+- **dashboard-builder**: Build monitoring dashboards that answer real operator questions for Grafana, SigNoz, and similar platforms.
+- **data-scraper-agent**: Build a fully automated AI-powered data collection agent for any public source — job boards, prices, news, GitHub, sports, anything.
+- **data-throughput-accelerator**: Diagnose and accelerate large data movement — ingestion, backfill, export, ETL, warehouse loading, manifest catch-up, and table synchronization — by isolating the true...
+- **database-migrations**: Safe, reversible database migration patterns: forward-only production changes, expand-contract zero-downtime renames, concurrent indexes, batched backfills, and per-tool...
+- **debug-broken-ui**: Find out why something in a running web app does not work, when the console is empty and the code looks correct.
+- **deep-research**: Produce cited research reports from multiple web sources using firecrawl and exa MCP tools — plan sub-questions, search and deep-read sources, then synthesize findings with...
+- **deepseek-harness-setup**: Install and operate Everything Claude Code (ECC) on the DeepSeek Harness (DSH): native skill roots (~/.dsh/skills, .agents/skills), the @deepseek-ai/dsh-hooks-claude-code...
+- **defi-amm-security**: Security checklist for Solidity AMM contracts, liquidity pools, and swap flows.
+- **delivery-gate**: Stop hook that blocks Claude from finishing until quality checks pass.
+- **deployment-patterns**: Deployment workflows, CI/CD pipeline patterns, Docker containerization, health checks, rollback strategies, and production readiness checklists for web applications.
+- **design-dna**: Extract, define, and apply design DNA across three dimensions: design system (tokens), design style (qualitative feel), and visual effects (Canvas, WebGL, 3D, particles,...
+- **design-system**: Generate a design system from an existing codebase or audit one for visual consistency: extract tokens (colors, typography, spacing, shadows) into design-tokens.json and CSS...
+- **design-system-compliance**: Check that the UI you actually rendered uses the design system, by reading computed styles in the running app against the project's design tokens.
+- **design-taste-frontend**: Anti-slop frontend skill for landing pages, portfolios, and redesigns.
+- **design-taste-frontend-v1**: The original v1 taste-skill, preserved for projects depending on its exact behavior.
+- **dev-team**: Simulate a collaborative dev team session where multiple role-based personas (PM, Architect, Developer, QA) respond to the same problem together in one session.
+- **diagnosing-bugs**: Diagnosis loop for hard bugs and performance regressions.
+- **diagram-design**: Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, timeline, swimlane, quadrant, radar/spider, polar chart...
+- **discernment-nudge**: After you give a substantive answer or draft that the user may act on — advice or recommendations, drafted artifacts such as goals, plans, pitches, proposals, or emails,...
+- **django-celery**: Django + Celery async task patterns — configuration, task design, beat scheduling, retries, canvas workflows, monitoring, and testing.
+- **django-patterns**: Django architecture patterns, REST API design with DRF, ORM best practices, caching, signals, middleware, and production-grade Django apps.
+- **django-security**: Django security best practices, authentication, authorization, CSRF protection, SQL injection prevention, XSS prevention, and secure deployment configurations.
+- **django-tdd**: Django testing strategies with pytest-django, TDD methodology, factory_boy, mocking, coverage, and testing Django REST Framework APIs.
+- **django-verification**: Run the full Django verification loop — environment check, mypy/ruff/black linting, migration safety, pytest with coverage targets, pip-audit and bandit security scans,...
+- **dmux-workflows**: Multi-agent orchestration using dmux (tmux pane manager for AI agents).
+- **doc-coauthoring**: Guide users through a structured workflow for co-authoring documentation.
+- **docker-patterns**: Docker and Docker Compose patterns for local development, hardened CLI installer harnesses, container security, networking, volumes, and multi-service orchestration.
+- **docs-governance**: Route broad documentation-governance requests to existing ECC skills and run an opt-in, read-only audit of mapped documentation roles, links, ADR indexes, and evidence references.
+- **documentation-lookup**: Use up-to-date library and framework docs via Context7 MCP instead of training data.
+- **docx**: Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files).
+- **domain-modeling**: Build and sharpen a project's domain model.
+- **dotnet-patterns**: Idiomatic C# and .NET patterns, conventions, dependency injection, async/await, and best practices for building robust, maintainable .NET applications.
+- **dream-surreal-mood**: Dreamlike, surreal, mysterious, mystical, hopeful, and chaotic mood direction for Blender scenes.
+- **dream-weirdcore-style**: Dreamcore, weirdcore, and traumacore-inspired art direction for Blender with nostalgic wrongness, liminal nostalgia, and surreal childhood spaces.
+- **drive-desktop-app**: Drive and verify an Electron or Tauri desktop app from the inside, including the main-process and Rust IPC calls a browser tool cannot see.
+- **dynamic-workflow-mode**: Design task-local harnesses, eval gates, and reusable skill extraction for Claude dynamic workflow mode and other adaptive agent harnesses.
+- **e2e-testing**: Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies.
+- **earshot**: Listen with earshot whenever you must judge, choose, trim, verify or compare sound you cannot hear - picking a sound effect, music or ambience from candidates, finding the...
+- **ecc-guide**: Answer questions about ECC by reading the live repo surface — agents, skills, commands, hooks, rules, install profiles, and docs — instead of memory.
+- **ecc-recipes**: Map a described workflow to the right ECC command group with run-order and stop condition, or browse all command-group recipe families read live from the commands directory.
+- **ecc-tools-cost-audit**: Evidence-first ECC Tools burn and billing audit workflow.
+- **email-ops**: Evidence-first mailbox triage, drafting, send verification, and sent-mail-safe follow-up workflow for ECC.
+- **emil-design-eng**: Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great.
+- **emil-prototype**: Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right.
+- **energy-procurement**: Procure electricity and natural gas for commercial and industrial facilities: tariff and rate-schedule optimization, demand-charge mitigation, supplier RFPs,...
+- **enterprise-agent-ops**: Operational controls for long-lived or cloud-hosted agent systems — runtime lifecycle (start, pause, stop, restart), observability (logs, metrics, traces), least-privilege...
+- **environment-artist**: AAA environment art for modular kits, buildings, terrain, vegetation, architecture, and scene composition.
+- **error-handling**: Patterns for robust error handling across TypeScript, Python, and Go.
+- **esign-field-placement**: Deterministic method for placing signature, date, and text fields in a web e-signature composer through a browser automation session, using a fixed signature page, numeric...
+- **eval-harness**: Eval-driven development (EDD) framework for AI coding sessions — define capability and regression evals before coding, grade with code-based, model-based, rule, or human...
+- **evm-token-decimals**: Prevent silent decimal mismatch bugs across EVM chains.
+- **exa-search**: Neural search via Exa MCP for web, code, and company research.
+- **explain-interface**: Explains how a website, a visual effect or an animation was built, from a live URL or a screenshot.
+- **export-pipeline**: Production export from Blender to FBX, GLTF, OBJ, USD, and Alembic with scale, pivot, rotation, normals, materials, animation, and collision verification via MCP.
+- **fal-ai-media**: Unified media generation via fal.ai MCP — image, video, and audio.
+- **false-green-tests**: Find out why the tests pass but the app is broken.
+- **fantasy-worlds**: Fantasy world-building art direction for Blender covering medieval, high fantasy, dark fantasy, and urban fantasy asset language.
+- **fastapi-patterns**: FastAPI best practices covering project structure, Pydantic v2 schemas, dependency injection, async handlers, authentication, authorization, transactional service layers, and...
+- **figma**: Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconstructed motion (frames read as states, not slides), shaders and...
+- **file-pr**: File a concise pull request.
+- **finance-billing-ops**: Evidence-first revenue, pricing, refunds, team-billing, and billing-model truth workflow for ECC.
+- **find-animation-opportunities**: Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't.
+- **fix-what-i-pointed-at**: Pick up the bugs a human flagged by pointing at them in the running app, each arriving with the element, the note they typed, and the source file and line.
+- **floorplan**: Draw a floorplan of an app's codebase (one repo or several side by side), an interactive node-graph map where every subsystem, module, file and HTTP route has a human-readable...
+- **flox-environments**: Create reproducible, cross-platform (macOS/Linux) development environments with Flox, a declarative Nix-based environment manager.
+- **flutter-dart-code-review**: Library-agnostic Flutter/Dart code review checklist covering widget best practices, state management patterns (BLoC, Riverpod, Provider, GetX, MobX, Signals), Dart idioms,...
+- **folk-horror-style**: Folk horror art direction for Blender with rural ritual uncanny, pastoral daylight dread, and community-wrongness storytelling.
+- **foundation-models-on-device**: Apple FoundationModels framework for on-device LLM — text generation, guided generation with @Generable, tool calling, and snapshot streaming in iOS 26+.
+- **founder-board**: Your board of directors.
+- **founder-brand**: Your brand designer.
+- **founder-cfo**: Your CFO.
+- **founder-competitors**: Maps every competitor and the gap they leave.
+- **founder-consumer**: The consumer panel.
+- **founder-launch**: Your launch lead.
+- **founder-marketing**: Your marketing director.
+- **founder-offer**: Builds an offer too good to refuse.
+- **founder-ops**: Your operations manager.
+- **founder-plan**: Your business planner.
+- **founder-pricing**: Finds the price buyers will actually pay.
+- **frontend-a11y**: Accessibility patterns for React and Next.js — semantic HTML, ARIA attributes, form labeling, keyboard navigation, focus management, and screen reader support.
+- **frontend-design**: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one.
+- **frontend-design-direction**: Set an ECC-specific frontend design direction for production UI work.
+- **frontend-patterns**: Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices.
+- **frontend-slides**: Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files.
+- **frutiger-aero-style**: Frutiger Aero art direction for Blender with glossy skeuomorphism, aqua UI cues, nature-tech optimism, and mid-2000s futurism.
+- **fsharp-testing**: F# testing patterns with xUnit, FsUnit, Unquote, FsCheck property-based testing, integration tests, and test organization best practices.
+- **full-output-enforcement**: Overrides default LLM truncation behavior.
+- **full-send**: Trigger this if the user says 'full send'.
+- **full-stop**: Trigger this if the user says 'full stop', even as a closing "Full stop." that reads like emphasis.
+- **gan-style-harness**: GAN-inspired Generator-Evaluator agent harness for building high-quality applications autonomously.
+- **gateguard**: PreToolUse fact-forcing gate that denies the first Edit/Write/Bash (including MultiEdit and NotebookEdit) attempt until the agent presents concrete facts (importers, data...
+- **generating-python-installer**: Commercial-grade Python installer expert for Windows: Nuitka extreme compilation, dist slimming, DLL footprint analysis, and Inno Setup packaging to ship the smallest, fastest...
+- **genre-action-combat**: Art direction for action, hack-and-slash, beat 'em up, and fighting-game readable combat spaces and prop language in Blender.
+- **genre-card-party-idle**: Art direction for card games, deck builders, party games, idle/incremental, educational, and rhythm game presentational spaces in Blender.
+- **genre-metroidvania-roguelike**: Art direction for metroidvania, roguelike, and roguelite games in Blender with biome gates, room modules, and run-readable props.
+- **genre-narrative-vn**: Art direction for visual novel, interactive movie, walking simulator, and story-driven presentation spaces in Blender.
+- **genre-open-world-sandbox**: Art direction for open world and sandbox games in Blender with biome landmarks, traversable scale, and discovery props.
+- **genre-puzzle-platformer**: Art direction for puzzle and platformer games in Blender with readable interactables, jump volumes, and clear hazard language.
+- **genre-racing-sports**: Art direction for racing and sports games in Blender with track landmarks, stadium kits, and high-speed readability.
+- **genre-rpg**: Art direction for RPG, JRPG, CRPG, ARPG, and MMORPG worlds in Blender including loot rarity reads and region identity.
+- **genre-shooter**: Art direction for FPS, TPS, shooter, battle royale, and extraction-shooter maps and props in Blender with sightline and cover language.
+- **genre-soulslike**: Art direction for soulslike games in Blender with monumental melancholy spaces, fog gates, bonfire landmarks, and lethal readability.
+- **genre-stealth**: Art direction for stealth-game spaces in Blender with shadow volumes, patrol-friendly layouts, and concealment materials.
+- **genre-strategy-sim**: Art direction for strategy, RTS, turn-based strategy, tower defense, MOBA, city builder, colony sim, and simulation games in Blender.
+- **genre-survival**: Art direction for survival and survival-horror gameplay spaces in Blender emphasizing resource props, crafting readability, and tension routes.
+- **geometry-nodes**: Blender Geometry Nodes for procedural modeling, scatter systems, vegetation, buildings, pipes, cables, and reusable node groups.
+- **gestures**: Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible.
+- **git-guardrails-claude-code**: Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute.
+- **git-workflow**: Git workflow patterns including branching strategies, commit conventions, keeping history clean and readable, tidying local commits before merging, merge vs rebase, conflict...
+- **github-ops**: GitHub repository operations, automation, and management.
+- **godot-export**: Godot-specific Blender export favoring GLTF/GLB with correct scale, materials, animation clips, and collision shapes via MCP.
+- **golang-patterns**: Idiomatic Go patterns, best practices, and conventions for building robust, efficient, and maintainable Go applications.
+- **golang-testing**: Go testing patterns including table-driven tests, subtests, benchmarks, fuzzing, and test coverage.
+- **google-workspace-ops**: Operate across Google Drive, Docs, Sheets, and Slides as one workflow surface for plans, trackers, decks, and shared documents.
+- **gpt-taste**: Elite UX/UI & Advanced GSAP Motion Engineer.
+- **graphify**: Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the question should be treated as...
+- **grill-me**: A relentless interview to sharpen a plan or design.
+- **grill-with-docs**: A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
+- **grilling**: Grill the user relentlessly about a plan, decision, or idea.
+- **growth-log**: Write growth log entries that extract reusable patterns from completed work — root cause, transferable rule, and a recognizable signal — instead of diary-style event narration,...
+- **gsap-core**: Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduced-motion).
+- **gsap-frameworks**: Official GSAP skill for Vue, Svelte, and other non-React frameworks — lifecycle, scoping selectors, cleanup on unmount.
+- **gsap-performance**: Official GSAP skill for performance — prefer transforms, avoid layout thrashing, will-change, batching.
+- **gsap-plugins**: Official GSAP skill for GSAP plugins — registration, ScrollToPlugin, ScrollSmoother, Flip, Draggable, Inertia, Observer, SplitText, ScrambleText, SVG and physics plugins,...
+- **gsap-react**: Official GSAP skill for React — useGSAP hook, refs, gsap.context(), cleanup.
+- **gsap-scrolltrigger**: Official GSAP skill for ScrollTrigger — scroll-linked animations, pinning, scrub, triggers.
+- **gsap-timeline**: Official GSAP skill for timelines — gsap.timeline(), position parameter, nesting, playback.
+- **gsap-utils**: Official GSAP skill for gsap.utils — clamp, mapRange, normalize, interpolate, random, snap, toArray, wrap, pipe.
+- **gsd-add-tests**: Generate tests for a completed phase based on UAT criteria and implementation
+- **gsd-ai-integration-phase**: Generate an AI-SPEC.md design contract for phases that involve building AI systems.
+- **gsd-audit-fix**: Autonomous audit-to-fix pipeline — find issues, classify, fix, test, commit
+- **gsd-audit-milestone**: Audit milestone completion against original intent before archiving
+- **gsd-audit-uat**: Cross-phase audit of all outstanding UAT and verification items
+- **gsd-autonomous**: Run all remaining phases autonomously — discuss→plan→execute per phase
+- **gsd-capture**: Capture ideas, tasks, notes, and seeds to their destination
+- **gsd-cleanup**: Archive accumulated phase directories from completed milestones
+- **gsd-code-review**: Review source files changed during a phase for bugs, security issues, and code quality problems
+- **gsd-complete-milestone**: Archive completed milestone and prepare for next version
+- **gsd-config**: Configure GSD settings — workflow toggles, advanced knobs, integrations, and model profile
+- **gsd-debug**: Systematic debugging with persistent state across context resets
+- **gsd-discuss-phase**: Gather phase context through adaptive questioning before planning.
+- **gsd-docs-update**: Generate or update project documentation verified against the codebase
+- **gsd-eval-review**: Audit an executed AI phase's evaluation coverage and produce an EVAL-REVIEW.md remediation plan.
+- **gsd-execute-phase**: SDD phase execution — execute all plans in a phase with dependency-aware wave parallelization
+- **gsd-explore**: Socratic ideation and idea routing — think through ideas before committing to plans
+- **gsd-extract-learnings**: Extract decisions, lessons, patterns, and surprises from completed phase artifacts
+- **gsd-fast**: Execute a trivial task inline — no subagents, no planning overhead
+- **gsd-forensics**: Post-mortem investigation for failed GSD workflows — diagnoses what went wrong.
+- **gsd-graphify**: Build, query, and inspect the project knowledge graph in .planning/graphs/
+- **gsd-health**: Diagnose planning directory health and optionally repair issues
+- **gsd-help**: Show available GSD commands and usage guide
+- **gsd-import**: Ingest external plans with conflict detection against project decisions before writing anything.
+- **gsd-inbox**: Triage and review open GitHub issues and PRs against project templates and contribution guidelines.
+- **gsd-ingest-docs**: Bootstrap or merge a .planning/ setup from existing ADRs, PRDs, SPECs, and docs in a repo.
+- **gsd-manager**: Interactive command center for managing multiple phases from one terminal
+- **gsd-map-codebase**: Analyze codebase with parallel mapper agents to produce .planning/codebase/ documents
+- **gsd-mempalace-capture**: File a phase artifact into MemPalace; mirror decision facts into its temporal KG
+- **gsd-mempalace-recall**: Recall decisions, patterns, and surprises from MemPalace before planning
+- **gsd-milestone-summary**: Generate a comprehensive project summary from milestone artifacts for team onboarding and review
+- **gsd-mvp-phase**: Plan a phase as a vertical MVP slice — user story, SPIDR splitting, then plan-phase
+- **gsd-new-milestone**: Start a new milestone cycle — update PROJECT.md and route to requirements
+- **gsd-new-project**: Initialize a new project with deep context gathering and PROJECT.md
+- **gsd-next**: Smart entry — detect project state and route to the right next GSD action.
+- **gsd-ns-context**: codebase intel | map graphify docs learnings mempalace
+- **gsd-ns-ideate**: exploration capture | explore sketch spike spec capture
+- **gsd-ns-manage**: config workspace | workstreams thread update ship inbox
+- **gsd-ns-project**: project lifecycle | milestones audits summary
+- **gsd-ns-review**: quality gates | code review debug audit security eval ui
+- **gsd-ns-workflow**: workflow | discuss plan execute verify phase progress
+- **gsd-onboard**: Guide existing codebase onboarding through mapping, doc ingest, and planning setup
+- **gsd-pause-work**: Create context handoff when pausing work mid-phase
+- **gsd-phase**: Multi-phase management — add, insert, remove, or edit phases in ROADMAP.md (roadmap phase CRUD)
+- **gsd-plan-phase**: Create detailed phase plan (PLAN.md) with verification loop
+- **gsd-plan-review-convergence**: Cross-AI plan convergence - replan until review concerns are resolved.
+- **gsd-pr-branch**: Create a clean PR branch by filtering out .planning/ commits — ready for code review
+- **gsd-profile-user**: Generate developer behavioral profile and create Claude-discoverable artifacts
+- **gsd-progress**: Check progress, advance workflow, or dispatch freeform intent — the unified GSD situational command
+- **gsd-quick**: Execute a quick task with GSD guarantees (atomic commits, state tracking) but skip optional agents
+- **gsd-quick-batch**: Batch several `/gsd-quick`-shaped tasks together — planned, dispatched, and merged as one run
+- **gsd-resume-work**: Resume work from previous session with full context restoration
+- **gsd-review**: Request cross-AI peer review of phase plans from external AI CLIs
+- **gsd-review-backlog**: Review and promote backlog items to active milestone
+- **gsd-secure-phase**: Retroactively verify threat mitigations for a completed phase
+- **gsd-settings**: Configure GSD workflow toggles and model profile
+- **gsd-ship**: Create PR, run review, and prepare for merge after verification passes
+- **gsd-sketch**: Sketch UI/design ideas with throwaway HTML mockups, or propose what to sketch next (frontier mode)
+- **gsd-spec-phase**: Clarify WHAT a phase delivers with ambiguity scoring; produces a SPEC.md before discuss-phase.
+- **gsd-spike**: Spike an idea through experiential exploration, or propose what to spike next (frontier mode)
+- **gsd-stats**: Display project statistics — phases, plans, requirements, git metrics, and timeline
+- **gsd-surface**: Toggle which skills are surfaced — apply a profile, list, or disable a cluster without reinstall
+- **gsd-thread**: Manage persistent context threads for cross-session work
+- **gsd-ui-phase**: Generate UI design contract (UI-SPEC.md) for frontend phases
+- **gsd-ui-review**: Retroactive 6-pillar visual audit of implemented frontend code
+- **gsd-ultraplan-phase**: [BETA] Offload plan phase to Claude Code's ultraplan cloud; review in browser and import back.
+- **gsd-undo**: Safe git revert.
+- **gsd-update**: Update GSD to latest version with changelog display
+- **gsd-validate-phase**: Retroactively audit and fill Nyquist validation gaps for a completed phase
+- **gsd-verify-work**: Validate built features through conversational UAT
+- **gsd-workspace**: Manage GSD workspaces — create, list, or remove isolated workspace environments
+- **gsd-workstreams**: Manage parallel workstreams — list, create, switch, status, progress, complete, and resume
+- **gstack**: Picks the gstack skill that fits a request: planning, review, QA, shipping, docs, security or design.
+- **gstack-autoplan**: Auto-review pipeline — runs the CEO, design, eng and DX reviews in order (lean run: one reviewer), auto-deciding.
+- **gstack-benchmark**: Web performance regression detection.
+- **gstack-benchmark-models**: Cross-model benchmark for gstack skills.
+- **gstack-browse**: Drive a real browser through Aside: open a page, read it, click through a flow, take screenshots, check console errors.
+- **gstack-build-check**: Use when coding: run the checks and tests /gstack-ship picks until green.
+- **gstack-canary**: Post-deploy canary monitoring.
+- **gstack-careful**: Safety guardrails for destructive commands.
+- **gstack-claude-code**: Claude Code CLI second opinion for non-Claude Code hosts.
+- **gstack-codex**: OpenAI Codex CLI wrapper — three modes.
+- **gstack-context-restore**: Restore working context saved earlier by /context-save.
+- **gstack-context-save**: Save working context.
+- **gstack-design-consultation**: Design consultation: understands your product, researches the landscape, proposes a complete design system (aesthetic, typography, color, layout, spacing, motion), and...
+- **gstack-design-html**: Design finalization: generates production-quality Pretext-native HTML/CSS.
+- **gstack-design-motion**: Design motion: animate an approved design into a seamless MP4 and GIF loop.
+- **gstack-design-review**: Designer's eye QA: finds visual inconsistency, spacing issues, hierarchy problems, AI slop patterns, and slow interactions — then fixes them; --build checks UI while you build it.
+- **gstack-design-shotgun**: Design shotgun: generate multiple AI design variants, open a comparison board, collect structured feedback, and iterate.
+- **gstack-deslop-shared-libs**: Find worthwhile shared-code extractions in recent work.
+- **gstack-devex-review**: Live developer experience audit.
+- **gstack-diagram**: Turn an English description (or mermaid source) into a diagram triplet: the source, an editable .excalidraw file you can open on excalidraw.com, and rendered SVG + PNG.
+- **gstack-document-generate**: Generate missing documentation from scratch for a feature, module, or entire project.
+- **gstack-document-release**: Release documentation audit.
+- **gstack-eval-plan**: Preregister a paid eval (bars, arms, decoys, stop rules), dry-run it at zero cost, then run a three-item priced pilot whose spend table gates approval.
+- **gstack-freeze**: Restrict file edits to a specific directory for the session.
+- **gstack-guard**: Full safety mode: destructive command warnings + directory-scoped edits.
+- **gstack-health**: Code quality dashboard.
+- **gstack-ios-clean**: Remove the DebugBridge SPM package and all #if DEBUG wiring from an iOS app.
+- **gstack-ios-design-review**: Visual design audit for iOS apps on real hardware.
+- **gstack-ios-fix**: Autonomous iOS bug fixer.
+- **gstack-ios-qa**: Live-device iOS QA for SwiftUI apps.
+- **gstack-ios-sync**: Regenerate the iOS debug bridge against the latest upstream gstack templates.
+- **gstack-land-and-deploy**: Land and deploy workflow.
+- **gstack-landing-report**: Read-only queue dashboard for workspace-aware ship.
+- **gstack-learn**: Manage project learnings.
+- **gstack-make-pdf**: Always read first before any PDF (letters, essays, reports, resumes); don't hand-code ReportLab, WeasyPrint or fpdf: one command turns markdown into a finished PDF, faster.
+- **gstack-modernize**: Bring an aging PR onto its current base and decide: MODERNIZE, REWORK or CLOSE.
+- **gstack-office-hours**: YC Office Hours — two modes.
+- **gstack-open-gstack-browser**: Launch GStack Browser — AI-controlled Chromium with the sidebar extension baked in.
+- **gstack-pair-agent**: Pair a remote AI agent with your browser.
+- **gstack-plan-ceo-review**: CEO/founder-mode plan review.
+- **gstack-plan-design-review**: Designer's eye plan review — interactive, like CEO and Eng review.
+- **gstack-plan-devex-review**: Interactive developer experience plan review.
+- **gstack-plan-eng-review**: Use when you plan a feature before building it, or review a plan: locks in architecture, data flow, diagrams, edge cases, test coverage and performance.
+- **gstack-plan-tune**: Self-tuning question sensitivity + developer psychographic for gstack (v1: observational).
+- **gstack-qa**: Use when you test the site, API or CLI and fix bugs.
+- **gstack-qa-only**: Report browser/API/CLI/job/worker/webhook bugs.
+- **gstack-retro**: Weekly engineering retrospective.
+- **gstack-review**: Use when you review a diff before it lands: local changes, a branch or a PR.
+- **gstack-runaway-stopper**: Find runaway Capy threads and subagents, stop or rotate them safely, and prevent repeats.
+- **gstack-scrape**: Pull data from a web page through the Aside browser — your real, already signed-in sessions.
+- **gstack-setup-browser-cookies**: Import cookies from your real Chromium browser into the headless browse session.
+- **gstack-setup-deploy**: Configure deployment settings for /land-and-deploy.
+- **gstack-setup-gbrain**: Set up gbrain for this coding agent: install the CLI, initialize a local PGLite or Supabase brain, register MCP, capture per-remote trust policy.
+- **gstack-ship**: Ship it: merge the base, run tests, review the diff, bump VERSION and CHANGELOG, push and create a PR.
+- **gstack-skillify**: Codify the most recent successful /scrape flow into a permanent browser-skill on disk.
+- **gstack-spec**: Turn vague intent into a precise, executable spec in five phases.
+- **gstack-sync-gbrain**: Keep gbrain current with this repo's code and refresh agent search guidance in CLAUDE.md and AGENTS.md.
+- **gstack-test-audit**: Find low-value or duplicate tests and the test-only code they keep alive.
+- **gstack-ubicloud**: Run a heavy suite, build or eval on an ephemeral 16-vCPU Ubicloud VM: TTL-named VMs, a reaper, quota preflight and a hang watchdog.
+- **gstack-unfreeze**: Clear the freeze boundary set by /freeze, allowing edits to all directories again.
+- **gstack-upgrade**: Upgrade gstack to the latest version.
+- **gstack-write-skill**: Write a new agent skill or improve one without bloat: the edit ladder, levels, drift and size checks, full diets.
+- **hair-groom**: Hair and fur grooming in Blender using curves, particle hair, geometry nodes, and game hair-card workflows.
+- **hairline-create**: Use when someone asks for a new Hairline figure, or runs /hairline-create with an idea.
+- **hand-painted-style**: Hand-painted texture art direction for Blender with brushwork albedo, soft value transitions, and stylized PBR restraint.
+- **handoff**: Compact the current conversation into a handoff document for another agent to pick up.
+- **hard-surface**: AAA hard surface modeling for sci-fi, industrial, military, vehicles, weapons, robotics, and mechanical props.
+- **hd-2d-style**: HD-2D art direction combining pixel characters/sprites with 3D environments, depth of field, and theatrical lighting.
+- **healthcare-cdss-patterns**: Clinical Decision Support System (CDSS) development patterns.
+- **healthcare-emr-patterns**: EMR/EHR development patterns for healthcare applications.
+- **healthcare-eval-harness**: Patient safety evaluation harness for healthcare application deployments.
+- **healthcare-phi-compliance**: Protected Health Information (PHI) and PII compliance patterns for healthcare applications: data classification, row-level access control, tamper-proof audit trails, schema...
+- **hermes-imports**: Convert local Hermes operator workflows into sanitized ECC skills and release-pack artifacts.
+- **hexagonal-architecture**: Design, implement, and refactor Ports & Adapters systems with clear domain boundaries, dependency inversion, and testable use-case orchestration across TypeScript, Java,...
+- **high-end-visual-design**: Teaches the AI to design like a high-end agency.
+- **hipaa-compliance**: HIPAA-specific entrypoint for healthcare privacy and security work.
+- **historical-worlds**: Historical and period world art direction for Blender including Western, pirate, samurai/ninja, Viking, ancient Egypt/Greece/Rome, Victorian, modern, and military eras.
+- **homelab-network-readiness**: Readiness checklist for homelab VLAN segmentation, local DNS filtering (Pi-hole, AdGuard Home), and WireGuard-style remote access.
+- **homelab-network-setup**: Practical home and homelab network planning for gateways, switches, access points, IP ranges, DHCP reservations, DNS, cabling, and common beginner mistakes.
+- **homelab-pihole-dns**: Pi-hole installation, blocklist management, DNS-over-HTTPS setup, DHCP integration, local DNS records, and troubleshooting broken DNS resolution on a home network.
+- **homelab-vlan-segmentation**: Segmenting home networks into VLANs for IoT, guest, trusted, and server traffic using UniFi, pfSense/OPNsense, and MikroTik — including switch trunk config, firewall rules, and...
+- **homelab-wireguard-vpn**: WireGuard VPN server setup, peer configuration, key generation, split tunneling vs full tunnel routing, and remote access to a home network from mobile and laptop clients.
+- **hookify-rules**: Create and configure hookify rules — markdown files with YAML frontmatter that match bash, file, prompt, or stop events by regex or conditions and show warn/block messages to...
+- **horror-style**: Psychological horror art direction for Blender assets inspired by Silent Hill, Resident Evil, Chilla's Art, Fear to Fathom, and Iron Lung.
+- **hyperframes**: Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips,...
+- **hyperframes-cli**: HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.
+- **hyperframes-registry**: About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves.
+- **i-have-adhd**: Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins...
+- **i18n-sync**: Translate and synchronize application JSON locale files using source-key usage, project terminology, and focused validation.
+- **image-to-code**: Elite website image-to-code skill for Codex.
+- **imagegen-frontend-mobile**: Elite mobile app image-generation skill for creating premium, app-native screen concepts and flows.
+- **imagegen-frontend-web**: Elite frontend image-direction skill for generating premium, conversion-aware website design references.
+- **impeccable**: Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages,...
+- **implement**: Implement a piece of work based on a spec or set of tickets.
+- **implement-spec**: Implement the result of /to-spec and /to-tickets in code.
+- **improve-animations**: Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper...
+- **improve-codebase-architecture**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+- **indie-horror-aesthetics**: Indie horror aesthetic pack for Blender covering Silent Hill, Fear to Fathom, Puppet Combo, corporate horror, cabin/forest/hospital horror, and related looks.
+- **industrial-brutalist-ui**: Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics.
+- **inherit-legacy-style**: Prevent AI style drift on legacy projects by scanning the codebase for implicit conventions, resolving conflicts with the operator one at a time, and writing an enforceable...
+- **install-and-verify**: Verify that a web app change actually works by driving the running app from the inside (DOM, network, routing, console, framework state) instead of screenshots or guessing.
+- **intent-driven-development**: Turn ambiguous or high-impact product and engineering changes into scoped, verifiable acceptance criteria before or alongside implementation.
+- **interface-review**: Reviews a branch, pull request or uncommitted change for the interface problems it introduced or regressed, across accessibility, layout, writing, typography, color and UI.
+- **internal-comms**: A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use.
+- **inventory-demand-planning**: Codified demand planning expertise for multi-location retailers: demand forecasting method selection, ABC/XYZ segmentation, safety stock and reorder-point optimization,...
+- **investor-materials**: Create and update pitch decks, one-pagers, investor memos, accelerator applications, financial models, and fundraising materials.
+- **investor-outreach**: Draft cold emails, warm intro blurbs, follow-ups, update emails, and investor communications for fundraising.
+- **ios-icon-gen**: Generate iOS app icons as PNG imagesets for Xcode asset catalogs from SF Symbols (5000+ Apple-native) or Iconify API (275k+ open source icons from 200+ collections).
+- **isometric-style**: Isometric and strategy-game art direction for Blender including diorama framing, true-iso camera setup, readable silhouettes, and tile asset rules.
+- **issue-review**: Review a GitHub issue the way /code-review reviews a PR.
+- **iterative-retrieval**: Pattern for progressively refining context retrieval to solve the subagent context problem.
+- **ito-baskets**: Read-only Itô basket and prediction-market data skill.
+- **ito-compute**: Query live GPU inventory, submit an authenticated Itô fixed-rate RFQ, inspect RFQ or procurement status, revoke device credentials, and run explicitly gated node qualification...
+- **ito-inference**: Inspect the availability of model serving on a completed Itô compute booking and, when the canonical backend becomes available, hand off an explicitly confirmed serving manifest.
+- **ito-training**: Inspect the availability of ML training on a completed Itô compute booking and, when the canonical backend becomes available, hand off an explicitly confirmed training manifest.
+- **java-coding-standards**: Java coding standards for Spring Boot and Quarkus services: naming, immutability, Optional usage, streams, exceptions, generics, CDI, reactive patterns, and project layout.
+- **jira-integration**: Use this skill when retrieving Jira tickets, analyzing requirements, updating ticket status, adding comments, or transitioning issues.
+- **jpa-patterns**: JPA/Hibernate patterns for entity design, relationships, query optimization, transactions, auditing, indexing, pagination, and pooling in Spring Boot.
+- **karpathy-guidelines**: Behavioral guidelines to reduce common LLM coding mistakes.
+- **knowledge-ops**: Knowledge base management, ingestion, sync, and retrieval across multiple storage layers (local files, MCP memory, vector stores, Git repos).
+- **kotlin-coroutines-flows**: Kotlin Coroutines and Flow patterns for Android and KMP — structured concurrency, Flow operators, StateFlow, error handling, and testing.
+- **kotlin-exposed-patterns**: JetBrains Exposed ORM patterns including DSL queries, DAO pattern, transactions, HikariCP connection pooling, Flyway migrations, and repository pattern.
+- **kotlin-ktor-patterns**: Ktor server patterns including routing DSL, plugins, authentication, Koin DI, kotlinx.serialization, WebSockets, and testApplication testing.
+- **kotlin-patterns**: Idiomatic Kotlin patterns, best practices, and conventions for building robust, efficient, and maintainable Kotlin applications with coroutines, null safety, and DSL builders.
+- **kotlin-testing**: Kotlin testing patterns with Kotest, MockK, coroutine testing, property-based testing, and Kover coverage.
+- **kubernetes-patterns**: Kubernetes workload patterns, resource management, RBAC, probes, autoscaling, ConfigMap/Secret handling, and kubectl debugging for production-grade deployments.
+- **laravel-patterns**: Laravel architecture patterns, routing/controllers, Eloquent ORM, service layers, queues, events, caching, and API resources for production apps.
+- **laravel-plugin-discovery**: Discover and evaluate Laravel packages via LaraPlugins.io MCP.
+- **laravel-security**: Laravel security best practices — authentication, authorization, Eloquent safety, CSRF, XSS prevention, API security, and secure deployment configurations.
+- **laravel-tdd**: Laravel testing strategies with PHPUnit, Pest, model factories, HTTP tests, Sanctum authentication testing, mocking, and coverage.
+- **laravel-verification**: Verification loop for Laravel projects: env checks, linting, static analysis, tests with coverage, security scans, and deployment readiness.
+- **latency-critical-systems**: Optimize and verify latency-sensitive systems — realtime dashboards, market data feeds, streaming agents, execution gateways, queues, and caches — by tracking p50/p95/p99...
+- **lead-intelligence**: AI-native lead intelligence and outreach pipeline.
+- **learn-taste**: Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.
+- **leaving-pr-comments**: Use whenever leaving comments on GitHub.
+- **lighting**: Cinematic and game lighting in Blender including three-point lighting, HDRI, horror lighting, volumetrics, rim lighting, and mood-driven illumination.
+- **liminal-space-style**: Liminal space and Backrooms art direction for Blender with empty transitional architecture, wrong familiarity, and endless repetition.
+- **liquid-glass-design**: iOS 26 Liquid Glass design system — dynamic glass material with blur, reflection, and interactive morphing for SwiftUI, UIKit, and WidgetKit.
+- **living-docs-governance**: Keep a long-lived project's documentation from rotting by assigning existing project docs clear constitution, map, status, and history roles, then wiring the active agent...
+- **llm-trading-agent-security**: Security patterns for autonomous trading agents with wallet or transaction authority.
+- **lod-pipeline**: Dedicated LOD generation, naming, screen-size targets, and validation for game meshes in Blender via MCP.
+- **logistics-exception-management**: Codified freight-exception handling expertise for shipment delays, damages, losses, shortages, and carrier disputes, with escalation protocols, carrier-specific behaviors by...
+- **logo-design**: Professional logo and brand-mark design, from brief to production files.
+- **lookdev**: Look development loop for Blender assets combining materials, lighting, camera, and screenshot comparison until shading reads correctly via MCP.
+- **loop-design-check**: Design a goal-oriented agent loop or review one for failure modes: spinning, Goodhart-gaming the verifier, or running a wrong answer to completion.
+- **loop-me**: Grill me about specs for the workflows I want to build, within this workspace.
+- **lowpoly-style**: Low-poly art direction for Blender inspired by PS1/PS2, Lethal Company, Mouthwashing, and Fear to Fathom.
+- **mailtrap-email-integration**: Guides agents through integrating transactional email sending via Mailtrap's Email API, including sandbox testing, domain verification, and API authentication.
+- **make-interfaces-feel-better**: Apply concrete design-engineering details that make interfaces feel polished.
+- **manga-style**: Manga-inspired art direction for Blender emphasizing monochrome value design, speed lines, screentone feel, and manga panel staging.
+- **manim-video**: Build reusable Manim explainers for technical concepts, graphs, system diagrams, and product walkthroughs, then hand off to the wider ECC video stack if needed.
+- **market-research**: Conduct market research, competitive analysis, investor due diligence, and industry intelligence with source attribution and decision-oriented summaries.
+- **marketing-campaign**: End-to-end marketing campaign planning and execution.
+- **mascot-puppet-horror**: Mascot and puppet horror art direction for Blender with cheerful brand characters made wrong, felt/foam materials, and uncanny performance.
+- **master-agreement-generator**: Generate review drafts of counterparty master agreements from one template plus a JSON spec, with role-selected clauses and a Schedule A workflow limited to the executed...
+- **materials**: Blender PBR and stylized material creation for metal, wood, concrete, fabric, glass, dirt, rust, and procedural shaders.
+- **mcp-builder**: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools.
+- **mcp-dependency-review**: Statically review MCP configuration for mutable package references before approval or CI, without executing discovered MCP servers.
+- **mcp-server-patterns**: Build MCP servers with Node/TypeScript SDK — tools, resources, prompts, Zod validation, stdio vs Streamable HTTP.
+- **media-use**: Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks...
+- **messages-ops**: Evidence-first live messaging workflow for ECC.
+- **migrate-to-shoehorn**: Migrate test files from `as` type assertions to @total-typescript/shoehorn.
+- **minimalist-style**: Minimalist and abstract-leaning art direction for Blender with reduced forms, limited palettes, and negative space.
+- **minimalist-ui**: Clean editorial-style interfaces.
+- **ml-adoption-playbook**: End-to-end methodology for AI agents and software engineers to add machine learning algorithms to existing non-ML codebases.
+- **mle-workflow**: Production machine-learning engineering workflow for data contracts, reproducible training, model evaluation, deployment, monitoring, and rollback.
+- **mobile-native**: Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate "a website in a browser" from something that feels installed.
+- **modernize**: For getting old prs up to date.
+- **module-governance**: Establish or maintain a business module's local agent instructions, domain-context links, and interface ownership when implementing a new module or changing its responsibilities.
+- **module-regression**: Govern cross-module regression in large repositories with a REGRESSION.md ledger that records each module's downstream consumers and executable acceptance command.
+- **motion-advanced**: Advanced motion patterns for React / Next.js — drag & drop, gestures, text animations, SVG path drawing, custom hooks, imperative sequences (useAnimate), loaders, and the full...
+- **motion-design**: Applies motion design principles to create emotionally-driven, technically sound animations and transitions.
+- **motion-foundations**: Motion tokens, spring presets, performance rules, device adaptation, accessibility enforcement, and SSR safety for React / Next.js using motion/react.
+- **motion-patterns**: Production-ready animation patterns for React / Next.js — button, modal, toast, stagger, page transitions, exit animations, scroll, and layout — built on motion-foundations...
+- **mybatis-patterns**: MyBatis and MyBatis-Spring patterns for mapper design, XML and annotation SQL, result mapping, dynamic SQL safety, transactions, batching, pagination, and query performance.
+- **mysql-patterns**: MySQL and MariaDB schema, query, indexing, transaction, replication, and connection-pool patterns for production backends.
+- **nanoclaw-repl**: Operate and extend NanoClaw, ECC's zero-dependency session-aware REPL, with persistent markdown-backed sessions and slash commands for model switching, skill loading, session...
+- **nasiko-control-plane**: Manage the experimental Nasiko CLI lifecycle through ECC — read-only status checks, consent-gated install of the pinned qualified version with dry-run preview, and...
+- **neon-retrofuturism**: Neon, vaporwave, synthwave, and retrofuturistic mood/art direction for Blender with grid horizons, chrome, and dusk palettes.
+- **nestjs-patterns**: NestJS architecture patterns for modules, controllers, providers, DTO validation, guards, interceptors, config, and production-grade TypeScript backends.
+- **netmiko-ssh-automation**: Safe Python Netmiko patterns for read-only collection, bounded batch SSH, TextFSM parsing, guarded config changes, timeouts, and network automation error handling.
+- **network-bgp-diagnostics**: Diagnostics-only BGP troubleshooting patterns for neighbor state, route exchange, prefix policy, AS path inspection, and safe evidence collection.
+- **network-config-validation**: Pre-deployment checks for router and switch configuration, including dangerous commands, duplicate addresses, subnet overlaps, stale references, management-plane risk, and...
+- **network-interface-health**: Diagnose interface errors, drops, CRCs, duplex mismatches, flapping, speed negotiation issues, and counter trends on routers, switches, and Linux hosts.
+- **nextjs-turbopack**: Next.js 16+ and Turbopack guidance — incremental Rust bundling, file-system caching, faster dev startup and HMR, Turbopack vs webpack tradeoffs, and the middleware.ts to...
+- **nodejs-keccak256**: Prevent Ethereum hashing bugs in JavaScript and TypeScript.
+- **noir-style**: Noir art direction for Blender with high-contrast lighting, wet streets, silhouettes, and monochrome or limited-color grading.
+- **nutrient-document-processing**: Process, convert, OCR, extract, redact, sign, and fill documents using the Nutrient DWS API.
+- **nuxt4-patterns**: Nuxt 4 app patterns for hydration safety, performance, route rules, lazy loading, and SSR-safe data fetching with useFetch and useAsyncData.
+- **openclaw-persona-forge**: 为 OpenClaw AI Agent 锻造完整的龙虾灵魂方案。根据用户偏好或随机抽卡， 输出身份定位、灵魂描述(SOUL.md)、角色化底线规则、名字和头像生图提示词。
+- **opensource-pipeline**: Open-source pipeline: fork, sanitize, and package private projects for safe public release.
+- **operator-approval-loop**: Operator approval contract with internal filing notices for agent-drafted outbound messages, hashed drafts, epoch-keyed decisions, durable delivery claims and receipts, and a...
+- **orch-add-feature**: Orchestrate building a brand-new feature end to end — research, plan, TDD implementation, review, and gated commit — by delegating each phase to the matching ECC agent.
+- **orch-build-mvp**: Orchestrate bootstrapping a working MVP from a design or spec document — ingest the SDD/PRD, plan thin vertical slices, scaffold the first end-to-end slice, then drive a...
+- **orch-change-feature**: Orchestrate altering an existing, working feature to new desired behavior — update its tests to the new spec, change the implementation to match, review, and gated commit.
+- **orch-fix-defect**: Orchestrate fixing a bug — reproduce it as a failing regression test, fix to green, review, and gated commit — by delegating each phase to the matching ECC agent.
+- **orch-pipeline**: Shared orchestration engine behind the orch-* skill family — the gated Research-Plan-TDD-Review-Commit pipeline, size classifier, agent and command map, and two human gates...
+- **orch-refine-code**: Orchestrate a behavior-preserving refactor — confirm tests are green, restructure without changing behavior, keep tests green, review, and gated commit.
+- **osint-investigation**: Sparse-clue OSINT investigation methodology for extracting overlooked leads, connecting fragmented evidence, and testing explanations across sources.
+- **paint**: Paint a complete visual universe with genjutsu - art direction brainstorm, design system, implementation, audit.
+- **painterly-style**: Painterly art direction spanning watercolor and oil-painting looks for Blender using soft edges, pigment texture, and illustrative lighting.
+- **parallel-execution-optimizer**: Speed up a task by turning it into a dependency graph of parallel lanes with a lane matrix, batched reads and checks, write surfaces isolated by file, worktree, branch, or...
+- **pdf**: Read, create, and transform PDF files.
+- **perl-patterns**: Modern Perl 5.36+ idioms, best practices, and conventions for building robust, maintainable Perl applications.
+- **perl-security**: Comprehensive Perl security covering taint mode, input validation, safe process execution, DBI parameterized queries, web security (XSS/SQLi/CSRF), and perlcritic security...
+- **perl-testing**: Perl testing patterns using Test2::V0, Test::More, prove runner, mocking, coverage with Devel::Cover, and TDD methodology.
+- **physics-sim**: Rigid body, soft body, and destruction setups in Blender including constraints, cell fracture debris, and baked caches via MCP.
+- **pick-ui-library**: Pick the library for a frontend task from a curated list — primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling.
+- **pixel-art-style**: Pixel-art and texel-constrained art direction for Blender assets destined for pixel rendering, low-res textures, or HD-2D-adjacent pixel reads.
+- **pixelfx**: Make pixel art effects and sprite animations in code with the pixelfx library, which has 244 ready-made ones, acted out by a character who winds up, freezes on contact and...
+- **plan-canvas**: Open plans and HTML artifacts in a local browser canvas where the human annotates elements, chats, and approves or requests changes without leaving the page.
+- **plan-orchestrate**: Read a plan document, decompose it into steps, classify each step, and emit the ready-to-paste ECC slash command for that step, carrying the step identifier and scope in the...
+- **plankton-code-quality**: Write-time code quality enforcement using Plankton — auto-formatting, linting, and Claude-powered fixes on every file edit via hooks.
+- **playwright-audit-deps**: Roll the runtime dependencies that npm audit flags with a moderate or higher advisory to safe versions that are at least 8 days old, and commit them with a table of every...
+- **playwright-cherry-pick**: Cherry-pick a commit or PR from main into a release branch (release-&lt;version>) and retitle it as cherry-pick(#&lt;pr>): &lt;original title>.
+- **playwright-dev**: Explains how to develop Playwright - add APIs, MCP tools, CLI commands, and vendor dependencies.
+- **playwright-devops**: DevOps workflows for Playwright - CI failure analysis, workflow debugging, and release operations.
+- **playwright-release-notes**: Write the release notes for a Playwright release - the Node.js notes in docs/src/release-notes-js.md together with the Python, Java and .NET translations, and the GitHub...
+- **playwright-test-results**: Query Playwright CI test results from the aggregated DuckDB database.
+- **ponytail**: Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read.
+- **ponytail-audit**: Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split.
+- **ponytail-debt**: List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger.
+- **ponytail-gain**: Show ponytail's measured savings (code, cost, speed) from the benchmark.
+- **ponytail-help**: Quick reference for ponytail levels, skills and commands.
+- **ponytail-review**: Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed.
+- **postgres-patterns**: PostgreSQL database patterns for query optimization, schema design, indexing, and security.
+- **ppt-master**: AI-driven presentation workflow for generating editable PPTX decks and slides, reconstructing page visuals, creating reusable Brand/Style/Layout/Deck workspaces, filling native...
+- **pptx**: Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both.
+- **pr**: Use when writing a PR body.
+- **prediction-market-oracle-research**: Research prediction markets as data sources or oracle signals for products, agents, dashboards, and corporate decision intelligence.
+- **prediction-market-risk-review**: Review prediction-market, basket, oracle, and trading-agent workflows for compliance, safety, data-quality, privacy, and execution risk.
+- **prisma-patterns**: Prisma ORM patterns for TypeScript backends — schema design, query optimization, transactions, pagination, and critical traps like updateMany returning count not records,...
+- **procedural-modeling**: Procedural asset creation for rocks, buildings, vegetation, roads, terrain, pipes, cables, and sci-fi panels using Geometry Nodes and modifier-based workflows in Blender via MCP.
+- **product-capability**: Translate PRD intent, roadmap asks, or product discussions into an implementation-ready capability plan that exposes constraints, invariants, interfaces, and unresolved...
+- **product-lens**: Validate the why before building through four product diagnostics — a YC-style product diagnostic that produces PRODUCT-BRIEF.md with a go/no-go recommendation, a founder...
+- **production-audit**: Local-evidence production readiness audit for shipped apps, pre-launch reviews, post-merge checks, and "what breaks in prod?" questions without sending repo data to an external...
+- **production-scheduling**: Codified expertise for production scheduling, job sequencing, line balancing, changeover optimization, and bottleneck resolution in discrete and batch manufacturing.
+- **project-flow-ops**: Operate execution flow across GitHub and Linear by triaging issues and pull requests, linking active work, and keeping GitHub public-facing while Linear remains the internal...
+- **prompt-caching-strategy**: Optimize LLM prompt caching hit rate to reduce API costs and improve latency.
+- **prompt-optimizer**: Analyze draft prompts, detect intent and missing context, match ECC commands, skills, and agents, and output a ready-to-paste optimized prompt with diagnosis and rationale —...
+- **prop-artist**: Everyday and hero prop modeling for furniture, tools, household objects, kitbash parts, and readable game props.
+- **prototype**: Build a throwaway prototype to answer a design question.
+- **psx-horror-style**: PS1/PSX-era horror art direction combining low-poly affine textures, limited color depth, fog, and psychological horror staging for Blender assets.
+- **python-patterns**: Pythonic idioms, PEP 8 standards, type hints, and best practices for building robust, efficient, and maintainable Python applications.
+- **python-testing**: Python testing strategies using pytest, TDD methodology, fixtures, mocking, parametrization, and coverage requirements.
+- **pytorch-patterns**: PyTorch deep learning patterns and best practices for building robust, efficient, and reproducible training pipelines, model architectures, and data loading.
+- **qa-review**: Production QA gate for Blender assets using viewport screenshots, validation checklists, naming audits, and ship/no-ship verdicts via MCP.
+- **quality-nonconformance**: Quality control and non-conformance management for regulated manufacturing (FDA 21 CFR 820, IATF 16949, AS9100): NCR lifecycle and disposition, 5-Why/Ishikawa/fault-tree/8D...
+- **quarkus-patterns**: Quarkus 3.x LTS architecture patterns with Camel for messaging, RESTful API design, CDI services, data access with Panache, and async processing.
+- **quarkus-security**: Quarkus security implementation patterns: JWT and OIDC authentication, @RolesAllowed RBAC and SecurityIdentity checks, Bean Validation and custom validators, parameterized...
+- **quarkus-tdd**: Test-driven development for Quarkus 3.x LTS using JUnit 5, Mockito, REST Assured, Camel testing, and JaCoCo.
+- **quarkus-verification**: Verification loop for Quarkus projects: build, static analysis (Checkstyle, PMD, SpotBugs), tests with JaCoCo coverage, OWASP dependency and container security scans, GraalVM...
+- **rails-patterns**: Ruby on Rails framework patterns for Rails 7.1+ and 8.x apps.
+- **ralphinho-rfc-pipeline**: Split an RFC into a multi-agent execution DAG — decompose into work units with dependencies and acceptance tests, run research, plan, implement, test, and review per unit, then...
+- **rea-video**: 逆向拆解一条视频是怎么做出来的——逐镜头判断实拍 / 影视片段 / AI 生成 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧，以及实拍是否经过 AI 加工（换脸、对口型、风格化），标出后期叠加层（逐句字幕时间轴、花字、标题、贴纸 / GIF /...
+- **react-native-patterns**: React Native and Expo app patterns — Expo Router navigation, state separation (server/client/route/form), TanStack Query data fetching with Zod, performant lists,...
+- **react-patterns**: React 18/19 patterns including hooks discipline, server/client component boundaries, Suspense + error boundaries, form actions, data fetching, state management decision trees,...
+- **react-performance**: React and Next.js performance optimization patterns adapted from Vercel Engineering's React Best Practices (https://github.com/vercel-labs/agent-skills).
+- **react-testing**: React component testing with React Testing Library, Vitest/Jest, MSW for network mocking, accessibility assertions with axe, and the decision boundary between component tests...
+- **real-sound**: Build premium, realistic soundtracks for code-made videos and animations from real licensed recordings - launch films, product and feature videos, UI walkthroughs, logo stings,...
+- **realistic-style**: Photorealistic AAA art direction for Blender including photogrammetry cleanup, real-world scale, high-poly workflows, PBR accuracy, and scan optimization.
+- **recsys-pipeline-architect**: Design composable recommendation, ranking, and feed pipelines using the six-stage Source→Hydrator→Filter→Scorer→Selector→SideEffect framework popularized by xAI's open-sourced...
+- **recursive-decision-ledger**: Run repeated rollouts ("Prime Gauss" style recursive prompting) while keeping an append-only decision ledger of trials, marks, coherence checks, and promotion gates, so...
+- **redesign-existing-projects**: Upgrades existing websites and apps to premium quality.
+- **redis-patterns**: Redis data structure patterns, caching strategies, distributed locks, rate limiting, pub/sub, and connection management for production applications.
+- **regex-vs-llm-structured-text**: Decision framework for parsing structured text (quizzes, forms, invoices, receipts, tables) with a hybrid regex-first pipeline — regex extraction handles 95%+ cheaply, a...
+- **remotion-to-hyperframes**: Bring existing video code or footage into HyperFrames and verify it frame by frame against the original - Remotion first, also Motion Canvas, Lottie, Three.js, p5.js, canvas or...
+- **remotion-video-creation**: Best practices for Remotion - Video creation in React.
+- **remove-animations**: Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then...
+- **rendering**: Blender rendering with Cycles and Eevee including sampling, denoising, camera setup, render passes, color management, and render optimization.
+- **replay-user-flows**: Turn a user journey you just clicked through into a saved regression check that re-runs deterministically, with no model in the loop and no test code to write.
+- **replica-architect**: Plans the stack, database schema and API for an app clone, from the recon map replica-recon wrote.
+- **replica-backend**: Builds the backend of an app clone: auth, database migrations and access rules, payments with Stripe, email, background jobs and third-party integrations through official APIs...
+- **replica-brand**: Names and rebrands an app clone so it is the user's own: name candidates with the trademark, domain, store and handle checks to run, a new palette checked for contrast, a logo...
+- **replica-build**: Rebuilds an app screen by screen from the recon map: app shell first, then the core flow as a vertical slice, then every screen with all its states, ticking off the feature...
+- **replica-deploy**: Ships an app clone live on the user's own domain: a preflight gate (tests green, parity must-haves done, rebrand sweep clean, listing linted, legal pages up), production...
+- **replica-design**: Rebuilds an app's design system for a clone: colour roles, type scale, spacing, radius, shadows and every component with its states, as design tokens plus component specs, with...
+- **replica-diff**: Compares an app clone against the original: a feature parity score from the feature matrix (weighted by must, should, could) with the missing list in build order, plus a...
+- **replica-entrepreneur**: Researches the app being cloned and reads what its real users say in public reviews (App Store, Google Play, G2, Capterra, Trustpilot, Reddit, Hacker News, its own...
+- **replica-launch**: Writes the launch for an app clone: the landing page built on the positioning angle, pricing set against the original's public pricing and its users' complaints, and the App...
+- **replica-recon**: Reverse-engineers any app into a recon map: screen inventory, user flows, component list, inferred data model and a feature matrix, from public pages, screenshots, app store...
+- **replica-test**: Clicks through every flow of an app clone and tests it for bugs: a test plan generated from the recon flows with happy paths and edge cases, Playwright end-to-end tests where...
+- **repo-scan**: Bootstrap pointer that installs the external repo-scan skill from a pinned, reviewable commit.
+- **research**: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo.
+- **research-ops**: Evidence-first current-state research workflow for ECC.
+- **reticle**: Install, instrument and verify this running web app from the inside (DOM, network, routing, console and framework state) instead of screenshots or guessing.
+- **retopology**: Production retopology for animation-ready, low-poly, quad-dominant meshes with proper edge loops and efficient polygon flow.
+- **retro**: Conduct a retrospective on a coding session.
+- **retro-16bit-style**: Retro 16-bit art direction for Blender-assisted SNES/Genesis-era color richness, dither cues, and sprite-like clarity.
+- **retro-8bit-style**: Retro 8-bit art direction for Blender-assisted pixel/low-res aesthetics inspired by NES-era constraints.
+- **returns-reverse-logistics**: Codified expertise for returns authorization, receipt and inspection, disposition decisions, refund processing, fraud detection, and warranty claims management.
+- **reverse-any-video**: Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by frame.
+- **review-animations**: Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy.
+- **rigging**: Production rigging in Blender with armatures, IK/FK, constraints, weight painting, mechanical rigs, facial rigs, and drivers.
+- **rules-distill**: Scan skills to extract cross-cutting principles and distill them into rules — append, revise, or create new rule files.
+- **rust-patterns**: Idiomatic Rust patterns, ownership, error handling, traits, concurrency, and best practices for building safe, performant applications.
+- **rust-testing**: Rust testing patterns including unit tests, integration tests, async testing, property-based testing, mocking, and coverage.
+- **safety-guard**: Guard against destructive operations with three modes: Careful intercepts dangerous commands (rm -rf, git push --force, DROP TABLE) for confirmation, Freeze locks writes to one...
+- **santa-method**: Multi-agent adversarial verification: two independent reviewers with the same rubric must both pass before output ships, with a fix-and-re-review convergence loop and human...
+- **scaffold-exercises**: Create exercise directory structures with sections, problems, solutions, and explainers that pass linting.
+- **scene-assembly**: Large scene layout in Blender with collections, linking, overrides, streaming-friendly organization, and set assembly via MCP.
+- **sci-fi-punk-worlds**: Sci-fi and punk world art direction for Blender including hard sci-fi, space, cyberpunk, steampunk, dieselpunk, atompunk, solarpunk, biopunk, and clockpunk.
+- **scientific-db-pubmed-database**: Direct PubMed and NCBI E-utilities search workflows for biomedical literature, MeSH queries, PMID lookup, citation retrieval, and API-backed literature monitoring.
+- **scientific-db-uspto-database**: USPTO patent and trademark data workflow for official record lookup, PatentSearch queries, TSDR checks, assignment data, and reproducible IP research logs.
+- **scientific-pkg-gget**: gget CLI and Python workflow for quick genomic database queries, sequence lookup, BLAST-style searches, enrichment checks, and reproducible bioinformatics evidence logs.
+- **scientific-thinking-literature-review**: Systematic literature-review workflow for academic, biomedical, technical, and scientific topics, including search planning, source screening, synthesis, citation checks, and...
+- **scientific-thinking-scholar-evaluation**: Structured scholarly-work evaluation for papers, proposals, literature reviews, methods sections, evidence quality, citation support, and research-writing feedback.
+- **sculpting**: Blender sculpting for organic and hard surface detail using Dyntopo, multiresolution, brushes, alpha workflow, wrinkles, and damage.
+- **search-first**: Research-before-coding workflow: search npm/PyPI, MCP servers, skills, and GitHub for existing tools before writing custom code, then adopt, extend, or build.
+- **security-bounty-hunter**: Hunt for exploitable, bounty-worthy security issues in repositories.
+- **security-review**: Use this skill when adding authentication, handling user input, working with secrets, creating API endpoints, or implementing payment/sensitive features.
+- **security-scan**: Scan your Claude Code configuration (.claude/ directory) for security vulnerabilities, misconfigurations, and injection risks using AgentShield.
+- **seo**: Audit, plan, and implement SEO improvements across technical SEO, on-page optimization, structured data, Core Web Vitals, and content strategy.
+- **set-dressing**: Set dressing and environmental storytelling placement for interiors and exteriors using prop density, narrative clusters, and readability rules via MCP.
+- **setup-matt-pocock-skills**: Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout.
+- **setup-pre-commit**: Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo.
+- **setup-ts-deep-modules**: Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files.
+- **shannon**: Use Shannon documentation when the user asks to run Shannon, assess an application, or manage a Shannon scan.
+- **simplify-codebase**: Simplification audit or authorized codebase simplification whose stated objective is to remove accidental complexity.
+- **skill-comply**: Visualize whether skills, rules, and agent definitions are actually followed — auto-generates scenarios at 3 prompt strictness levels, runs agents, classifies behavioral...
+- **skill-creator**: Create new skills, modify and improve existing skills, and measure skill performance.
+- **skill-host-compat**: Lint ECC skills for Codex/Cursor-safe frontmatter and Claude-only substitutions before a skill PR.
+- **skill-scout**: Search existing local, marketplace, GitHub, and web skill sources before creating a new skill.
+- **skill-stocktake**: Use when auditing Claude skills and commands for quality.
+- **slack-gif-creator**: Knowledge and utilities for creating animated GIFs optimized for Slack.
+- **slideshow**: Build a HyperFrames slideshow to present live - slides, fragment reveals, branching hotspots and presenter mode with speaker notes, served by `hyperframes present` - or turn an...
+- **social-graph-ranker**: Weighted social-graph ranking for warm intro discovery, bridge scoring, and network gap analysis across X and LinkedIn.
+- **social-publisher**: Agent-driven scheduling and publishing of social media posts across 13 platforms via SocialClaw.
+- **software-factory**: Shared language for designing a software factory: the tasks it runs and the services it plugs into.
+- **sol-loop**: Use when the user says "sol loop".
+- **springboot-patterns**: Spring Boot architecture patterns, REST API design, layered services, data access, caching, async processing, and logging.
+- **springboot-security**: Spring Security best practices for authn/authz, validation, CSRF, secrets, headers, rate limiting, and dependency security in Java Spring Boot services.
+- **springboot-tdd**: Test-driven development for Spring Boot using JUnit 5, Mockito, MockMvc, Testcontainers, and JaCoCo.
+- **springboot-verification**: Run the full Spring Boot verification loop — Maven or Gradle build, SpotBugs, PMD, and Checkstyle static analysis, unit and Testcontainers integration tests with JaCoCo...
+- **stack-diagram**: Create cloud-architecture-style diagrams of tech stacks, system architectures, infra layouts, and service topologies — with real brand logos, grouped containers, and clean...
+- **stageshow**: Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor.
+- **state-machine**: Renders every state of a component you choose on a throwaway page, with mock data and a switcher, so you can work on each state.
+- **stitch-design-taste**: Semantic Design System Skill for Google Stitch.
+- **stop-motion-craft-style**: Stop-motion and craft aesthetics for Blender including claymation, paper craft, and handmade physical-material cues.
+- **story-lifecycle**: Manage a file-based epic → story → sprint development loop without requiring an external project management tool.
+- **strategic-compact**: Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction.
+- **style-sampling**: Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic.
+- **stylized-style**: Stylized art direction for Blender with shape language, exaggeration, color harmony, NPR rendering, and hand-painted asset workflows.
+- **swift-actor-persistence**: Thread-safe data persistence in Swift using actors — in-memory cache with file-backed storage, eliminating data races by design.
+- **swift-concurrency-6-2**: Swift 6.2 Approachable Concurrency — single-threaded by default, @concurrent for explicit background offloading, isolated conformances for main actor types.
+- **swift-protocol-di-testing**: Protocol-based dependency injection for testable Swift code — mock file system, network, and external APIs using focused protocols and Swift Testing.
+- **swiftui-patterns**: SwiftUI architecture patterns, state management with @Observable, view composition, navigation, performance optimization, and modern iOS/macOS UI best practices.
+- **takeover**: Take over existing work.
+- **taste**: Creative-direction layer for music videos and short-form edits in the angelcore / cloud-trance / hyperpop family — a named-genre aesthetic vocabulary, mood + color + light...
+- **taste-application**: Generate new video against a distilled style pack and cut it into a finished piece - plan takes from the reference's cut rhythm, generate on fal, grade with the pack's measured...
+- **taste-distillation**: Measure a set of reference videos into a reusable style pack - colour grade as a 3D LUT, cut rhythm as a shot-length distribution, hero stills, screen-blend overlay plates, and...
+- **tasteforge-video**: Use for file-driven multimodal image, video, and 3D-asset discovery; taste interviews; distill or apply workflows; style-pack validation; editable EDL/FCPXML export; provenance...
+- **tdd**: Test-driven development.
+- **tdd-workflow**: Test-driven development workflow: write a failing test first, watch it fail, implement the smallest change to green, then refactor with 80%+ coverage across unit, integration,...
+- **teach**: Teach the user a new skill or concept, within this workspace.
+- **team-agent-orchestration**: Run team-based orchestration for agent squads: work items with owners and scope, agent Kanban state, branch isolation, control pane visibility, and merge gates.
+- **team-builder**: Interactive picker that discovers available agent personas via the claude agents command and agents/ markdown globs, groups them into domains, has the user select up to five,...
+- **teardown**: Build an interactive 3D simulator of a real machine or mechanism (an engine, a landing gear, a walking linkage, a pump, a gearbox) as one offline HTML page people can take...
+- **template-skill**: Replace with description of the skill and when Claude should use it.
+- **terminal-opener**: Open an executable and its argument array in a visible terminal window through a reusable, shell-free launch plan with dry-run, JSON, capability detection, detached fallback,...
+- **terminal-ops**: Evidence-first repo execution workflow for ECC.
+- **test-collaboration**: Inventory and govern a project's test assets.
+- **test-error-states**: Force the states a happy-path run never reaches (a failing API, an empty list, a slow request, a timeout, an expired session, a toast that auto-dismisses) and check the UI...
+- **test-value**: Improve test value and feedback cost when auditing slow, flaky, redundant or brittle tests; choosing tests during implementation; or reviewing test changes before a commit or PR.
+- **texture-workflow**: Production texture workflow for atlases, baking AO/curvature/normal/roughness maps, decals, and texture memory optimization.
+- **theme-factory**: Toolkit for styling artifacts with a theme.
+- **threejs-animation**: Keyframe, skeletal and morph-target animation, procedural motion and clip blending, on WebGL or with WebGPU and TSL.
+- **threejs-asset-pipeline**: Shrinking glTF assets for three.js with gltf-transform: inspect, validate and optimize commands, Draco, meshopt and quantization, KTX2, WebP and AVIF textures, the loader setup...
+- **threejs-fundamentals**: Three.js scene setup: scenes and fog, cameras, the renderer and tone mapping, the animation loop, object hierarchies, transforms, core math and cleanup, on WebGL or with WebGPU...
+- **threejs-geometry**: Creating and shaping three.js geometry: built-in shapes, 3D text, vertex buffers and attributes, merging, instancing, batching, point clouds and lines, on WebGL or with WebGPU...
+- **threejs-interaction**: Picking with raycasting, camera controls, transform gizmos, drag, hover and box selection for three.js, identical under WebGL and WebGPU.
+- **threejs-lighting**: Light types and physical units, shadow maps, HDR environment lighting, light probes, and lighting performance, on WebGL or with WebGPU and TSL.
+- **threejs-loaders**: Loading three.js assets: glTF with Draco, meshopt and KTX2 compression, other model formats, textures, HDR and EXR environments, progress, caching, cloning and disposal.
+- **threejs-materials**: Choosing and configuring three.js materials - unlit, diffuse, specular, PBR, toon, point and line materials - shared properties like blending and stencil, environment response,...
+- **threejs-performance**: Measuring and optimizing three.js speed: render statistics, memory counters, fewer draw calls via merging, instancing, batching and LOD, fill rate, shadows, CPU work per frame,...
+- **threejs-postprocessing**: Three.js post-processing: composer pass chains, built-in renderer effects, and the WebGPU/TSL node pipeline — bloom, depth of field, ambient occlusion, custom screen effects.
+- **threejs-react-three-fiber**: Building three.js scenes from React with React Three Fiber and drei: renderer setup, the scene graph as JSX, frame-loop, state and loading hooks, pointer events, and adaptive...
+- **threejs-shaders**: Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in materials, instanced attributes, plus the same effects as node materials with TSL...
+- **threejs-textures**: Three.js textures: image loading, color spaces, UV channels and transforms, texture types from canvas to HDR and KTX2, render targets, texture memory.
+- **tinystruct-patterns**: Expert guidance for developing with the tinystruct Java framework.
+- **to-questionnaire**: Turn a decision you can't fully answer into a questionnaire for someone else to fill in.
+- **to-spec**: Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.
+- **to-tickets**: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in...
+- **token-budget-advisor**: Offer a choice of response depth (25%/50%/75%/100%) with token estimates before answering, then answer at that level.
+- **token-card**: Render a token-usage stat card from local Claude Code, Codex, Gemini CLI, and OpenCode session logs and commit it into the repository as a file.
+- **triage**: Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.
+- **typescript-patterns**: TypeScript patterns for strict, type-safe, maintainable code in modern TypeScript and JavaScript applications.
+- **ui-demo**: Record polished UI demo videos using Playwright.
+- **ui-to-vue**: Use when the user has UI screenshots or design exports that need batch conversion into Vue 3 components, especially with Vant, Element Plus, or Ant Design Vue.
+- **uncloud**: Use when managing an Uncloud cluster — deploying services, configuring Caddy ingress, adding static proxy routes for non-cluster devices, publishing ports, scaling, inspecting...
+- **unified-memory**: Share durable, inspectable context and handoffs between Claude, Codex, Hermes, Cursor, OpenCode, and other agents through the local ECC Memory Vault.
+- **unified-notifications-ops**: Operate notifications as one ECC-native workflow across GitHub, Linear, desktop alerts, hooks, and connected communication surfaces.
+- **unity-export**: Unity-specific Blender export for scale, axis, materials, humanoid/generic rigs, LODs, and collision import via MCP.
+- **unreal-export**: Unreal Engine-specific Blender export for FBX scale, LODs, UCX collision, sockets, materials, and skeletal mesh workflows via MCP.
+- **unslop**: Turns vibecoded, AI-looking UI into a designed interface with its own character.
+- **uv-workflow**: Production UV unwrapping for seam placement, UV packing, texel density, UDIM, lightmap UVs, and modular UV layouts.
+- **variant**: Builds multiple variants of a component you're working on and helps you iterate and pick one.
+- **vector-style**: Vector-clean art direction for Blender with flat fills, sharp silhouettes, and UI-like graphic clarity.
+- **vegetation-artist**: Vegetation and foliage authoring for Blender including trees, plants, grass cards, canopy LODs, and game-friendly leaf atlases via MCP.
+- **vehicle-artist**: Dedicated vehicle modeling for cars, trucks, aircraft, ships, boats, mechs, and transit assets with proportion, panel flow, and game LOD awareness in Blender via MCP.
+- **verification-loop**: Run a six-phase verification of a Claude Code session's work — build, type check, lint, tests with coverage, security grep, and diff review — then produce a PASS/FAIL...
+- **verify-cli-run**: Prove that a command-line tool actually did what it said, instead of trusting its exit code and its output.
+- **verify-form-validation**: Check that a form actually rejects bad input: the error message renders, the submit button stays disabled, and no request goes out.
+- **verify-keyboard-access**: Verify that every interactive control on a page can take keyboard focus and that its primary action fires from the keyboard rather than only the mouse, and say plainly that Tab...
+- **verify-language-switch**: Prove a language switch translates what the user sees, keeps what they had already typed, and is still in force after a reload.
+- **verify-login-logout**: Prove sign-in lands the user where they should be, sign-out really ends the session so a protected page sends them back to sign in, and an expired session asks to sign in again...
+- **verify-optimistic-update**: Prove a UI that updates before the server answers puts things back and says so when the request fails, and keeps the change when it succeeds.
+- **verify-pagination**: Prove the next page of a list, or the next batch of an infinite scroll, loads NEW rows from the server, repeats none, and that the end of the list is handled.
+- **verify-ui-change**: Check that a change to a web app actually works in the running app before calling it done.
+- **verify-unattended**: Install, instrument and verify a web app end to end without pausing for a human.
+- **vfx-fx**: Cinematic and game VFX in Blender including smoke, fire, particles, trails, and Geometry Nodes FX setups via MCP.
+- **video-editing**: AI-assisted video editing workflows for cutting, structuring, and augmenting real footage.
+- **videodb**: Ingest, index, search, edit, and monitor video and audio with the VideoDB Python SDK — upload from files, URLs, or RTSP feeds, build spoken and scene indexes with timestamped...
+- **visa-doc-translate**: Translate visa document images (bank deposit, employment, income, and retirement certificates; HEIC, PNG, or JPG) into English via OCR and produce a bilingual PDF pairing the...
+- **visual-console-eras**: Visual era art direction for Blender covering PS1–PS5 stylistic cues, retro arcade, DOS, CRT, VHS, and film-grain presentation.
+- **vite-patterns**: Vite build tool patterns including config, plugins, HMR, env variables, proxy setup, SSR, library mode, dependency pre-bundling, and build optimization.
+- **voxel-style**: Voxel and Minecraft-adjacent art direction for Blender with block grid modeling, limited palettes, and chunk-friendly assets.
+- **vue-patterns**: Vue.js 3 Composition API patterns, component architecture, reactivity best practices, Pinia state management, Vue Router navigation, and Nuxt SSR patterns.
+- **wait-what**: Stop.
+- **wayfinder**: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the...
+- **web-artifacts-builder**: Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui).
+- **webapp-testing**: Toolkit for interacting with and testing local web applications using Playwright.
+- **windows-desktop-e2e**: E2E testing for Windows native desktop apps (WPF, WinForms, Win32/MFC, Qt) using pywinauto and Windows UI Automation.
+- **wizard**: Generate an interactive bash wizard that walks a human through steps only they can perform.
+- **workspace-surface-audit**: Audit the active repo, MCP servers, plugins, connectors, env surfaces, and harness setup, then recommend the highest-value ECC-native skills, hooks, agents, and operator workflows.
+- **write-swift**: How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups),...
+- **writing-beats**: Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it.
+- **writing-for-agents**: Writing documents for agents.
+- **writing-fragments**: Writing, explore: mine raw fragments, no structure yet.
+- **writing-shape**: Writing, exploit: shape raw material into an article, paragraph by paragraph.
+- **x-api**: X/Twitter API integration for posting tweets, threads, reading timelines, search, and analytics.
+- **xlsx**: Use this skill any time a spreadsheet file is the primary input or output.
