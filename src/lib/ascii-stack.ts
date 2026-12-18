@@ -1,4 +1,4 @@
-const RAMP = '.:-=+*#%@'
+export const RAMP = '.:-=+*#%@'
 const DISKS = [-0.62, 0, 0.62]
 const DISK_HEIGHT = 0.24
 const TILT = 0.46
@@ -45,8 +45,8 @@ function shade(x: number, y: number, spin: number) {
   return -1
 }
 
-const CELL_W = 5
-const CELL_H = 8
+export const CELL_W = 5
+export const CELL_H = 8
 const PHASES = 48
 const COLORS = [...RAMP].map((_, i) => `rgb(255 255 255 / ${0.34 + (i / RAMP.length) * 0.6})`)
 
@@ -78,8 +78,8 @@ type Stack = { cx: number; cy: number; floor: number; scale: number; turn: numbe
 /** Height of each disk's middle above the centre of the stack, top disk first, in units of `scale`. */
 export const DISK_OFFSETS = [...DISKS].reverse().map((center) => center * COS_TILT)
 
-/** Draws the turning stack in text characters, standing in the light of a projector at `floor`. */
-export function drawStack(ctx: CanvasRenderingContext2D, { cx, cy, floor, scale, turn, t, font }: Stack) {
+/** The rings on the floor and the beam of light that the turning shapes stand in. */
+export function drawProjector(ctx: CanvasRenderingContext2D, cx: number, floor: number, top: number, scale: number) {
   ctx.lineWidth = 1
   ctx.strokeStyle = 'rgb(255 255 255 / .28)'
   for (const ring of [0.95, 1.25, 1.4]) {
@@ -87,7 +87,6 @@ export function drawStack(ctx: CanvasRenderingContext2D, { cx, cy, floor, scale,
     ctx.ellipse(cx, floor, scale * ring, scale * ring * 0.13, 0, 0, Math.PI * 2)
     ctx.stroke()
   }
-  const top = cy - scale * 1.75
   const light = ctx.createLinearGradient(0, floor, 0, top)
   light.addColorStop(0, 'rgb(255 255 255 / .11)')
   light.addColorStop(1, 'rgb(255 255 255 / 0)')
@@ -98,12 +97,11 @@ export function drawStack(ctx: CanvasRenderingContext2D, { cx, cy, floor, scale,
   ctx.lineTo(cx + scale * 1.4, top)
   ctx.lineTo(cx + scale * 0.95, floor)
   ctx.fill()
+}
 
-  const columns = Math.ceil((scale * 2.2) / CELL_W)
-  const rows = Math.ceil((scale * 3) / CELL_H)
-  const step = Math.floor((turn / SLOT_ANGLE) * PHASES)
-  const grid = glyphs(scale, columns, rows, ((step % PHASES) + PHASES) % PHASES)
-  const scan = cy + Math.sin(t * 0.9) * scale * 1.2
+/** Writes a grid of brightness levels as characters, with a gold line sweeping up and down through it. */
+export function drawGlyphs(ctx: CanvasRenderingContext2D, grid: Int8Array, columns: number, rows: number, cx: number, cy: number, sweep: number, t: number, font: string) {
+  const scan = cy + Math.sin(t * 0.9) * sweep
   ctx.font = `600 8px ${font}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
@@ -114,4 +112,14 @@ export function drawStack(ctx: CanvasRenderingContext2D, { cx, cy, floor, scale,
     ctx.fillStyle = Math.abs(y - scan) < CELL_H / 2 ? '#f2b84b' : COLORS[level]!
     ctx.fillText(RAMP[level]!, x, y)
   })
+}
+
+/** Draws the turning stack in text characters, standing in the light of a projector at `floor`. */
+export function drawStack(ctx: CanvasRenderingContext2D, { cx, cy, floor, scale, turn, t, font }: Stack) {
+  drawProjector(ctx, cx, floor, cy - scale * 1.75, scale)
+  const columns = Math.ceil((scale * 2.2) / CELL_W)
+  const rows = Math.ceil((scale * 3) / CELL_H)
+  const step = Math.floor((turn / SLOT_ANGLE) * PHASES)
+  const grid = glyphs(scale, columns, rows, ((step % PHASES) + PHASES) % PHASES)
+  drawGlyphs(ctx, grid, columns, rows, cx, cy, scale * 1.2, t, font)
 }

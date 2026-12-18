@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useCallback, useRef, useState } from 'react'
 import { ArrowUpRight, Terminal } from 'lucide-react'
 import { person } from '@/content'
-import { drawStack } from '@/lib/ascii-stack'
+import { drawLion } from '@/lib/ascii-lion'
 import { useCanvas, type Frame } from '@/lib/use-canvas'
 import Console from './console'
 
@@ -19,7 +19,7 @@ export default function HelloCard() {
     turning.speed += ((over.current ? FAST : SPIN) - turning.speed) * Math.min(1, dt * 4)
     turning.turn += turning.speed * dt
     const scale = Math.min(h * 0.225, w * 0.22)
-    drawStack(ctx, { cx: w - scale * 1.5, cy: h - scale * 1.85, floor: h - 26, scale, turn: turning.turn, t, font })
+    drawLion(ctx, { cx: w - scale * 1.5, cy: h - scale * 1.85, floor: h - 26, scale, turn: turning.turn, t, font })
   }, [])
   const canvas = useCanvas(draw, 20)
   const [awake, setAwake] = useState(false)
