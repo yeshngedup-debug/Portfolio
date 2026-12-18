@@ -156,6 +156,22 @@ test('the contact form explains mistakes and keeps what was typed', async ({ pag
   await expect(page.getByLabel('Name')).toHaveValue('Test Visitor')
 })
 
+test('the contact cards count, copy the address and confirm a sent message', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/contact')
+  await page.getByRole('button', { name: 'Copy address' }).click()
+  await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('@')
+
+  await page.getByLabel('Message').pressSequentially('Hello')
+  await expect(page.getByText('5 / 2000')).toBeVisible()
+  // the trap field answers "sent" without delivering anything
+  await page.locator('#website').evaluate((field: HTMLInputElement) => { field.value = 'test' })
+  await page.getByRole('button', { name: 'Send message' }).click()
+  await expect(page.getByRole('heading', { name: 'Message sent' })).toBeVisible()
+  await expect(page.locator('.sent')).toBeFocused()
+})
+
 test('reduced motion skips the arrival screen', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')

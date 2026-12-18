@@ -13,7 +13,7 @@ They live at the top of `src/app/globals.css`.
 | Text / quiet text | `#111111` / `#636363` |
 | Text on cards / quiet | `#f3f3f3` / `#a3a3a3` |
 | Accent (dark cards only) | `#f2b84b` |
-| Error | `#b3261e` |
+| Error (on dark cards) | `#ff9c8f` |
 
 - **Type:** Inter Tight for everything, light weights at large sizes with tight tracking. JetBrains Mono for data (coordinates, clock ends). Instrument Serif for book covers and the quote only.
 - **Shape:** 16px cards, 10px gaps, full pills for tabs, chips and buttons.
@@ -31,6 +31,7 @@ The YN lion, drawn once in `src/components/logo.tsx`. It takes the text colour: 
 - Console: opens from the greeting card and fills the screen. It looks up answers in `src/lib/answers.ts`; it is not an AI and says so.
 - Radar: the most discussed stories, headlines by topic, then a searchable toolbox.
 - Library: four shelves of books, drawn in 3D with Three.js over flat CSS ones, which stay as the fallback and take the clicks. Each cover carries one object that shows its subject (`book-ornaments.ts`): certificates a gold seal, competitions a gold cup. Photos are shown whole, never cropped. An empty shelf says "Coming soon".
+- Contact: fills one desktop screen like the dashboard, around one idea, a letter reaching Bhutan. The globe is lit by the real daylight of the moment, and each letter typed in the form flies to Bhutan on it. The saffron lion stamp gets a postmark once the message is sent, the envelope opens on hover or focus, and the names of other sites gather from dots.
 - Breakpoints: 1180px (two columns) and 760px (one column, tabs move to the bottom of the screen).
 
 ## Motion

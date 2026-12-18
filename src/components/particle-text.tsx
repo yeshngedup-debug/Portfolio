@@ -29,13 +29,13 @@ function sample(text: string, w: number, h: number, font: string): Dot[] {
 }
 
 /** Text that scatters into dots and gathers again whenever it changes. Decorative: give the text to screen readers separately. */
-export default function ParticleText({ text }: { text: string }) {
+export default function ParticleText({ text, size = 15 }: { text: string; size?: number }) {
   const state = useRef<{ key: string; since: number; from: Dot[]; to: Dot[] }>(null)
 
   const draw = useCallback(
     (ctx: CanvasRenderingContext2D, { w, h, t, dt, font }: Frame) => {
-      const style = `400 15px ${font}`
-      const key = `${text} ${w} ${h}`
+      const style = `400 ${size}px ${font}`
+      const key = `${text} ${size} ${w} ${h}`
       if (state.current?.key !== key) {
         state.current = { key, since: t, from: state.current?.to ?? [], to: sample(text, w, h, style) }
       }
@@ -62,7 +62,7 @@ export default function ParticleText({ text }: { text: string }) {
       ctx.fillText(text, w / 2, h / 2)
       ctx.globalAlpha = 1
     },
-    [text],
+    [text, size],
   )
   const canvas = useCanvas(draw, 60)
 

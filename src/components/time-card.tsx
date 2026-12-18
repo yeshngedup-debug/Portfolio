@@ -1,34 +1,12 @@
 'use client'
 
-import { useSyncExternalStore, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
 import { Clock } from 'lucide-react'
 import { person } from '@/content'
-
-const BHUTAN_OFFSET = 6 * 60 // minutes ahead of UTC; Bhutan has no daylight saving
-const DAY = 24 * 60
-
-const subscribe = (onChange: () => void) => {
-  const timer = setInterval(onChange, 1000)
-  return () => clearInterval(timer)
-}
-const currentMinute = () => Math.floor(Date.now() / 60_000)
-
-function compareToVisitor() {
-  const difference = BHUTAN_OFFSET + new Date().getTimezoneOffset()
-  if (difference === 0) return 'Same time as you'
-  const hours = Math.floor(Math.abs(difference) / 60)
-  const minutes = Math.abs(difference) % 60
-  const amount = [hours && `${hours} h`, minutes && `${minutes} min`].filter(Boolean).join(' ')
-  return `${amount} ${difference > 0 ? 'ahead of' : 'behind'} you`
-}
+import { useBhutanClock } from '@/lib/bhutan-clock'
 
 export default function TimeCard() {
-  // The server cannot know the visitor's "now", so it renders a blank clock.
-  const minute = useSyncExternalStore(subscribe, currentMinute, () => null)
-  const ofDay = minute === null ? null : (minute + BHUTAN_OFFSET) % DAY
-  const pad = (n: number) => String(n).padStart(2, '0')
-  const text = ofDay === null ? '--:--' : `${pad(Math.floor(ofDay / 60))}:${pad(ofDay % 60)}`
-  const progress = (ofDay ?? 0) / DAY
+  const { text, progress, compared } = useBhutanClock()
   const angle = Math.PI * (1 - progress)
 
   return (
@@ -40,7 +18,7 @@ export default function TimeCard() {
       <div className="time-now">
         <time>{text}</time>
         <p>in Bhutan</p>
-        <small>{minute === null ? '' : compareToVisitor()}</small>
+        <small>{compared}</small>
       </div>
       <svg className="dial" viewBox="0 0 300 152" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
         <defs>

@@ -35,7 +35,7 @@ export function setMotion(on: boolean) {
 export type Frame = { w: number; h: number; t: number; dt: number; font: string }
 type Draw = (ctx: CanvasRenderingContext2D, frame: Frame) => void
 
-/** The moment shown when motion is off. */
+/** The moment a drawing starts from, and the one shown if motion is off from the start. */
 const STILL = 4
 
 /**
@@ -46,6 +46,8 @@ export function useCanvas(draw: Draw, fps = 60) {
   const ref = useRef<HTMLCanvasElement>(null)
   const latest = useRef(draw)
   const repaint = useRef<(() => void) | null>(null)
+  // drawings remember when things happened, so their clock must not restart after a pause
+  const time = useRef(STILL)
   const calm = useCalm()
 
   useEffect(() => {
@@ -58,7 +60,7 @@ export function useCanvas(draw: Draw, fps = 60) {
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
 
-    const frame: Frame = { w: 0, h: 0, t: STILL, dt: 0, font: 'monospace' }
+    const frame: Frame = { w: 0, h: 0, t: time.current, dt: 0, font: 'monospace' }
     let raf = 0
     let last = 0
     let onScreen = true
@@ -74,7 +76,7 @@ export function useCanvas(draw: Draw, fps = 60) {
       if (elapsed < 1000 / fps - 2) return
       last = now
       frame.dt = Math.min(elapsed, 100) / 1000
-      frame.t += frame.dt
+      time.current = frame.t += frame.dt
       paint()
     }
     const sync = () => {
