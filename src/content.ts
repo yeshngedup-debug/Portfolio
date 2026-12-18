@@ -251,12 +251,14 @@ export type Collaboration = {
   href?: string
 }
 
+const mebarLabs = ['Tashi Tshering (leader)', 'Lhendup Tashi', 'Tshewang Dorji', 'Kuenzang Wangdi']
+
 /** Add real ones only. See "Add a collaboration" in README.md. */
 export const collaborations: Collaboration[] = [
   {
     event: 'Mebar Labs',
     summary: 'My first group. We started it in April 2026 to prototype ideas beyond coursework, and closed it that October.',
-    people: ['Tashi Tshering (leader)', 'Lhendup Tashi', 'Tshewang Dorji', 'Kuenzang Wangdi'],
+    people: mebarLabs,
     art: 'flask',
     role: 'Member',
     when: 'April to October 2026',
@@ -265,7 +267,7 @@ export const collaborations: Collaboration[] = [
     event: 'AI4Tarayana Challenge 2026',
     group: 'Mebar Labs',
     summary: 'We won third place out of 24 teams with Lhakgay, an AI reading app for rural students.',
-    people: ['Tashi Tshering (leader)', 'Lhendup Tashi', 'Tshewang Dorji', 'Kuenzang Wangdi'],
+    people: mebarLabs,
     art: 'book',
     place: 'GCIT, Thimphu',
     when: 'April 2026',
@@ -273,8 +275,9 @@ export const collaborations: Collaboration[] = [
   },
   {
     event: 'Youth Tech-novation, Level 2',
+    group: 'Mebar Labs',
     summary: 'Training in advanced digital skills and entrepreneurship, led by the Ministry of Education and Skills Development with UNICEF Bhutan.',
-    people: [],
+    people: mebarLabs,
     art: 'rocket',
     place: 'GCIT, Thimphu',
     when: 'May 2026',
@@ -282,17 +285,21 @@ export const collaborations: Collaboration[] = [
   },
   {
     event: 'Bhutan CTF 2026',
-    summary: 'A two-day Capture the Flag challenge in cybersecurity, run by the GovTech Agency for three colleges.',
-    people: [],
+    group: 'ZeroDays',
+    summary: 'A two-day Capture the Flag challenge in cybersecurity, run by the GovTech Agency for three colleges. We met there and formed ZeroDays.',
+    people: ['Tandin Dorji', 'Yonten Choden', 'Kinley Jurmey Namgyel'],
     art: 'flag',
+    role: 'Member',
     when: 'October 2026',
     href: 'https://www.gcit.edu.bt/post/events/103',
   },
   {
     event: 'Show Me Your Agent Hackathon',
+    group: 'Group 10',
     summary: 'Three days of building AI agents for Bhutanese organisations, with 12 teams of students and alumni.',
-    people: [],
+    people: ['Tshering Dorji', 'Abijeet Gautam', 'Namgyel'],
     art: 'robot',
+    role: 'Member',
     place: 'GCIT, Thimphu',
     when: '10 to 12 November 2026',
     href: 'https://www.gcit.edu.bt/post/events/119',
