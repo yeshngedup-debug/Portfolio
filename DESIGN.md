@@ -30,6 +30,7 @@ The YN lion, drawn once in `src/components/logo.tsx`. It takes the text colour: 
 - Experience map: a Bhutan / Asia / World switch. Asia is the default and fills the card; Bhutan and World show the whole shape. The marker is always Bhutan.
 - Console: opens from the greeting card and fills the screen. It looks up answers in `src/lib/answers.ts`; it is not an AI and says so.
 - Radar: the most discussed stories, headlines by topic, then a searchable toolbox.
+- Library: four shelves of books, drawn in 3D with Three.js over flat CSS ones, which stay as the fallback and take the clicks. Each cover carries one object that shows its subject (`book-ornaments.ts`): certificates a gold seal, competitions a gold cup. Photos are shown whole, never cropped. An empty shelf says "Coming soon".
 - Breakpoints: 1180px (two columns) and 760px (one column, tabs move to the bottom of the screen).
 
 ## Motion

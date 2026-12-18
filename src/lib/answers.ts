@@ -1,4 +1,4 @@
-import { areas, experience, links, person, projects, services, toolbox, values } from '@/content'
+import { areas, certificates, competitions, experience, links, person, projects, services, toolbox, values } from '@/content'
 
 export type Line = { text: string; href?: string }
 
@@ -37,6 +37,15 @@ export function answer(input: string): Line[] {
   }
   const tool = toolbox.find(({ name }) => question.includes(clean(name)) || (name.endsWith('.js') && says(question, name.slice(0, -3).toLowerCase())))
   if (tool) return [{ text: `${tool.name} is in the toolbox. ${tool.about}` }, { text: `About ${tool.name}`, href: tool.href }]
+
+  for (const [list, name, ...words] of [
+    [certificates, 'certificates', 'certificate', 'certificates', 'certified', 'certification', 'certifications'],
+    [competitions, 'competitions', 'competition', 'competitions', 'compete', 'prize', 'prizes', 'award', 'awards', 'won', 'win'],
+  ] as const) {
+    if (!says(question, ...words)) continue
+    const found = list.map(({ title, by, year, result }) => ({ text: `${title}. ${result ? `${result}, ` : ''}${by}, ${year}.` }))
+    return [...(found.length ? found : [{ text: `The ${name} are coming soon.` }]), { text: `Open ${name}`, href: `/library#${name}` }]
+  }
 
   // narrow questions first: 'work', 'made' and 'do' below also turn up in these
   if (says(question, 'where', 'bhutan', 'location', 'based', 'live', 'lives', 'time', 'timezone')) {

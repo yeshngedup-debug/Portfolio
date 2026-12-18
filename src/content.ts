@@ -205,6 +205,24 @@ export const toolkit: Book[] = [
   },
 ]
 
+export type Award = {
+  title: string
+  /** Who gave the certificate, or who ran the competition. */
+  by: string
+  year: number
+  summary?: string
+  /** Competitions only: the place, and the prize as it was awarded. */
+  result?: string
+  prize?: string
+  /** The first photo is the cover. With several, `label` names each one's button. */
+  photos: { src: string; alt: string; label: string }[]
+}
+
+/** Add real ones only. See "Add a certificate or competition" in README.md. */
+export const certificates: Award[] = []
+
+export const competitions: Award[] = []
+
 export const traits = [
   {
     icon: 'server',

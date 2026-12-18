@@ -2,6 +2,7 @@
 
 import { useId, useState, type CSSProperties, type ReactNode } from 'react'
 import { person, type Book } from '@/content'
+import { useBookScene } from '@/lib/use-book-scene'
 import Modal from './modal'
 
 const ART: Record<Book['art'], ReactNode> = {
@@ -40,7 +41,7 @@ const ART: Record<Book['art'], ReactNode> = {
   )),
 }
 
-const colours = (book: Book) =>
+export const colours = (book: Pick<Book, 'cover' | 'spine' | 'spineInk' | 'ink'>) =>
   ({ '--b-cover': book.cover, '--b-spine': book.spine, '--b-spine-ink': book.spineInk ?? '#fff', '--b-ink': book.ink }) as CSSProperties
 
 function Cover({ book }: { book: Book }) {
@@ -58,9 +59,12 @@ function Cover({ book }: { book: Book }) {
 export default function Shelf({ books }: { books: Book[] }) {
   const [open, setOpen] = useState<Book | null>(null)
   const titleId = useId()
+  const host = useBookScene(
+    books.map(({ title, cover, spine, spineInk = '#fff', ink, art }) => ({ title, by: person.name, cover, spine, spineInk, ink, ornament: art })),
+  )
 
   return (
-    <>
+    <div className="lib-card rise" ref={host}>
       <ul className="shelf">
         {books.map((book, i) => (
           <li key={book.title}>
@@ -99,6 +103,6 @@ export default function Shelf({ books }: { books: Book[] }) {
           </div>
         </Modal>
       )}
-    </>
+    </div>
   )
 }

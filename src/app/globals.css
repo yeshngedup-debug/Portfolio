@@ -322,10 +322,10 @@ main { padding: 0 var(--gap) var(--gap); }
 /* ===================== Library ===================== */
 .lib { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 .lib-card {
-  display: grid; place-items: center; min-height: max(400px, calc(100svh - 160px)); padding: 30px 10px;
+  position: relative; display: grid; place-items: center; min-height: max(400px, calc(100svh - 160px)); padding: 30px 10px;
   border: 1px solid #e3e3e3; border-radius: var(--radius); background: #fcfcfa; container-type: inline-size;
 }
-.shelf { --bw: min(190px, 24cqw); --bd: calc(var(--bw) * 0.24); display: flex; gap: calc(var(--bd) * 0.5); padding-left: calc(var(--bd) * 0.8); }
+.shelf { --bw: min(190px, 24cqw); --bd: calc(var(--bw) * 0.24); display: flex; flex-wrap: wrap; justify-content: center; gap: 44px calc(var(--bd) * 0.5); padding-left: calc(var(--bd) * 0.8); }
 .book { width: var(--bw); aspect-ratio: 0.68; transform-style: preserve-3d; transition: transform 0.45s var(--ease-out), scale 0.16s var(--ease-out); transform: perspective(1100px) rotateY(34deg); text-align: left; color: var(--b-ink); }
 .book-cover {
   position: absolute; inset: 0; display: flex; flex-direction: column; padding: 9%; overflow: hidden;
@@ -339,13 +339,28 @@ main { padding: 0 var(--gap) var(--gap); }
   background: linear-gradient(90deg, rgb(0 0 0 / 0.22), transparent 30% 75%, rgb(0 0 0 / 0.2)), var(--b-spine);
   color: var(--b-spine-ink); transform-origin: right; transform: rotateY(-90deg);
 }
-.book-spine span { writing-mode: vertical-rl; font: 400 calc(var(--bw) * 0.12)/1 var(--serif); white-space: nowrap; }
+.book-spine span { max-height: 74%; overflow: hidden; text-overflow: ellipsis; writing-mode: vertical-rl; font: 400 calc(var(--bw) * 0.12)/1 var(--serif); white-space: nowrap; }
 .book-spine b { position: absolute; top: 12px; font: 500 11px/1 var(--mono); }
 .book-stage { display: grid; place-items: center; margin: 8px 8px 0; padding: 30px; border-radius: 14px; background: var(--b-spine); color: var(--b-ink); }
 .book-stage > div { --bw: 190px; position: relative; width: var(--bw); aspect-ratio: 0.68; }
 
+/* 3D books stand where the flat ones are (book-scene.ts) */
+.book-canvas { position: absolute; inset: 0; pointer-events: none; }
+.shelf:not(:has(li:nth-child(3))) { --bw: min(240px, 32cqw); }
+.lib-card[data-scene] .book { position: relative; z-index: 1; border-radius: 4px; transform: none; }
+.lib-card[data-scene] .book > * { visibility: hidden; }
+.book-art { position: relative; flex: 1; display: grid; place-items: center; min-height: 0; margin: 8% 0; }
+.book-art .logo { width: 80%; margin: 0; }
+.book-art img { object-fit: contain; }
+.award-stage { position: relative; height: min(56svh, 520px); margin: 8px 8px 0; border-radius: 14px; background: #e6e6e6; }
+.award-stage img { padding: 18px; object-fit: contain; }
+.award-photos { margin-bottom: 18px; }
+.award-facts { display: flex; flex-wrap: wrap; gap: 10px 36px; margin-top: 18px; }
+.award-facts dt { font-size: 13px; color: var(--ink-2); }
+.award-facts dd { font-size: 20px; letter-spacing: -0.02em; }
+
 @container (max-width: 520px) {
-  .shelf { --bw: min(150px, 36cqw); flex-wrap: wrap; justify-content: center; gap: 28px calc(var(--bd) * 0.8); }
+  .shelf { --bw: min(150px, 36cqw); gap: 28px calc(var(--bd) * 0.8); }
 }
 
 /* ===================== Profile ===================== */

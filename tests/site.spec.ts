@@ -82,6 +82,26 @@ test('a book opens its details', async ({ page }) => {
   await expect(page.getByRole('dialog', { name: 'Database Design' })).toContainText('PostgreSQL')
 })
 
+test('the library shows certificates and competitions, or says they are coming', async ({ page }) => {
+  await page.goto('/library')
+  for (const name of ['Certificates', 'Competitions']) {
+    const section = page.getByRole('region', { name })
+    await section.scrollIntoViewIfNeeded()
+    await expect(section.locator('.lib-card[data-scene] canvas')).toBeVisible({ timeout: 15_000 })
+    const cards = section.getByRole('listitem')
+    if (!(await cards.count())) {
+      await expect(section).toContainText('coming soon')
+      continue
+    }
+    const card = cards.first().getByRole('button')
+    const title = (await card.getAttribute('aria-label')) ?? ''
+    await card.click()
+    await expect(page.getByRole('dialog', { name: title })).toBeVisible()
+    await page.getByRole('button', { name: 'Close' }).click()
+    await expect(card).toBeFocused()
+  }
+})
+
 test('the map switches between Bhutan, Asia and the world', async ({ page }) => {
   await page.goto('/profile')
   const views = page.getByRole('group', { name: 'Map view' })

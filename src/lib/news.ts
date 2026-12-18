@@ -1,7 +1,9 @@
+import type { IncomingMessage } from 'node:http'
+import { get } from 'node:https'
+import { json } from 'node:stream/consumers'
 import { z } from 'zod'
 
-const HOUR = 60 * 60
-const DAY = 24 * HOUR
+const DAY = 24 * 60 * 60
 const PER_TOPIC = 12
 
 /** Topic, the words that must appear in a headline, and how many days back to look. */
@@ -26,11 +28,23 @@ const resultSchema = z.object({
   ),
 })
 
+/** Not `fetch`: Next.js keeps the page waiting on a stalled one even after it is given up. The page itself is cached. */
+async function load(url: string): Promise<unknown> {
+  const signal = AbortSignal.timeout(15_000)
+  const response = await new Promise<IncomingMessage>((resolve, reject) => {
+    get(url, { signal }, resolve).on('error', reject)
+  })
+  if (response.statusCode !== 200) {
+    response.resume()
+    throw new Error(`Hacker News search answered ${response.statusCode}`)
+  }
+  return json(response)
+}
+
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 async function search({ topic, words, days }: (typeof TOPICS)[number]): Promise<Story[]> {
-  // whole days, so the address stays the same and the saved answer can be reused
-  const since = (Math.floor(Date.now() / 1000 / DAY) - days) * DAY
+  const since = Math.floor(Date.now() / 1000) - days * DAY
   const query = new URLSearchParams({
     query: words.join(' '),
     optionalWords: words.join(' '), // any of them will do
@@ -39,12 +53,7 @@ async function search({ topic, words, days }: (typeof TOPICS)[number]): Promise<
     hitsPerPage: '100',
     numericFilters: `created_at_i>${since},points>20`,
   })
-  const response = await fetch(`https://hn.algolia.com/api/v1/search?${query}`, {
-    next: { revalidate: HOUR },
-    signal: AbortSignal.timeout(15_000),
-  })
-  if (!response.ok) throw new Error(`Hacker News search answered ${response.status}`)
-  const { hits } = resultSchema.parse(await response.json())
+  const { hits } = resultSchema.parse(await load(`https://hn.algolia.com/api/v1/search?${query}`))
   // the search also accepts near misses and half phrases, so check for the words themselves
   const whole = new RegExp(`(^|\\W)(${words.map(escape).join('|')})s?(\\W|$)`, 'i')
   return hits

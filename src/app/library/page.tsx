@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
+import Awards from '@/components/awards'
 import Shelf from '@/components/shelf'
-import { services, toolkit } from '@/content'
+import { certificates, competitions, services, toolkit } from '@/content'
 
 export const metadata: Metadata = {
   title: 'Library',
-  description: 'What Yeshey Ngedup does, and the languages, databases and tools behind it.',
+  description: 'What Yeshey Ngedup does, the tools behind it, and the certificates and competitions along the way.',
 }
 
 export default function LibraryPage() {
@@ -18,9 +19,7 @@ export default function LibraryPage() {
               What I Do
             </h2>
           </div>
-          <div className="lib-card rise">
-            <Shelf books={services} />
-          </div>
+          <Shelf books={services} />
         </section>
         <section aria-labelledby="toolkit">
           <div className="page-head">
@@ -28,9 +27,23 @@ export default function LibraryPage() {
               Toolkit
             </h2>
           </div>
-          <div className="lib-card rise">
-            <Shelf books={toolkit} />
+          <Shelf books={toolkit} />
+        </section>
+        <section aria-labelledby="certificates">
+          <div className="page-head">
+            <h2 className="page-title" id="certificates">
+              Certificates
+            </h2>
           </div>
+          <Awards awards={certificates} kind="seal" empty="Certificates are coming soon." />
+        </section>
+        <section aria-labelledby="competitions">
+          <div className="page-head">
+            <h2 className="page-title" id="competitions">
+              Competitions
+            </h2>
+          </div>
+          <Awards awards={competitions} kind="cup" empty="Results, prizes and certificates from competitions are coming soon." />
         </section>
       </div>
     </>

@@ -12,6 +12,26 @@ npm run verify   # typecheck, lint, build and browser tests (needs Google Chrome
 
 Add an entry to `projects` in `src/content.ts`. Put its screenshot in `public/images/` and set `image`. A project without a screenshot needs a cover in `src/components/project-art.tsx`.
 
+## Add a certificate or competition
+
+Put the photos in `public/images/awards/`, then add an entry to `certificates` or `competitions` in `src/content.ts`:
+
+```ts
+{
+  title: 'Name of the competition',
+  by: 'Who ran it',
+  year: 2025,
+  result: 'First place',   // competitions only
+  prize: 'Nu. 0',          // competitions only
+  photos: [
+    { src: '/images/awards/certificate.jpg', alt: 'What the photo shows', label: 'Certificate' },
+    { src: '/images/awards/prize.jpg', alt: 'What the photo shows', label: 'Cash prize' },
+  ],
+}
+```
+
+The site is public, so cover ID numbers, home addresses and bank details in photos first.
+
 ## Radar
 
 Stories come from the public Hacker News search (no key needed) and refresh every hour. Change the topics and search words at the top of `src/lib/news.ts`. If the service cannot be reached, the live site keeps the last stories it had.
