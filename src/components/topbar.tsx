@@ -12,7 +12,7 @@ const TABS = [
   { href: '/', label: 'Dashboard', short: 'Home' },
   { href: '/projects', label: 'Projects' },
   { href: '/library', label: 'Library' },
-  { href: '/radar', label: 'Radar' },
+  { href: '/collaborations', label: 'Collabs' },
   { href: '/profile', label: 'Profile' },
   { href: '/contact', label: 'Contact' },
 ]

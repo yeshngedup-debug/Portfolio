@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Form
 import { ArrowUpRight, CornerDownLeft, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import { experience, person, projects, toolbox } from '@/content'
 import { answer, PROMPTS, type Line } from '@/lib/answers'
-import { DISK_OFFSETS, drawStack } from '@/lib/ascii-stack'
+import { LION_SIZE, drawLion } from '@/lib/ascii-lion'
 import { setMotion, useCalm, useCanvas, type Frame } from '@/lib/use-canvas'
 import Logo from './logo'
 import Modal from './modal'
@@ -19,7 +19,7 @@ const WELCOME: Entry = {
     { text: 'Ready. Ask a question, or pick one below.' },
   ],
 }
-const LAYERS = ['2D & motion', 'Databases', 'Backend']
+const FIELDS = ['2D & motion', 'Databases', 'Backend']
 const BARS = 72
 
 /** A short key click, made on the spot so there is no sound file to load. */
@@ -61,7 +61,7 @@ export default function Console({ onClose }: { onClose: () => void }) {
   const log = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const nextId = useRef(1)
-  const spin = useRef({ turn: 0, from: 0 })
+  const spin = useRef({ turn: -0.5, from: 0, push: 0 })
   const energy = useRef(0)
 
   // With a mouse, start in the text box. On a phone that would cover the screen with the keyboard.
@@ -74,19 +74,22 @@ export default function Console({ onClose }: { onClose: () => void }) {
     log.current?.scrollTo({ top: log.current.scrollHeight })
   }, [entries])
 
-  const drawStage = useCallback((ctx: CanvasRenderingContext2D, { w, h, t, font }: Frame) => {
+  const drawStage = useCallback((ctx: CanvasRenderingContext2D, { w, h, t, dt, font }: Frame) => {
+    const { current: turning } = spin
+    turning.push = Math.max(0, turning.push - dt * 0.7)
+    turning.turn += dt * (0.5 + turning.push * 6)
     const labelled = w > 420
     const scale = Math.min(h * 0.235, w * (labelled ? 0.2 : 0.26))
     const cx = labelled ? w * 0.4 : w / 2
     const cy = h * 0.47
-    drawStack(ctx, { cx, cy, floor: cy + scale * 1.75, scale, turn: t * 0.5 + spin.current.turn, t, font })
+    drawLion(ctx, { cx, cy, floor: cy + scale * 1.75, scale, turn: turning.turn, t, font })
     if (!labelled) return
     ctx.font = `500 12px ${font}`
     ctx.textAlign = 'left'
     ctx.strokeStyle = 'rgb(242 184 75 / .6)'
-    LAYERS.forEach((label, i) => {
-      const y = cy - DISK_OFFSETS[i]! * scale
-      const x = cx + scale * 1.12
+    FIELDS.forEach((label, i) => {
+      const y = cy + (i - 1) * scale * 0.62
+      const x = cx + scale * (LION_SIZE / 2 + 0.08)
       ctx.fillStyle = '#f2b84b'
       ctx.beginPath()
       ctx.arc(x, y, 2.5, 0, Math.PI * 2)
@@ -119,6 +122,7 @@ export default function Console({ onClose }: { onClose: () => void }) {
     if (!asked) return
     setText('')
     energy.current = 1
+    spin.current.push = 1
     if (asked.toLowerCase() === 'clear') return setEntries([{ ...WELCOME, id: nextId.current++ }])
     const entry = { id: nextId.current++, question: asked, lines: answer(asked) }
     setEntries((all) => [...all, entry])
@@ -144,7 +148,7 @@ export default function Console({ onClose }: { onClose: () => void }) {
 
   const drag = (event: PointerEvent<HTMLCanvasElement>) => {
     if (!event.currentTarget.hasPointerCapture(event.pointerId)) return
-    spin.current.turn -= (event.clientX - spin.current.from) * 0.012
+    spin.current.turn += (event.clientX - spin.current.from) * 0.012
     spin.current.from = event.clientX
   }
 

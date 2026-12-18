@@ -1,9 +1,13 @@
 import { LION } from '@/components/logo'
-import { CELL_H, CELL_W, RAMP, drawGlyphs, drawProjector } from './ascii-stack'
+
+const RAMP = '.:-=+*#%@'
+const CELL_W = 5
+const CELL_H = 8
+const COLORS = [...RAMP].map((_, i) => `rgb(255 255 255 / ${0.34 + (i / RAMP.length) * 0.6})`)
 
 const MASK = 256 // the lion is traced onto a grid this many pixels a side
 const DEPTH = 0.055 // half the thickness of the cut-out, as a share of its height
-const PHASES = 120 // steps in a full turn
+const PHASES = 240 // steps in a full turn
 const LIGHT = (() => {
   const [x, z] = [-0.55, 0.8]
   const length = Math.hypot(x, z)
@@ -57,7 +61,7 @@ function shade(lion: Uint8Array, x: number, v: number, cos: number, sin: number)
   return -1
 }
 
-/** The costly shading is done once for each step of the turn and size, and reused. */
+/** The costly shading is done once for each step of the turn and reused. The greeting card and the console each keep their own size. */
 const shaded = new Map<string, Int8Array[]>()
 
 function glyphs(size: number, columns: number, rows: number, phase: number) {
@@ -65,7 +69,7 @@ function glyphs(size: number, columns: number, rows: number, phase: number) {
   let phases = shaded.get(key)
   if (!phases) {
     // sizes left over from resizing the window are dropped, oldest first
-    if (shaded.size > 1) shaded.delete(shaded.keys().next().value!)
+    if (shaded.size > 2) shaded.delete(shaded.keys().next().value!)
     phases = []
     shaded.set(key, phases)
   }
@@ -80,11 +84,50 @@ function glyphs(size: number, columns: number, rows: number, phase: number) {
   }))
 }
 
+/** The rings on the floor and the beam of light that the turning shapes stand in. */
+function drawProjector(ctx: CanvasRenderingContext2D, cx: number, floor: number, top: number, scale: number) {
+  ctx.lineWidth = 1
+  ctx.strokeStyle = 'rgb(255 255 255 / .28)'
+  for (const ring of [0.95, 1.25, 1.4]) {
+    ctx.beginPath()
+    ctx.ellipse(cx, floor, scale * ring, scale * ring * 0.13, 0, 0, Math.PI * 2)
+    ctx.stroke()
+  }
+  const light = ctx.createLinearGradient(0, floor, 0, top)
+  light.addColorStop(0, 'rgb(255 255 255 / .11)')
+  light.addColorStop(1, 'rgb(255 255 255 / 0)')
+  ctx.fillStyle = light
+  ctx.beginPath()
+  ctx.moveTo(cx - scale * 0.95, floor)
+  ctx.lineTo(cx - scale * 1.4, top)
+  ctx.lineTo(cx + scale * 1.4, top)
+  ctx.lineTo(cx + scale * 0.95, floor)
+  ctx.fill()
+}
+
+/** Writes a grid of brightness levels as characters, with a gold line sweeping up and down through it. */
+function drawGlyphs(ctx: CanvasRenderingContext2D, grid: Int8Array, columns: number, rows: number, cx: number, cy: number, sweep: number, t: number, font: string) {
+  const scan = cy + Math.sin(t * 0.9) * sweep
+  ctx.font = `600 8px ${font}`
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  grid.forEach((level, i) => {
+    if (level < 0) return
+    const x = cx + ((i % columns) - (columns - 1) / 2) * CELL_W
+    const y = cy + (Math.floor(i / columns) - (rows - 1) / 2) * CELL_H
+    ctx.fillStyle = Math.abs(y - scan) < CELL_H / 2 ? '#f2b84b' : COLORS[level]!
+    ctx.fillText(RAMP[level]!, x, y)
+  })
+}
+
+/** Width and height of the lion, in units of `scale`. */
+export const LION_SIZE = 2.9
+
 type Lion = { cx: number; cy: number; floor: number; scale: number; turn: number; t: number; font: string }
 
 /** Draws the YN lion as a thick cut-out turning in text characters, in the light of a projector at `floor`. */
 export function drawLion(ctx: CanvasRenderingContext2D, { cx, cy, floor, scale, turn, t, font }: Lion) {
-  const size = scale * 2.9
+  const size = scale * LION_SIZE
   drawProjector(ctx, cx, floor, cy - size * 0.62, scale)
   const columns = Math.ceil(size / CELL_W)
   const rows = Math.ceil(size / CELL_H)

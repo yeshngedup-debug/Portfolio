@@ -1,10 +1,10 @@
 import * as THREE from 'three'
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { makeOrnament, type OrnamentKind } from './book-ornaments'
+import { paint, release, roomLight } from './three-kit'
+import type { Scene } from './use-scene'
 
 export type Volume = { title: string; by: string; cover: string; spine: string; spineInk: string; ink: string; ornament: OrnamentKind }
-export type BookScene = { setCalm: (calm: boolean) => void; dispose: () => void }
 
 // A book is built one unit wide, in the proportions of the flat `.book` in globals.css, then scaled to its place on the page.
 const H = 1 / 0.68
@@ -18,18 +18,6 @@ const HAIR = 0.002
 const REST = THREE.MathUtils.degToRad(34)
 const FACING = THREE.MathUtils.degToRad(8)
 const DISTANCE = 2200
-
-function paint(width: number, height: number, draw: (ctx: CanvasRenderingContext2D) => void) {
-  const canvas = document.createElement('canvas')
-  canvas.width = width
-  canvas.height = height
-  const ctx = canvas.getContext('2d')
-  if (ctx) draw(ctx)
-  const texture = new THREE.CanvasTexture(canvas)
-  texture.colorSpace = THREE.SRGBColorSpace
-  texture.anisotropy = 8
-  return texture
-}
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, width: number, most: number) {
   const lines: string[] = []
@@ -144,7 +132,7 @@ const settle = (value: number) => 1 - (1 - value) ** 4
  * Draws a 3D book over every `.book` in `host`. The page keeps the layout, the clicks and the
  * keyboard; this only follows the boxes it finds. Throws when the browser has no WebGL.
  */
-export async function createBookScene(host: HTMLElement, books: Volume[], onLost: () => void): Promise<BookScene> {
+export async function createBookScene(host: HTMLElement, books: Volume[], onLost: () => void): Promise<Scene> {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
   const { domElement: canvas } = renderer
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
@@ -156,11 +144,7 @@ export async function createBookScene(host: HTMLElement, books: Volume[], onLost
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(20, 1, 400, 4000)
   camera.position.z = DISTANCE
-  const pmrem = new THREE.PMREMGenerator(renderer)
-  const room = new RoomEnvironment()
-  const environment = pmrem.fromScene(room, 0.04)
-  room.dispose()
-  pmrem.dispose()
+  const environment = roomLight(renderer)
   scene.environment = environment.texture
   scene.environmentIntensity = 0.7
   const sun = new THREE.DirectionalLight('#fff6e8', 1.35)
@@ -357,20 +341,8 @@ export async function createBookScene(host: HTMLElement, books: Volume[], onLost
     canvas.removeEventListener('webglcontextlost', lost)
     delete host.dataset.scene
     canvas.remove()
-    scene.traverse((object) => {
-      if (!(object instanceof THREE.Mesh)) return
-      object.geometry.dispose()
-      if (object instanceof THREE.InstancedMesh) object.dispose()
-      for (const material of [object.material].flat() as THREE.Material[]) {
-        for (const value of Object.values(material)) if (value instanceof THREE.Texture) value.dispose()
-        material.dispose()
-      }
-    })
-    sun.dispose()
     environment.dispose()
-    renderer.dispose()
-    // give the context back now: browsers allow only a few at once
-    renderer.forceContextLoss()
+    release(renderer, scene)
   }
   function lost() {
     dispose()

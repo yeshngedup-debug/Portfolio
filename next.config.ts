@@ -42,6 +42,9 @@ const nextConfig: NextConfig = {
    * naming the origin to add. Production ignores this entirely.
    */
   allowedDevOrigins: ['localhost', '10.2.0.2', '192.168.56.1'],
+  async redirects() {
+    return [{ source: '/radar', destination: '/collaborations', permanent: true }]
+  },
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }]
   },

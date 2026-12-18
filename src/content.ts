@@ -76,15 +76,15 @@ export const experience = [
     color: '#f2b84b',
   },
   {
-    label: 'Building',
+    label: 'Team, April to October 2026',
     title: 'Mebar Labs',
-    detail: 'Prototyping ideas beyond coursework',
+    detail: 'Prototyped ideas beyond coursework',
     color: '#46d6b0',
   },
   {
     label: 'Competing',
-    title: 'National Hackathons',
-    detail: 'Turning ideas into working products',
+    title: 'AI4Tarayana Challenge',
+    detail: 'Won third place with Mebar Labs, April 2026',
     color: '#ef7fb4',
   },
 ] as const
@@ -214,14 +214,90 @@ export type Award = {
   /** Competitions only: the place, and the prize as it was awarded. */
   result?: string
   prize?: string
-  /** The first photo is the cover. With several, `label` names each one's button. */
+  /** Can be empty until there are photos. The first is the cover. With several, `label` names each one's button. */
   photos: { src: string; alt: string; label: string }[]
 }
 
 /** Add real ones only. See "Add a certificate or competition" in README.md. */
 export const certificates: Award[] = []
 
-export const competitions: Award[] = []
+export const competitions: Award[] = [
+  {
+    title: 'AI4Tarayana Challenge',
+    by: 'GCIT and Tarayana Foundation',
+    year: 2026,
+    summary: 'I won third place out of 24 teams with Mebar Labs. We built Lhakgay, an AI reading app for rural students.',
+    result: 'Third place',
+    prize: 'Nu. 50,000 for the team',
+    photos: [],
+  },
+]
+
+export type Collaboration = {
+  /** The event, or the group itself when it is not about one event. */
+  event: string
+  /** Whatever is left out below is not shown. */
+  group?: string
+  /** Everyone in the group apart from me, only with their permission. */
+  people: string[]
+  /** What stands on its stage in the 3D scene. A flag if left out. */
+  art?: 'flask' | 'book' | 'rocket' | 'flag' | 'robot'
+  role?: string
+  place?: string
+  /** As it should read, such as 'April 2026'. */
+  when?: string
+  summary?: string
+  photo?: { src: string; alt: string }
+  href?: string
+}
+
+/** Add real ones only. See "Add a collaboration" in README.md. */
+export const collaborations: Collaboration[] = [
+  {
+    event: 'Mebar Labs',
+    summary: 'My first group. We started it in April 2026 to prototype ideas beyond coursework, and closed it that October.',
+    people: ['Tashi Tshering (leader)', 'Lhendup Tashi', 'Tshewang Dorji', 'Kuenzang Wangdi'],
+    art: 'flask',
+    role: 'Member',
+    when: 'April to October 2026',
+  },
+  {
+    event: 'AI4Tarayana Challenge 2026',
+    group: 'Mebar Labs',
+    summary: 'We won third place out of 24 teams with Lhakgay, an AI reading app for rural students.',
+    people: ['Tashi Tshering (leader)', 'Lhendup Tashi', 'Tshewang Dorji', 'Kuenzang Wangdi'],
+    art: 'book',
+    place: 'GCIT, Thimphu',
+    when: 'April 2026',
+    href: 'https://www.gcit.edu.bt/post/events/41',
+  },
+  {
+    event: 'Youth Tech-novation, Level 2',
+    summary: 'Training in advanced digital skills and entrepreneurship, led by the Ministry of Education and Skills Development with UNICEF Bhutan.',
+    people: [],
+    art: 'rocket',
+    place: 'GCIT, Thimphu',
+    when: 'May 2026',
+    href: 'https://www.gcit.edu.bt/post/events/63',
+  },
+  {
+    event: 'Bhutan CTF 2026',
+    summary: 'A two-day Capture the Flag challenge in cybersecurity, run by the GovTech Agency for three colleges.',
+    people: [],
+    art: 'flag',
+    when: 'October 2026',
+    href: 'https://www.gcit.edu.bt/post/events/103',
+  },
+  {
+    event: 'Show Me Your Agent Hackathon',
+    summary: 'Three days of building AI agents for Bhutanese organisations, with 12 teams of students and alumni.',
+    people: [],
+    art: 'robot',
+    place: 'GCIT, Thimphu',
+    when: '10 to 12 November 2026',
+    href: 'https://www.gcit.edu.bt/post/events/119',
+  },
+]
 
 export const traits = [
   {
@@ -245,7 +321,7 @@ export const traits = [
   {
     icon: 'lightbulb',
     title: 'Curiosity',
-    text: 'Beyond coursework, I prototype ideas for Mebar Labs and compete in national hackathons.',
+    text: 'Beyond coursework, I prototyped ideas with Mebar Labs and take part in hackathons.',
     tags: ['Mebar Labs', 'Hackathons'],
   },
 ] as const

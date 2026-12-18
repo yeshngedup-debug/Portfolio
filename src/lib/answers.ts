@@ -1,4 +1,4 @@
-import { areas, certificates, competitions, experience, links, person, projects, services, toolbox, values } from '@/content'
+import { areas, certificates, collaborations, competitions, experience, links, person, projects, services, toolbox, values } from '@/content'
 
 export type Line = { text: string; href?: string }
 
@@ -47,6 +47,13 @@ export function answer(input: string): Line[] {
     return [...(found.length ? found : [{ text: `The ${name} are coming soon.` }]), { text: `Open ${name}`, href: `/library#${name}` }]
   }
 
+  if (says(question, 'collaboration', 'collaborations', 'collabs', 'team', 'teams', 'group', 'groups', 'event', 'events')) {
+    return [
+      ...collaborations.map(({ event, place, when }) => ({ text: `${[event, place, when].filter(Boolean).join(', ')}.` })),
+      { text: 'Open collaborations', href: '/collaborations' },
+    ]
+  }
+
   // narrow questions first: 'work', 'made' and 'do' below also turn up in these
   if (says(question, 'where', 'bhutan', 'location', 'based', 'live', 'lives', 'time', 'timezone')) {
     return [{ text: `In Bhutan, where it is ${tellTime()} now.` }]
@@ -67,7 +74,7 @@ export function answer(input: string): Line[] {
         .map(({ label }) => ({ label, names: toolbox.filter(({ area }) => area === label).map(({ name }) => name) }))
         .filter(({ names }) => names.length)
         .map(({ label, names }) => ({ text: `${label}: ${names.join(', ')}.` })),
-      { text: 'Search the toolbox', href: '/radar#toolbox' },
+      { text: 'Search the toolbox', href: '/library#toolbox' },
     ]
   }
   if (says(question, 'skill', 'skills', 'service', 'services', 'offer', 'do', 'animation', 'art', '2d', 'backend')) {

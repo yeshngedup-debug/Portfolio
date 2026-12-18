@@ -32,9 +32,26 @@ Put the photos in `public/images/awards/`, then add an entry to `certificates` o
 
 The site is public, so cover ID numbers, home addresses and bank details in photos first.
 
-## Radar
+## Add a collaboration
 
-Stories come from the public Hacker News search (no key needed) and refresh every hour. Change the topics and search words at the top of `src/lib/news.ts`. If the service cannot be reached, the live site keeps the last stories it had.
+Add an entry to `collaborations` in `src/content.ts`. Only `event` and `people` are required; anything else left out is not shown. A photo goes in `public/images/collaborations/`.
+
+```ts
+{
+  event: 'Name of the event',
+  group: 'Name of your group',
+  people: ['First person (leader)', 'Second person'],  // without you
+  art: 'flag',  // what stands on its 3D stage: flask, book, rocket, flag or robot
+  role: 'What you did',
+  place: 'Where it was',
+  when: 'April 2026',
+  summary: 'One sentence about what you made.',
+  photo: { src: '/images/collaborations/event.jpg', alt: 'What the photo shows' },
+  href: 'https://example.com',
+}
+```
+
+The site is public, so ask people before adding their names or photos.
 
 ## Contact form
 

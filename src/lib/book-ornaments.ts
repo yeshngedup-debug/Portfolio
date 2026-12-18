@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js'
 import { LION } from '@/components/logo'
 import type { Book } from '@/content'
+import { gold, lacquer } from './three-kit'
 
 /** What stands on a cover: one for each kind of book, a seal for certificates and a cup for competitions. */
 export type OrnamentKind = Book['art'] | 'seal' | 'cup'
@@ -11,9 +12,6 @@ export type Ornament = { group: THREE.Group; tick: (t: number) => void }
 type Look = { ink: string; spine: string; reflections: THREE.Texture }
 
 const CREAM = '#fff6e2'
-const lacquer = (color: string) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.36, clearcoat: 0.7, clearcoatRoughness: 0.18 })
-/** Metal shows little but reflections, so it gets brighter ones than the covers do. */
-const gold = ({ reflections }: Look) => new THREE.MeshStandardMaterial({ color: '#ffc65c', metalness: 1, roughness: 0.24, envMap: reflections, envMapIntensity: 2.1 })
 
 function rod(from: THREE.Vector3, to: THREE.Vector3, radius: number, material: THREE.Material) {
   const along = to.clone().sub(from)
@@ -54,7 +52,7 @@ function cylinders(look: Look): Ornament {
   const drum = new THREE.CylinderGeometry(0.25, 0.25, 0.14, 56)
   const band = new THREE.TorusGeometry(0.25, 0.011, 10, 64)
   const body = lacquer(look.ink)
-  const metal = gold(look)
+  const metal = gold(look.reflections)
   const slices = [0.2, 0, -0.2].map((y) => {
     const slice = new THREE.Group()
     const ring = new THREE.Mesh(band, metal)
@@ -158,7 +156,7 @@ function blocks(look: Look): Ornament {
   const solid = lacquer(look.ink)
   const other = lacquer(CREAM)
   const cubes = [[-0.24, -0.26], [-0.04, -0.26], [0.16, -0.26], [-0.14, -0.08], [0.06, -0.08], [-0.04, 0.1]].map(([x = 0, y = 0], i) => {
-    const mesh = new THREE.Mesh(cube, i === 3 || i === 4 ? solid : i === 5 ? gold(look) : other)
+    const mesh = new THREE.Mesh(cube, i === 3 || i === 4 ? solid : i === 5 ? gold(look.reflections) : other)
     mesh.position.set(x, y, 0.12)
     group.add(mesh)
     return { mesh, y }
@@ -175,7 +173,7 @@ function blocks(look: Look): Ornament {
 }
 
 /** The lion as a raised relief, one unit tall and centred. */
-function lionGeometry() {
+export function lionGeometry() {
   const { paths } = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="${LION}"/></svg>`)
   const geometry = new THREE.ExtrudeGeometry(paths.flatMap((path) => path.toShapes()), { depth: 16, bevelEnabled: false })
   // SVG counts downwards; turning it over, rather than mirroring it, keeps the faces outward
@@ -185,7 +183,7 @@ function lionGeometry() {
 /** A gold seal with the lion and two ribbon tails. */
 function seal(look: Look): Ornament {
   const group = new THREE.Group()
-  const metal = gold(look)
+  const metal = gold(look.reflections)
   const edge = new THREE.Shape(
     Array.from({ length: 192 }, (_, i) => {
       const angle = (i / 192) * Math.PI * 2
@@ -226,7 +224,7 @@ function seal(look: Look): Ornament {
 /** A two-handled gold cup on a dark foot, turning slowly. */
 function cup(look: Look): Ornament {
   const group = new THREE.Group()
-  const metal = gold(look)
+  const metal = gold(look.reflections)
   const profile = [
     [0, -0.2], [0.1, -0.2], [0.105, -0.185], [0.05, -0.16], [0.026, -0.12], [0.024, -0.08], [0.045, -0.06], [0.024, -0.04],
     [0.07, -0.01], [0.125, 0.05], [0.152, 0.13], [0.16, 0.25], [0.17, 0.262], [0.16, 0.272], [0.148, 0.255], [0.138, 0.13], [0.1, 0.05], [0, 0.01],

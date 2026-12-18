@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Awards from '@/components/awards'
 import Shelf from '@/components/shelf'
+import ToolFinder from '@/components/tool-finder'
 import { certificates, competitions, services, toolkit } from '@/content'
 
 export const metadata: Metadata = {
@@ -46,6 +47,7 @@ export default function LibraryPage() {
           <Awards awards={competitions} kind="cup" empty="Results, prizes and certificates from competitions are coming soon." />
         </section>
       </div>
+      <ToolFinder />
     </>
   )
 }

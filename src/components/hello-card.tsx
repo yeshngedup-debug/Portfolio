@@ -13,7 +13,7 @@ const FAST = 2.2 // while the mouse is over the card
 
 export default function HelloCard() {
   const over = useRef(false)
-  const spin = useRef({ turn: 2, speed: SPIN })
+  const spin = useRef({ turn: -0.5, speed: SPIN })
   const draw = useCallback((ctx: CanvasRenderingContext2D, { w, h, t, dt, font }: Frame) => {
     const { current: turning } = spin
     turning.speed += ((over.current ? FAST : SPIN) - turning.speed) * Math.min(1, dt * 4)

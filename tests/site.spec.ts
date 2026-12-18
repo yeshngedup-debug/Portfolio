@@ -4,7 +4,7 @@ const PAGES = [
   { path: '/', heading: "Hello, I’m Yeshey" },
   { path: '/projects', heading: 'Projects' },
   { path: '/library', heading: 'Library' },
-  { path: '/radar', heading: 'Radar' },
+  { path: '/collaborations', heading: 'Collaborations' },
   { path: '/profile', heading: 'My Profile' },
   { path: '/contact', heading: 'Have a project in mind?' },
 ]
@@ -41,7 +41,7 @@ test('the logo leads home and is the icon and link preview', async ({ page, requ
 test('the tabs move between pages', async ({ page }) => {
   await page.goto('/projects')
   const nav = page.getByRole('navigation', { name: 'Main' })
-  for (const [tab, url] of [['Library', /library/], ['Radar', /radar/], ['Profile', /profile/], ['Contact', /contact/]] as const) {
+  for (const [tab, url] of [['Library', /library/], ['Collabs', /collaborations/], ['Profile', /profile/], ['Contact', /contact/]] as const) {
     await nav.getByRole('link', { name: tab }).click()
     await expect(page).toHaveURL(url)
     await expect(nav.getByRole('link', { name: tab })).toHaveAttribute('aria-current', 'page')
@@ -120,7 +120,7 @@ test('the map switches between Bhutan, Asia and the world', async ({ page }) => 
 test('the map steps through every experience with motion paused', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/profile')
-  for (const title of ['Mebar Labs', 'National Hackathons', 'Computer Science Student']) {
+  for (const title of ['Mebar Labs', 'AI4Tarayana Challenge', 'Computer Science Student']) {
     await page.getByRole('button', { name: 'Show next experience' }).click()
     await expect(page.locator('.map-info li[data-on="true"]')).toContainText(title)
   }
@@ -220,7 +220,7 @@ test('a console answer can lead to another page', async ({ page }) => {
   await page.getByRole('button', { name: 'Wake the console' }).click()
   await page.getByRole('button', { name: 'Which tools?' }).click()
   await page.getByRole('link', { name: 'Search the toolbox' }).click()
-  await expect(page).toHaveURL(/radar#toolbox/)
+  await expect(page).toHaveURL(/library#toolbox/)
   await expect(page.getByRole('dialog')).toBeHidden()
 })
 
@@ -232,7 +232,7 @@ test('a picture in the tunnel opens its project', async ({ page }) => {
 })
 
 test('the toolbox can be searched and filtered', async ({ page }) => {
-  await page.goto('/radar')
+  await page.goto('/library')
   const tools = page.locator('#toolbox').getByRole('listitem')
   await expect(tools).toHaveCount(15)
   await page.getByRole('searchbox', { name: 'Search the tools I use' }).fill('document')
@@ -242,18 +242,32 @@ test('the toolbox can be searched and filtered', async ({ page }) => {
   await expect(page.getByText('No tools match.')).toBeVisible()
 })
 
-test('the news shows stories, or says why it cannot', async ({ page }) => {
+test('choosing a pass shows that collaboration, and old radar links still work', async ({ page }) => {
   await page.goto('/radar')
-  const lead = page.getByRole('region', { name: 'Most discussed' })
-  // what is here depends on whether the news service answered during the build
-  await expect(lead.or(page.getByText('The latest stories could not be loaded.'))).toBeVisible()
-  if (!(await lead.isVisible())) return
-  const title = lead.getByRole('heading', { level: 3 })
-  const first = await title.textContent()
-  await lead.getByRole('button', { name: 'Next story' }).click()
-  await expect(title).not.toHaveText(first!)
-  await lead.getByRole('button', { name: 'Previous story' }).click()
-  await expect(title).toHaveText(first!)
+  await expect(page).toHaveURL(/collaborations/)
+  const details = page.getByRole('region', { name: 'Who I work with' })
+  await expect(details.getByRole('heading', { name: 'Mebar Labs' })).toBeVisible()
+  await expect(details).toContainText('Tashi Tshering (leader)')
+  const pass = page.getByRole('button', { name: /^Bhutan CTF 2026/ })
+  await pass.press('Enter')
+  await expect(pass).toHaveAttribute('aria-pressed', 'true')
+  await expect(details.getByRole('heading', { name: 'Bhutan CTF 2026' })).toBeVisible()
+})
+
+test('the turntable can be dragged to the next collaboration', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'needs a mouse')
+  await page.goto('/collaborations')
+  const table = page.locator('.team-net[data-scene]')
+  await table.waitFor()
+  await page.waitForTimeout(2000) // it swings into place first
+  const box = (await table.boundingBox())!
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x - box.width * 0.35, y, { steps: 8 })
+  await page.mouse.up()
+  await expect(page.getByRole('button', { name: /^Mebar Labs/ })).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.getByRole('region', { name: 'Who I work with' }).getByRole('heading', { name: 'AI4Tarayana' })).toBeVisible()
 })
 
 test('the project list shows a picture under the mouse', async ({ page, isMobile }) => {
