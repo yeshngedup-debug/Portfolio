@@ -1,45 +1,52 @@
 import type { Metadata } from 'next'
-import type { CSSProperties } from 'react'
-import { Brush, Database, Lightbulb, Server } from 'lucide-react'
-import MapCard from '@/components/map-card'
-import PersonaCard from '@/components/persona-card'
-import RecentWork from '@/components/recent-work'
-import { person, traits } from '@/content'
+import Link from 'next/link'
+import CodeText from '@/components/code-text'
+import Fingerprint from '@/components/fingerprint'
+import IdBadge from '@/components/id-badge'
+import PlaceMap from '@/components/place-map'
+import StartCard from '@/components/start-card'
+import { person, traits, values } from '@/content'
 
 export const metadata: Metadata = { title: 'Profile', description: person.description }
-
-const ICONS = { server: Server, database: Database, brush: Brush, lightbulb: Lightbulb }
 
 export default function ProfilePage() {
   return (
     <>
-      <div className="page-head">
-        <h1 className="page-title">My Profile</h1>
+      <div className="me">
+        <IdBadge />
+        <div className="me-words">
+          <header>
+            <h1>{person.name}</h1>
+            <p>{person.role}, in Bhutan.</p>
+            <p>{person.quote}</p>
+            <Link className="text-link" href="/projects">
+              See my projects
+            </Link>
+          </header>
+          {traits.map(({ title, text }) => (
+            <section key={title}>
+              <h2>
+                <CodeText>{title}</CodeText>
+              </h2>
+              <p>{text}</p>
+            </section>
+          ))}
+          {/* the badge shows its back beside this one */}
+          <section data-badge="back">
+            <h2>
+              <CodeText>What I care about</CodeText>
+            </h2>
+            <ul>
+              {values.map((value) => (
+                <li key={value}>{value}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </div>
-      <div className="traits">
-        {traits.map((trait, i) => {
-          const Icon = ICONS[trait.icon]
-          return (
-            <article key={trait.title} className="trait rise" style={{ '--i': i } as CSSProperties}>
-              <span className="trait-icon">
-                <Icon aria-hidden="true" strokeWidth={1.6} />
-              </span>
-              <p>{trait.text}</p>
-              <ul className="tags">
-                {trait.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-              <h2>{trait.title}</h2>
-            </article>
-          )
-        })}
-      </div>
-      <div className="profile-row">
-        <PersonaCard />
-        <MapCard />
-        <RecentWork />
-      </div>
+      <Fingerprint start={person.name} />
+      <PlaceMap />
+      <StartCard />
     </>
   )
 }

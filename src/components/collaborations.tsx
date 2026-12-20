@@ -1,215 +1,245 @@
 'use client'
 
 import Image from 'next/image'
-import { useCallback, useRef, useState, type CSSProperties } from 'react'
-import { ArrowUpRight, Ticket, Users } from 'lucide-react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { person, type Collaboration } from '@/content'
-import { useCalm, useCanvas, type Frame } from '@/lib/use-canvas'
+import type { PeopleScene } from '@/lib/people-scene'
+import type { RackScene } from '@/lib/rack-scene'
 import { useScene } from '@/lib/use-scene'
-import Logo, { LION } from './logo'
+import { clamp, settle, useGlide, useSteps } from '@/lib/use-steps'
+import { LION } from './logo'
 
 const SOON = 'Coming soon'
+/** The cloth, what is printed on it, and the wall behind it. Never saffron: that is me. */
 const COLOURS = [
-  { pass: '#f2b84b', ink: '#1c1408' },
-  { pass: '#b4472b', ink: '#fff1e0' },
-  { pass: '#23524a', ink: '#f4ead2' },
-  { pass: '#b9cfe6', ink: '#14284a' },
-  { pass: '#5f4b85', ink: '#f1eaff' },
+  { pass: '#222225', ink: '#f3ece0', wall: '#dad5ca' },
+  { pass: '#c2452a', ink: '#fff1e0', wall: '#efcdbd' },
+  { pass: '#1f5a4e', ink: '#f4ead2', wall: '#bdd5ca' },
+  { pass: '#2b5ea8', ink: '#eef4ff', wall: '#c2d5ec' },
+  { pass: '#5f4296', ink: '#f1eaff', wall: '#d6caea' },
 ]
-const FULL = Math.PI * 2
+const BLANK = { pass: '#f1efea', ink: '#77736b', wall: '#d9d9d6' }
+const colours = (i: number, count: number) => {
+  const { pass, ink, wall } = i < count ? COLOURS[i % COLOURS.length]! : BLANK
+  return { '--pass': pass, '--pass-ink': ink, '--wall': wall } as CSSProperties
+}
+const CUTS = ['hoodie', 'tee', 'sweater'] as const
 
-/** The flat version, for browsers without WebGL: the lion, a point for each group, and its people around that. */
-function Network({ items, current }: { items: Collaboration[]; current: number }) {
-  const lion = useRef<Path2D>(null)
-  const turn = useRef<number>(null)
+const plain = (name: string) => name.replace(' (leader)', '')
 
-  const draw = useCallback(
-    (ctx: CanvasRenderingContext2D, { w, h, t, dt, font }: Frame) => {
-      lion.current ??= new Path2D(LION)
-      const cx = w / 2
-      const cy = h / 2
-      const reach = Math.min(w * 0.3, h * 0.31)
-      const slot = FULL / Math.max(items.length, 2)
+/** Without WebGL the rack shows these. */
+const FlatShirt = () => (
+  <svg viewBox="0 0 130 150" aria-hidden="true">
+    <path fill="var(--pass)" d="M48 8 22 20 4 58l20 10 6-13v89h70V55l6 13 20-10-18-38L82 8c-6 12-28 12-34 0Z" />
+    <path transform="translate(43 40) scale(.086)" fill="var(--pass-ink)" fillRule="evenodd" d={LION} />
+  </svg>
+)
 
-      // the chosen group swings round to the right, the shorter way
-      const goal = -current * slot - 0.35
-      turn.current ??= goal
-      const left = Math.atan2(Math.sin(goal - turn.current), Math.cos(goal - turn.current))
-      turn.current += dt ? left * Math.min(1, dt * 3) : left
-
-      ctx.textAlign = 'center'
-      ctx.textBaseline = 'middle'
-      ctx.lineWidth = 1
-      ctx.strokeStyle = 'rgb(255 255 255 / .1)'
-      for (const ring of [0.45, 1, 1.5]) {
-        ctx.beginPath()
-        ctx.arc(cx, cy, reach * ring, 0, FULL)
-        ctx.stroke()
-      }
-
-      items.forEach((item, i) => {
-        const on = i === current
-        const colour = on ? '#f2b84b' : '#ffffff'
-        const angle = turn.current! + i * slot + (dt ? Math.sin(t * 0.5 + i * 2) * 0.06 : 0)
-        const x = cx + Math.cos(angle) * reach * 1.1
-        const y = cy + Math.sin(angle) * reach
-
-        ctx.globalAlpha = on ? 0.9 : 0.3
-        ctx.strokeStyle = ctx.fillStyle = colour
-        ctx.beginPath()
-        ctx.moveTo(cx, cy)
-        ctx.lineTo(x, y)
-        ctx.stroke()
-
-        // work going back and forth between the two
-        if (dt && on) {
-          for (const start of [0, 0.5]) {
-            const along = (t * 0.35 + start) % 1
-            const p = start ? 1 - along : along
-            ctx.beginPath()
-            ctx.arc(cx + (x - cx) * p, cy + (y - cy) * p, 2.2, 0, FULL)
-            ctx.fill()
-          }
-        }
-
-        item.people.forEach((_, j) => {
-          const around = angle + (j / item.people.length) * FULL + 0.6 + (dt ? t * 0.12 : 0)
-          const px = x + Math.cos(around) * 44
-          const py = y + Math.sin(around) * 44
-          ctx.globalAlpha = on ? 0.6 : 0.25
-          ctx.beginPath()
-          ctx.moveTo(x, y)
-          ctx.lineTo(px, py)
-          ctx.stroke()
-          ctx.globalAlpha = on ? 1 : 0.5
-          ctx.beginPath()
-          ctx.arc(px, py, 4, 0, FULL)
-          ctx.fill()
-        })
-
-        ctx.globalAlpha = 1
-        ctx.fillStyle = colour
-        ctx.beginPath()
-        ctx.arc(x, y, on ? 9 : 6, 0, FULL)
-        ctx.fill()
-        // on a phone there is only room for one name
-        if (!on && w < 520) return
-        ctx.globalAlpha = on ? 1 : 0.65
-        ctx.font = `500 12px ${font}`
-        const half = ctx.measureText(item.event).width / 2 + 10
-        ctx.fillText(item.event, Math.max(half, Math.min(w - half, x)), y + (item.people.length ? 66 : 26))
-      })
-
-      ctx.globalAlpha = 1
-      ctx.fillStyle = '#151515'
-      ctx.beginPath()
-      ctx.arc(cx, cy, 38, 0, FULL)
-      ctx.fill()
-      ctx.strokeStyle = 'rgb(255 255 255 / .35)'
-      ctx.stroke()
-      ctx.save()
-      ctx.translate(cx - 25, cy - 25)
-      ctx.scale(50 / 512, 50 / 512)
-      ctx.fillStyle = '#ffffff'
-      ctx.fill(lion.current, 'evenodd')
-      ctx.restore()
-    },
-    [items, current],
+/** The tag on a garment: who, when and what. */
+function Tag({ item }: { item?: Collaboration }) {
+  if (!item) return <b>{SOON}</b>
+  const { event, group, when, place, summary, people, photo } = item
+  return (
+    <>
+      <b>{event}</b>
+      <small>{[group, when, place].filter(Boolean).join(' / ')}</small>
+      {photo && (
+        <span className="rack-photo">
+          <Image src={photo.src} alt={photo.alt} fill sizes="330px" />
+        </span>
+      )}
+      {summary && <p>{summary}</p>}
+      {people.length > 0 && <p className="rack-with">With {people.map(plain).join(', ')}</p>}
+    </>
   )
-  const canvas = useCanvas(draw, 40)
-
-  return <canvas ref={canvas} aria-hidden="true" />
 }
 
-export default function Collaborations({ items }: { items: Collaboration[] }) {
-  const [current, setCurrent] = useState(0)
-  const calm = useCalm()
-  const info = useRef<HTMLDivElement>(null)
-  const item = items[current]
-  const stage = useScene<HTMLDivElement>(async (host, onLost) => {
-    const { createTeamScene } = await import('@/lib/team-scene')
-    const stages = items.map(({ event, people, art = 'flag' }, i) => ({ name: event, people, art, colour: COLOURS[i % COLOURS.length]!.pass }))
-    return createTeamScene(host, stages, setCurrent, onLost)
-  }, current)
+/** Without WebGL: me, and a circle for everyone in the chosen team. */
+const FlatTeam = ({ item }: { item?: Collaboration }) => (
+  <ul className="team-flat" aria-hidden="true">
+    <li>
+      <svg viewBox="0 0 512 512">
+        <path d={LION} fill="currentColor" fillRule="evenodd" />
+      </svg>
+    </li>
+    {item?.people.map((name) => (
+      <li key={name}>{plain(name)}</li>
+    ))}
+  </ul>
+)
 
-  const choose = (i: number) => {
-    setCurrent(i)
-    // on a phone the details can be above the screen
-    info.current?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' })
+/**
+ * One room: what it was and who was there on the left, a rack with a garment for each group or event on
+ * the right. On a wide screen scrolling walks through them: the next garment comes to the front and its
+ * team rolls up. On a phone the rack stays on top while they scroll past under it. Pointing at another
+ * garment shows its tag, and pressing it goes there; pressing the one in front turns it round.
+ */
+export default function Collaborations({ items }: { items: Collaboration[] }) {
+  const { root, step: current, pinned, narrow, pick, show } = useSteps({ phone: '.room-text article' })
+  const [shown, setShown] = useState<number | null>(null) // the garment being pointed at; the last is the blank one
+  const [turned, setTurned] = useState<number | null>(null) // the garment that was turned round
+  const back = turned === current
+  const turn = () => setTurned(back ? null : current)
+  const out = shown ?? current
+  const peek = shown !== null && shown !== current
+  const last = items.length - 1
+  const walked = useRef<number>(null)
+  const people = useRef<PeopleScene>(null)
+  const rail = useRef<RackScene>(null)
+  const go = (i: number) => {
+    setShown(null)
+    if (i === current) return turn()
+    setTurned(null)
+    pick(i)
   }
+  const latest = useRef(go)
+  useEffect(() => {
+    latest.current = go
+  })
+
+  const stage = useScene<HTMLDivElement>(async (host, onLost) => {
+    const { createPeopleScene } = await import('@/lib/people-scene')
+    const groups = items.map(({ event, group }) => group ?? event)
+    const names = [...new Set(groups)]
+    const teams = names.map((name) => ({ name, people: items[groups.indexOf(name)]!.people }))
+    const meetings = items.map((_, i) => {
+      const { pass, ink } = COLOURS[i % COLOURS.length]!
+      return { team: names.indexOf(groups[i]!), colour: pass, ink }
+    })
+    const made = await createPeopleScene(host, teams, meetings, (i) => latest.current(i), onLost)
+    people.current = made
+    made.walk(walked.current)
+    return made
+  }, current)
+  const rack = useScene<HTMLDivElement>(async (host, onLost) => {
+    const { createRackScene } = await import('@/lib/rack-scene')
+    const garments = items.map(({ event, result, people }, i) => {
+      const { pass, ink } = COLOURS[i % COLOURS.length]!
+      return { name: event, colour: pass, ink, cut: CUTS[i % CUTS.length]!, back: result ? { result, names: [person.name, ...people.map(plain)] } : undefined }
+    })
+    const made = await createRackScene(host, [...garments, { name: SOON, colour: BLANK.pass, ink: BLANK.ink, cut: 'tee' }], onLost)
+    rail.current = made
+    made.walk(walked.current)
+    return made
+  }, out)
+
+  useGlide(root, pinned, (at) => {
+    const place = settle(at, last)
+    walked.current = place
+    show(Math.round(place))
+    root.current!.querySelectorAll<HTMLElement>('.room-text article').forEach((article, i) => {
+      const away = i - place
+      article.style.opacity = clamp(1 - (Math.abs(away) - 0.1) * 2.4).toFixed(3)
+      article.style.transform = `translateY(${(away * 90).toFixed(1)}px)`
+    })
+    root.current!.querySelectorAll<HTMLElement>('.rack-stage li').forEach((garment, i) => garment.style.setProperty('--near', clamp(1 - Math.abs(i - place)).toFixed(4)))
+    root.current!.querySelector<HTMLElement>('.rack-stage')!.style.setProperty('--at', place.toFixed(4))
+    people.current?.walk(place)
+    rail.current?.walk(place)
+  })
+  // the pointer comes before the scrolling
+  useEffect(() => rail.current?.point(shown), [shown])
+  useEffect(() => rail.current?.turn(back ? current : null), [back, current])
+  useEffect(() => {
+    if (pinned) return
+    walked.current = null
+    people.current?.walk(null)
+    rail.current?.walk(null)
+    root.current?.querySelector<HTMLElement>('.rack-stage')?.style.removeProperty('--at')
+    root.current?.querySelectorAll('.room-text article').forEach((article) => article.removeAttribute('style'))
+  }, [pinned, root])
 
   return (
-    <div className="collabs">
-      <section className="card team rise" aria-labelledby="team-title">
-        <h2 className="card-label" id="team-title">
-          <Users aria-hidden="true" strokeWidth={1.5} />
-          Who I work with
-        </h2>
-        <div className="team-net" ref={stage}>
-          <Network items={items} current={current} />
-        </div>
-        {item ? (
-          <div className="team-info" ref={info} aria-live="polite">
-            <div key={item.event}>
-              <h3>{item.event}</h3>
-              {item.summary && <p>{item.summary}</p>}
-              <dl>
-                {[
-                  ['Group', item.group],
-                  ['With', item.people.join(', ')],
-                  ['My part', item.role],
-                  ['Where and when', [item.place, item.when].filter(Boolean).join(', ')],
-                ]
-                  .filter(([, value]) => value)
-                  .map(([label, value]) => (
-                    <div key={label}>
-                      <dt>{label}</dt>
-                      <dd>{value}</dd>
-                    </div>
-                  ))}
-              </dl>
-              {item.href && (
-                <a href={item.href}>
-                  Read about it
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
+    <div className="steps collabs" ref={root} data-pinned={pinned} style={{ '--steps': items.length } as CSSProperties}>
+      {items.map(({ event }, i) => (
+        <i key={event} className="step-mark" style={{ '--i': i } as CSSProperties} aria-hidden="true" />
+      ))}
+      <div className="steps-view">
+        <div className="room" style={colours(out, items.length)}>
+          <section className="room-text" aria-label="Who I work with" aria-live={narrow ? 'off' : 'polite'}>
+            {items.map(({ event, group, when, place, role, summary, people: crew, href }, i) => (
+              <article key={event} data-on={i === current}>
+                <div className="hold">
+                  <h2>{event}</h2>
+                  <p className="room-when">{[group, when, place].filter(Boolean).join(', ')}</p>
+                  {summary && <p>{summary}</p>}
+                  <p className="room-who">
+                    {role && `${role}, with `}
+                    {!role && 'With '}
+                    {crew.map((name) => (name === plain(name) ? name : `${plain(name)} (leader)`)).join(', ')}.
+                  </p>
+                  {href && (
+                    <a href={href}>
+                      Read about it
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </section>
+          <div className="room-turn">
+            <button type="button" aria-label="The one before" disabled={current === 0} onClick={() => go(current - 1)}>
+              <ArrowLeft size={20} aria-hidden="true" />
+            </button>
+            <button type="button" aria-label="The next one" disabled={current === last} onClick={() => go(current + 1)}>
+              <ArrowRight size={20} aria-hidden="true" />
+            </button>
+            <span>
+              {current + 1} of {items.length}
+            </span>
+          </div>
+          <div className="team-net" ref={stage}>
+            <FlatTeam item={items[current]} />
+          </div>
+          <section className="rack" aria-label="Groups and events">
+            <div className="rack-stage" ref={rack} style={{ '--out': out, '--last': items.length } as CSSProperties}>
+              <ul data-peek={peek} onPointerLeave={(event) => event.pointerType === 'mouse' && setShown(null)}>
+                {[...items, null].map((entry, i) => {
+                  const box = {
+                    'data-out': i === out,
+                    style: colours(i, items.length),
+                    // a finger has no hover: its tap is a click
+                    onPointerEnter: (event: PointerEvent) => event.pointerType === 'mouse' && setShown(i),
+                  }
+                  return entry ? (
+                    <li key={entry.event} {...box}>
+                      <button
+                        type="button"
+                        aria-pressed={i === current}
+                        aria-label={[entry.event, entry.group, entry.when].filter(Boolean).join(', ')}
+                        aria-describedby={peek && i === out ? 'rack-tag' : undefined}
+                        onClick={() => go(i)}
+                        onFocus={(event) => event.currentTarget.matches(':focus-visible') && setShown(i)}
+                        onBlur={() => setShown(null)}
+                      >
+                        <FlatShirt />
+                      </button>
+                    </li>
+                  ) : (
+                    // one blank garment, for what comes next
+                    <li key="soon" {...box}>
+                      <FlatShirt />
+                    </li>
+                  )
+                })}
+              </ul>
+              {!peek && (
+                <button type="button" className="rack-turn" aria-pressed={back} onClick={turn}>
+                  Turn it round
+                </button>
+              )}
+              {/* the one in front is told about on the left, so only the others need a tag */}
+              {peek && (
+                <div className="rack-tag" id="rack-tag" role="tooltip" key={out}>
+                  <Tag item={items[out]} />
+                </div>
               )}
             </div>
-          </div>
-        ) : (
-          <p className="team-info">{SOON}</p>
-        )}
-      </section>
-
-      <section className="card passes rise" style={{ '--i': 1 } as CSSProperties} aria-labelledby="passes-title">
-        <h2 className="card-label" id="passes-title">
-          <Ticket aria-hidden="true" strokeWidth={1.5} />
-          Groups and events
-        </h2>
-        <ul>
-          {items.map(({ event, group, place, when, photo }, i) => {
-            const { pass, ink } = COLOURS[i % COLOURS.length]!
-            return (
-              <li key={event} style={{ '--i': i, '--pass': pass, '--pass-ink': ink } as CSSProperties}>
-                <button className="pass" type="button" aria-pressed={i === current} onClick={() => choose(i)}>
-                  <span className="pass-art">{photo ? <Image src={photo.src} alt={photo.alt} fill sizes="220px" /> : <Logo />}</span>
-                  <b>{event}</b>
-                  <small>{[group, when].filter(Boolean).join(', ') || place || person.name}</small>
-                </button>
-              </li>
-            )
-          })}
-          {/* one blank pass, for what comes next */}
-          <li style={{ '--i': items.length } as CSSProperties}>
-            <div className="pass pass-blank">
-              <span className="pass-art">
-                <Logo />
-              </span>
-              <b>{SOON}</b>
-            </div>
-          </li>
-        </ul>
-      </section>
+          </section>
+        </div>
+      </div>
     </div>
   )
 }

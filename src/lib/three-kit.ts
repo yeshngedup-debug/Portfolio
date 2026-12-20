@@ -34,7 +34,7 @@ export function roomLight(renderer: THREE.WebGLRenderer) {
 export function release(renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
   scene.traverse((object) => {
     if (object instanceof THREE.Light) object.dispose()
-    if (!(object instanceof THREE.Mesh || object instanceof THREE.Points)) return
+    if (!(object instanceof THREE.Mesh || object instanceof THREE.Points || object instanceof THREE.Line)) return
     object.geometry.dispose()
     if (object instanceof THREE.InstancedMesh) object.dispose()
     for (const material of [object.material].flat() as THREE.Material[]) {

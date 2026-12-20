@@ -5,10 +5,13 @@ export const SITE_URL = 'https://y3n0portfolio.vercel.app'
 export const person = {
   name: 'Yeshey Ngedup',
   firstName: 'Yeshey',
-  role: 'Backend & Database Developer',
+  role: 'Cybersecurity student at GCIT',
+  /** The first thing a visitor reads. Say only what is true today: a student, still learning. */
+  offer: 'I study cybersecurity and design interfaces.',
+  offerDetail: 'A student at GCIT in Bhutan. Good at UI/UX and slides, and learning Kali Linux, VirtualBox and OWASP.',
   email: 'yeshngedup@gmail.com',
   description:
-    'Yeshey Ngedup is a computer science student in Bhutan who builds reliable backends, designs clean databases, and creates original 2D assets and animation.',
+    'Yeshey Ngedup is a cybersecurity student at GCIT in Bhutan who is good at UI/UX and slide design, is learning Kali Linux, VirtualBox and OWASP, and is a beginner in backend and databases.',
   quote: 'Build the thing, make it work, make it feel good.',
   timeZone: 'Asia/Thimphu',
   latitude: 27.5142,
@@ -21,21 +24,100 @@ export const links = [
   { label: 'Instagram', href: 'https://www.instagram.com/yeno_2025/' },
 ]
 
-export const skills = [
-  'Backend Architecture',
-  'API Design',
-  'Database Design',
-  'Data Modeling',
-  'Query Optimization',
-  'Sprite Design',
-  'Illustration',
-  'Motion Design',
+/** The GitHub account behind the "Latest code" card. Only the repositories described here are shown, newest first. */
+export const github = 'yeshngedup-debug'
+export const repositories: Record<string, { name: string; about: string }> = {
+  TREE: { name: 'BI Tree', about: 'A community platform where shared ideas grow leaves on a 3D tree' },
+  YPC: { name: 'YPC', about: 'A demo site for a builder community in Thimphu' },
+  Heritage: { name: 'Phudro Goenpa', about: 'The monastery website' },
+  Portfolio: { name: 'This portfolio', about: 'Every page you see here' },
+}
+
+/** Who took part in an event, as marks in groups. */
+export type Chart = {
+  unit: 'team' | 'person'
+  /** How the 3D drawing sets them out: the best on a podium, rows of people, or teams in a ring. */
+  shape: 'podium' | 'audience' | 'ring'
+  /** True when the first group is in order, best first. */
+  ranked?: boolean
+  /** `ours` is the place of our own mark in its group, counted from 0. */
+  groups: { label: string; count: number; ours?: number }[]
+  /** How many marks are ours, and what they are called. */
+  mine: number
+  us: string
+}
+export type Step = { when: string; title: string; text: string; href?: string; chart?: Chart }
+
+/** In order. Only dated things that happened, with the numbers GCIT published. */
+export const journey: Step[] = [
+  { when: '2025', title: 'First platforms', text: 'I made the website for Phudro Goenpa, and Rigpel.' },
+  {
+    when: 'April 2026',
+    title: 'Third place',
+    text: 'Out of 24 teams at the AI4Tarayana Challenge, 10 reached the finals. Mebar Labs came third with Lhakgay.',
+    href: 'https://www.gcit.edu.bt/post/events/41',
+    chart: {
+      unit: 'team',
+      shape: 'podium',
+      ranked: true,
+      groups: [
+        { label: 'Top three', count: 3, ours: 2 },
+        { label: 'Reached the finals', count: 7 },
+        { label: 'Took part', count: 14 },
+      ],
+      mine: 1,
+      us: 'Mebar Labs, third',
+    },
+  },
+  {
+    when: 'May 2026',
+    title: 'Youth Tech-novation',
+    text: 'Level 2 training in digital skills, with 47 people. All five of Mebar Labs were there.',
+    href: 'https://www.gcit.edu.bt/post/events/63',
+    chart: {
+      unit: 'person',
+      shape: 'audience',
+      groups: [
+        { label: 'Mebar Labs', count: 5, ours: 0 },
+        { label: 'Everyone else', count: 42 },
+      ],
+      mine: 5,
+      us: 'The five of us',
+    },
+  },
+  {
+    when: 'October 2026',
+    title: 'Bhutan CTF',
+    text: 'Two days of security challenges. ZeroDays finished in the top three of the nine GCIT teams.',
+    href: 'https://www.gcit.edu.bt/post/events/103',
+    chart: {
+      unit: 'team',
+      shape: 'podium',
+      groups: [
+        { label: 'Top three from GCIT', count: 3, ours: 1 },
+        { label: 'Other GCIT teams', count: 6 },
+      ],
+      mine: 1,
+      us: 'ZeroDays, one of the top three',
+    },
+  },
+  {
+    when: 'November 2026',
+    title: 'Show Me Your Agent',
+    text: 'Three days of building AI agents, with 12 teams of students and alumni. We were Group 10.',
+    href: 'https://www.gcit.edu.bt/post/events/119',
+    chart: { unit: 'team', shape: 'ring', groups: [{ label: '12 teams', count: 12, ours: 9 }], mine: 1, us: 'Group 10' },
+  },
 ]
 
-export const TOOL_AREAS = ['Languages', 'Backend', 'Databases', 'Infrastructure'] as const
+export const TOOL_AREAS = ['Security', 'Languages', 'Backend', 'Databases', 'Infrastructure'] as const
 export type Tool = { name: string; area: (typeof TOOL_AREAS)[number]; about: string; href: string }
 
+/** Only what I use or am learning. */
 export const toolbox: Tool[] = [
+  { name: 'Kali Linux', area: 'Security', about: 'Linux system made for security testing.', href: 'https://www.kali.org/' },
+  { name: 'VirtualBox', area: 'Security', about: 'Runs other systems inside your own, safe to practise in.', href: 'https://www.virtualbox.org/' },
+  { name: 'OWASP', area: 'Security', about: 'Open guides to the most common web security risks.', href: 'https://owasp.org/' },
   { name: 'Golang', area: 'Languages', about: 'Compiled language made for fast, simple servers.', href: 'https://go.dev/' },
   { name: 'JavaScript', area: 'Languages', about: 'The language of the web, in the browser and on the server.', href: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript' },
   { name: 'Python', area: 'Languages', about: 'Readable language for scripts, data and services.', href: 'https://www.python.org/' },
@@ -43,60 +125,49 @@ export const toolbox: Tool[] = [
   { name: 'Node.js', area: 'Backend', about: 'Runs JavaScript on the server.', href: 'https://nodejs.org/' },
   { name: 'Nest.js', area: 'Backend', about: 'Structured framework for Node.js APIs.', href: 'https://nestjs.com/' },
   { name: 'PostgreSQL', area: 'Databases', about: 'Open source relational database.', href: 'https://www.postgresql.org/' },
-  { name: 'MySQL', area: 'Databases', about: 'Widely used relational database.', href: 'https://www.mysql.com/' },
   { name: 'MongoDB', area: 'Databases', about: 'Document database that stores JSON-like records.', href: 'https://www.mongodb.com/' },
-  { name: 'Firebase', area: 'Databases', about: 'Hosted realtime database, sign-in and storage.', href: 'https://firebase.google.com/' },
-  { name: 'Supabase', area: 'Databases', about: 'Hosted PostgreSQL with sign-in, storage and APIs.', href: 'https://supabase.com/' },
-  { name: 'Prisma', area: 'Backend', about: 'Type-safe database access for Node.js.', href: 'https://www.prisma.io/' },
   { name: 'Docker', area: 'Infrastructure', about: 'Packages an app with everything it needs to run.', href: 'https://www.docker.com/' },
   { name: 'Git', area: 'Infrastructure', about: 'Tracks every change to a codebase.', href: 'https://git-scm.com/' },
   { name: 'Cisco Packet Tracer', area: 'Infrastructure', about: 'Simulates computer networks.', href: 'https://www.netacad.com/cisco-packet-tracer' },
 ]
 
-const MOTION_SKILLS = ['Sprite Design', 'Illustration', 'Motion Design']
-
-/** Tools and skills counted by area, for the chart on the profile page. */
-export const areas = [
-  ...TOOL_AREAS.map((area) => ({ label: area as string, count: toolbox.filter((tool) => tool.area === area).length })),
-  { label: '2D & motion', count: skills.filter((skill) => MOTION_SKILLS.includes(skill)).length },
-]
-
-export const answers = [
-  'A backend developer.',
-  'A database designer.',
-  'A 2D artist and animator.',
-  'A computer science student.',
-]
+/** Tools counted by area, for the chart on the profile page. */
+export const areas = TOOL_AREAS.map((area) => ({ label: area, count: toolbox.filter((tool) => tool.area === area).length }))
 
 export const experience = [
   {
-    label: 'Studying',
-    title: 'Computer Science Student',
-    detail: 'Focused on backend architecture and database design',
-    color: '#f2b84b',
+    label: 'Studying at GCIT',
+    title: 'Cybersecurity Student',
+    detail: 'Learning Kali Linux, VirtualBox and OWASP',
   },
   {
     label: 'Team, April to October 2026',
     title: 'Mebar Labs',
     detail: 'Prototyped ideas beyond coursework',
-    color: '#46d6b0',
   },
   {
     label: 'Competing',
     title: 'AI4Tarayana Challenge',
     detail: 'Won third place with Mebar Labs, April 2026',
-    color: '#ef7fb4',
   },
 ] as const
 
 export type Project = {
-  slug: 'lhakgay' | 'rigpel' | 'phudro-goenpa'
+  slug: 'lhakgay' | 'rigpel' | 'phudro-goenpa' | 'ypc'
   name: string
   category: 'Web Platform' | 'Website'
   year: number
   summary: string
   image?: { src: string; alt: string }
+  /** Real screens of the site joined into one tall picture, which scrolls when pointed at. */
+  walk?: { src: string; width: number; height: number }
+  /** The same for a phone. */
+  phone?: { src: string; width: number; height: number }
+  /** The place it won, and among how many teams. */
+  won?: { place: number; of: number }
   href?: string
+  /** Public source code. */
+  code?: string
 }
 
 export const projects: Project[] = [
@@ -111,14 +182,30 @@ export const projects: Project[] = [
       src: '/images/phudro-goenpa.webp',
       alt: 'Phudro Goenpa website: the monastery among tall trees under a blue evening sky',
     },
+    walk: { src: '/images/phudro-goenpa-walk.webp', width: 1200, height: 2767 },
+    phone: { src: '/images/phudro-goenpa-phone.webp', width: 560, height: 6949 },
     href: 'https://heritage-r6p0.onrender.com/',
+    code: 'https://github.com/yeshngedup-debug/Heritage',
+  },
+  {
+    slug: 'ypc',
+    name: 'YPC',
+    category: 'Website',
+    year: 2026,
+    summary: 'A demo website for a builder community in Thimphu, with weekly sessions, roadmaps and a photo wall.',
+    image: { src: '/images/ypc.webp', alt: 'YPC demo website: large white and orange letters that say Find work, build teams' },
+    walk: { src: '/images/ypc-walk.webp', width: 1200, height: 3286 },
+    phone: { src: '/images/ypc-phone.webp', width: 560, height: 9643 },
+    href: 'https://ypc-phi.vercel.app/',
+    code: 'https://github.com/yeshngedup-debug/YPC',
   },
   {
     slug: 'lhakgay',
     name: 'Lhakgay',
     category: 'Web Platform',
-    year: 2025,
-    summary: 'A web platform with a dashboard for managing projects.',
+    year: 2026,
+    summary: 'An AI reading app for rural students, built with Mebar Labs. It won third place out of 24 teams at the AI4Tarayana Challenge 2026.',
+    won: { place: 3, of: 24 },
   },
   {
     slug: 'rigpel',
@@ -141,44 +228,45 @@ export type Book = {
   ink: string
 }
 
-export const services: Book[] = [
+/** What I do, strongest first. `pitch` is for the dashboard, `summary` for the library. */
+export const services: (Book & { pitch: string })[] = [
   {
-    title: 'Backend Development',
-    summary:
-      'I design and build reliable server-side systems, APIs and services that are scalable, maintainable and ready for real-world users.',
-    items: ['Golang, JavaScript, Python', 'Node.js, Nest.js, Supabase', 'REST APIs, Docker, Git'],
+    title: 'UI/UX & Slides',
+    pitch: 'What I am best at. At our events I made and edited the slides for whoever presented for my group.',
+    summary: 'I am good at UI/UX and slide design. At our events I made and edited all the slides for whoever presented for my group.',
+    items: ['UI/UX design', 'Slide design'],
+    art: 'frames',
+    cover: '#e9dfcb',
+    spine: '#1c1c1c',
+    ink: '#a8341f',
+  },
+  {
+    title: 'Cybersecurity',
+    pitch: 'What I study at GCIT and focus on now. I am learning Kali Linux, VirtualBox and OWASP.',
+    summary: 'This is what I study at GCIT and focus on now. I also took part in the Bhutan CTF 2026 with ZeroDays.',
+    items: ['Kali Linux', 'VirtualBox', 'OWASP'],
     art: 'network',
     cover: '#f0c24f',
     spine: '#c8432f',
     ink: '#2a1a10',
   },
   {
-    title: 'Database Design',
-    summary:
-      'I design clean, well-structured schemas and write optimized queries that scale. From relational to document stores, I keep data consistent, secure and fast.',
-    items: ['PostgreSQL, MySQL, MongoDB', 'Supabase, Firebase, Prisma', 'ERD, Indexing, Data Modeling'],
+    title: 'Backend & Databases',
+    pitch: 'I am a beginner here. I am okay in Golang, and I work with PostgreSQL and MongoDB.',
+    summary: 'I am a beginner in both. Golang is the language I am most comfortable with, and the databases I work with are PostgreSQL and MongoDB.',
+    items: ['Golang', 'PostgreSQL', 'MongoDB'],
     art: 'cylinders',
     cover: '#23524a',
     spine: '#14332e',
     ink: '#f4ead2',
-  },
-  {
-    title: '2D Assets & Animation',
-    summary:
-      'I create original 2D assets and bring them to life with clean animation, from sprites and illustrations to motion design.',
-    items: ['Sprite Design & Illustration', 'Animation & Motion Design', 'Optimized Asset Pipelines'],
-    art: 'frames',
-    cover: '#e9dfcb',
-    spine: '#1c1c1c',
-    ink: '#a8341f',
   },
 ]
 
 export const toolkit: Book[] = [
   {
     title: 'Languages',
-    summary: 'What I write day to day.',
-    items: ['Golang', 'JavaScript', 'Python', 'Node.js', 'SQL'],
+    summary: 'What I write code in. Golang is the one I am most comfortable with.',
+    items: ['Golang', 'JavaScript', 'Python', 'SQL'],
     art: 'brackets',
     cover: '#b9cfe6',
     spine: '#2a4f86',
@@ -186,8 +274,8 @@ export const toolkit: Book[] = [
   },
   {
     title: 'Databases',
-    summary: 'Where I keep the data.',
-    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Firebase'],
+    summary: 'The two I am learning.',
+    items: ['PostgreSQL', 'MongoDB'],
     art: 'table',
     cover: '#b4472b',
     spine: '#8f2f1b',
@@ -195,8 +283,8 @@ export const toolkit: Book[] = [
   },
   {
     title: 'Tools',
-    summary: 'What I build and ship with.',
-    items: ['Nest.js', 'Supabase', 'Docker', 'Git', 'Cisco Packet Tracer'],
+    summary: 'What I practise and build with.',
+    items: ['Kali Linux', 'VirtualBox', 'Git', 'Docker', 'Cisco Packet Tracer'],
     art: 'blocks',
     cover: '#1f1f22',
     spine: '#c99a2e',
@@ -240,13 +328,13 @@ export type Collaboration = {
   group?: string
   /** Everyone in the group apart from me, only with their permission. */
   people: string[]
-  /** What stands on its stage in the 3D scene. A flag if left out. */
-  art?: 'flask' | 'book' | 'rocket' | 'flag' | 'robot'
   role?: string
   place?: string
   /** As it should read, such as 'April 2026'. */
   when?: string
   summary?: string
+  /** A few words for the back of the shirt. */
+  result?: string
   photo?: { src: string; alt: string }
   href?: string
 }
@@ -259,18 +347,18 @@ export const collaborations: Collaboration[] = [
     event: 'Mebar Labs',
     summary: 'My first group. We started it in April 2026 to prototype ideas beyond coursework, and closed it that October.',
     people: mebarLabs,
-    art: 'flask',
     role: 'Member',
     when: 'April to October 2026',
+    result: 'April to October 2026',
   },
   {
     event: 'AI4Tarayana Challenge 2026',
     group: 'Mebar Labs',
     summary: 'We won third place out of 24 teams with Lhakgay, an AI reading app for rural students.',
     people: mebarLabs,
-    art: 'book',
     place: 'GCIT, Thimphu',
     when: 'April 2026',
+    result: 'Third of 24 teams',
     href: 'https://www.gcit.edu.bt/post/events/41',
   },
   {
@@ -278,19 +366,19 @@ export const collaborations: Collaboration[] = [
     group: 'Mebar Labs',
     summary: 'Training in advanced digital skills and entrepreneurship, led by the Ministry of Education and Skills Development with UNICEF Bhutan.',
     people: mebarLabs,
-    art: 'rocket',
     place: 'GCIT, Thimphu',
     when: 'May 2026',
+    result: 'May 2026 in Thimphu',
     href: 'https://www.gcit.edu.bt/post/events/63',
   },
   {
     event: 'Bhutan CTF 2026',
     group: 'ZeroDays',
-    summary: 'A two-day Capture the Flag challenge in cybersecurity, run by the GovTech Agency for three colleges. We met there and formed ZeroDays.',
+    summary: 'A two-day Capture the Flag challenge in cybersecurity, run by the GovTech Agency for three colleges. We met there, formed ZeroDays, and finished in the top three of the nine GCIT teams.',
     people: ['Tandin Dorji', 'Yonten Choden', 'Kinley Jurmey Namgyel'],
-    art: 'flag',
     role: 'Member',
     when: 'October 2026',
+    result: 'Top three of nine GCIT teams',
     href: 'https://www.gcit.edu.bt/post/events/103',
   },
   {
@@ -298,38 +386,31 @@ export const collaborations: Collaboration[] = [
     group: 'Group 10',
     summary: 'Three days of building AI agents for Bhutanese organisations, with 12 teams of students and alumni.',
     people: ['Tshering Dorji', 'Abijeet Gautam', 'Namgyel'],
-    art: 'robot',
     role: 'Member',
     place: 'GCIT, Thimphu',
     when: '10 to 12 November 2026',
+    result: 'Three days, 12 teams',
     href: 'https://www.gcit.edu.bt/post/events/119',
   },
 ]
 
+/** The profile. Honest about the level of each. */
 export const traits = [
   {
-    icon: 'server',
-    title: 'Backend',
-    text: 'I build reliable APIs and services that keep working once real people start using them.',
-    tags: ['Golang', 'Node.js', 'Nest.js'],
+    title: 'Best at UI/UX and slides',
+    text: 'At our events I made and edited all the slides for whoever presented for my group.',
   },
   {
-    icon: 'database',
-    title: 'Databases',
-    text: 'I model data cleanly, so schemas stay consistent, secure and fast as they grow.',
-    tags: ['PostgreSQL', 'MongoDB', 'Prisma'],
+    title: 'Focused on cybersecurity',
+    text: 'I study at GCIT, and this is my focus now. I am learning Kali Linux, VirtualBox and the OWASP guides.',
   },
   {
-    icon: 'brush',
-    title: '2D & Motion',
-    text: 'I create original 2D assets and animations that make products feel polished.',
-    tags: ['Sprites', 'Illustration', 'Animation'],
+    title: 'A beginner in backend and databases',
+    text: 'I am okay in Golang, and I work with PostgreSQL and MongoDB.',
   },
   {
-    icon: 'lightbulb',
-    title: 'Curiosity',
-    text: 'Beyond coursework, I prototyped ideas with Mebar Labs and take part in hackathons.',
-    tags: ['Mebar Labs', 'Hackathons'],
+    title: 'Very new to 2D and motion',
+    text: 'So far I have made one poster.',
   },
 ] as const
 

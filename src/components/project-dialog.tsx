@@ -1,14 +1,12 @@
 import { ArrowUpRight } from 'lucide-react'
 import type { Project } from '@/content'
 import Modal from './modal'
-import ProjectArt from './project-art'
+import ProjectScreens from './project-screens'
 
 export default function ProjectDialog({ project, onClose }: { project: Project; onClose: () => void }) {
   return (
-    <Modal labelledBy="project-name" onClose={onClose}>
-      <div className="modal-media">
-        <ProjectArt project={project} sizes="760px" />
-      </div>
+    <Modal className="modal-project" labelledBy="project-name" onClose={onClose}>
+      <ProjectScreens project={project} />
       <div className="modal-body">
         <small>
           {project.category}, {project.year}
@@ -19,6 +17,11 @@ export default function ProjectDialog({ project, onClose }: { project: Project; 
           <a className="btn" href={project.href}>
             Visit website
             <ArrowUpRight aria-hidden="true" />
+          </a>
+        )}
+        {project.code && (
+          <a className="btn btn-quiet" href={project.code}>
+            See the code
           </a>
         )}
       </div>

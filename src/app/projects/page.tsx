@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import ProjectsView from '@/components/projects-view'
+import StartCard from '@/components/start-card'
 
 export const metadata: Metadata = {
   title: 'Projects',
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 }
 
 export default function ProjectsPage() {
-  return <ProjectsView />
+  return (
+    <>
+      <ProjectsView />
+      <StartCard />
+    </>
+  )
 }

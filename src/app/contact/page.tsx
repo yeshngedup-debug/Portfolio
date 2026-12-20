@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import ContactForm from '@/components/contact-form'
-import ElsewhereCard from '@/components/elsewhere-card'
-import EmailCard from '@/components/email-card'
-import GlobeCard from '@/components/globe-card'
+import ReachCard from '@/components/reach-card'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -11,11 +9,13 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="contact">
-      <GlobeCard />
+    <>
+      <div className="page-head big-head contact-head">
+        <h1 className="page-title">Have a project in mind?</h1>
+        <p className="page-note">Write to me about a project, a team or an event.</p>
+      </div>
       <ContactForm />
-      <EmailCard />
-      <ElsewhereCard />
-    </div>
+      <ReachCard />
+    </>
   )
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import Awards from '@/components/awards'
-import Shelf from '@/components/shelf'
+import Bookshelf from '@/components/bookshelf'
+import LabDiagram from '@/components/lab-diagram'
+import StartCard from '@/components/start-card'
 import ToolFinder from '@/components/tool-finder'
-import { certificates, competitions, services, toolkit } from '@/content'
 
 export const metadata: Metadata = {
   title: 'Library',
@@ -12,42 +12,14 @@ export const metadata: Metadata = {
 export default function LibraryPage() {
   return (
     <>
-      <h1 className="sr-only">Library</h1>
-      <div className="lib">
-        <section aria-labelledby="services">
-          <div className="page-head">
-            <h2 className="page-title" id="services">
-              What I Do
-            </h2>
-          </div>
-          <Shelf books={services} />
-        </section>
-        <section aria-labelledby="toolkit">
-          <div className="page-head">
-            <h2 className="page-title" id="toolkit">
-              Toolkit
-            </h2>
-          </div>
-          <Shelf books={toolkit} />
-        </section>
-        <section aria-labelledby="certificates">
-          <div className="page-head">
-            <h2 className="page-title" id="certificates">
-              Certificates
-            </h2>
-          </div>
-          <Awards awards={certificates} kind="seal" empty="Certificates are coming soon." />
-        </section>
-        <section aria-labelledby="competitions">
-          <div className="page-head">
-            <h2 className="page-title" id="competitions">
-              Competitions
-            </h2>
-          </div>
-          <Awards awards={competitions} kind="cup" empty="Results, prizes and certificates from competitions are coming soon." />
-        </section>
+      <div className="page-head big-head">
+        <h1 className="page-title">Library</h1>
+        <p className="page-note">Scroll, or pick a book, to see what is inside.</p>
       </div>
+      <Bookshelf />
+      <LabDiagram />
       <ToolFinder />
+      <StartCard />
     </>
   )
 }

@@ -1,3 +1,24 @@
+## Design: no AI slop
+
+Illustrations and animations are welcome, but they must never look AI-made. This applies to every page.
+
+**Before adding one**
+1. Read `DESIGN.md` ("Keep it plain"), then the skills `design-taste-frontend` (section 9, AI tells) and `find-animation-opportunities` (the Gate).
+2. Say in one sentence what it shows or tells the visitor. If the answer is "it looks nice" or "it fills the space", do not add it.
+
+**Illustrations**
+- Use real material first: screenshots, photos, the owner's own 2D art. If there is none, ask for it.
+- Do not draw generic flat SVG scenes, mascots, landscapes or icons in code, and do not invent covers for projects.
+- One strong picture on a page is better than one in every card.
+
+**Animations**
+- Move only in answer to the visitor (hover, press, open, drag), or when the moving thing is the subject itself, like the lion or the 3D books.
+- No decorative loops, fade-ins on scroll, confetti or glows. The owner asked for one loading screen (`loading-screen.tsx`): keep it to a second, once a visit, with no made-up percentage.
+- Respect "Pause motion" and reduced motion.
+
+**Before saying it is done**
+- Look at every changed page in Playwright on desktop and phone, and check it against the list in `DESIGN.md`. Remove whatever fails.
+
 ## Skills
 
 Skills live in `~/.config/opencode/skills/`: 790 folders, 771 with a usable `SKILL.md` at the top level (counted 2026-12-17).

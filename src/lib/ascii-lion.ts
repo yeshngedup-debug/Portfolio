@@ -84,30 +84,23 @@ function glyphs(size: number, columns: number, rows: number, phase: number) {
   }))
 }
 
-/** The rings on the floor and the beam of light that the turning shapes stand in. */
-function drawProjector(ctx: CanvasRenderingContext2D, cx: number, floor: number, top: number, scale: number) {
-  ctx.lineWidth = 1
-  ctx.strokeStyle = 'rgb(255 255 255 / .28)'
-  for (const ring of [0.95, 1.25, 1.4]) {
-    ctx.beginPath()
-    ctx.ellipse(cx, floor, scale * ring, scale * ring * 0.13, 0, 0, Math.PI * 2)
-    ctx.stroke()
-  }
-  const light = ctx.createLinearGradient(0, floor, 0, top)
-  light.addColorStop(0, 'rgb(255 255 255 / .11)')
-  light.addColorStop(1, 'rgb(255 255 255 / 0)')
-  ctx.fillStyle = light
-  ctx.beginPath()
-  ctx.moveTo(cx - scale * 0.95, floor)
-  ctx.lineTo(cx - scale * 1.4, top)
-  ctx.lineTo(cx + scale * 1.4, top)
-  ctx.lineTo(cx + scale * 0.95, floor)
-  ctx.fill()
+/** Where the mouse has been, and how fresh that is: 1 for now, 0 for gone. */
+export type Touch = { x: number; y: number; heat: number }
+const REACH = 84 // how far around the mouse the characters are disturbed
+const CODE = '0123456789ABCDEF'
+
+/** A number from 0 to 1 that looks like chance, but is the same for the same cell and beat. */
+const chanceAt = (cell: number, beat: number) => {
+  const value = Math.sin(cell * 12.9898 + beat * 78.233) * 43758.5453
+  return value - Math.floor(value)
 }
 
-/** Writes a grid of brightness levels as characters, with a gold line sweeping up and down through it. */
-function drawGlyphs(ctx: CanvasRenderingContext2D, grid: Int8Array, columns: number, rows: number, cx: number, cy: number, sweep: number, t: number, font: string) {
-  const scan = cy + Math.sin(t * 0.9) * sweep
+/** How disturbed a spot is, from 0 to 1. */
+const heatAt = (touches: Touch[], x: number, y: number) =>
+  touches.reduce((most, touch) => Math.max(most, touch.heat * (1 - Math.hypot(x - touch.x, y - touch.y) / REACH)), 0)
+
+/** Writes a grid of brightness levels as characters. Near the mouse they turn to code for a moment. */
+function drawGlyphs(ctx: CanvasRenderingContext2D, grid: Int8Array, columns: number, rows: number, cx: number, cy: number, font: string, touches: Touch[], beat: number, noise: number) {
   ctx.font = `600 8px ${font}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
@@ -115,23 +108,26 @@ function drawGlyphs(ctx: CanvasRenderingContext2D, grid: Int8Array, columns: num
     if (level < 0) return
     const x = cx + ((i % columns) - (columns - 1) / 2) * CELL_W
     const y = cy + (Math.floor(i / columns) - (rows - 1) / 2) * CELL_H
-    ctx.fillStyle = Math.abs(y - scan) < CELL_H / 2 ? '#f2b84b' : COLORS[level]!
-    ctx.fillText(RAMP[level]!, x, y)
+    // an edge of chance, so the disturbed part is ragged and not a disc
+    // the noisier, the more of it is gone and the more of the rest is code
+    if (noise > 0 && chanceAt(i, 0) < noise * noise * 1.1) return
+    const chance = touches.length || noise > 0 ? chanceAt(i, beat) : 0
+    const disturbed = (noise > 0 && chance < noise) || (touches.length > 0 && heatAt(touches, x, y) > chance * 0.7 + 0.08)
+    ctx.fillStyle = disturbed ? '#f2b84b' : COLORS[level]!
+    ctx.fillText(disturbed ? CODE[Math.floor(chanceAt(i + 0.5, beat) * CODE.length)]! : RAMP[level]!, x, y)
   })
 }
 
-/** Width and height of the lion, in units of `scale`. */
-export const LION_SIZE = 2.9
+/** Eases the turn: slow while the lion faces you, quick while it stands edge-on. */
+export const linger = (turn: number) => turn - 0.3 * Math.sin(turn) - 0.25 * Math.sin(2 * turn)
 
-type Lion = { cx: number; cy: number; floor: number; scale: number; turn: number; t: number; font: string }
+type Lion = { cx: number; cy: number; size: number; turn: number; font: string; touches?: Touch[]; beat?: number; noise?: number }
 
-/** Draws the YN lion as a thick cut-out turning in text characters, in the light of a projector at `floor`. */
-export function drawLion(ctx: CanvasRenderingContext2D, { cx, cy, floor, scale, turn, t, font }: Lion) {
-  const size = scale * LION_SIZE
-  drawProjector(ctx, cx, floor, cy - size * 0.62, scale)
+/** Draws the YN lion as a thick cut-out turning in text characters. */
+export function drawLion(ctx: CanvasRenderingContext2D, { cx, cy, size, turn, font, touches = [], beat = 0, noise = 0 }: Lion) {
   const columns = Math.ceil(size / CELL_W)
   const rows = Math.ceil(size / CELL_H)
   const step = Math.floor((turn / (Math.PI * 2)) * PHASES)
   const grid = glyphs(size, columns, rows, ((step % PHASES) + PHASES) % PHASES)
-  drawGlyphs(ctx, grid, columns, rows, cx, cy, size * 0.42, t, font)
+  drawGlyphs(ctx, grid, columns, rows, cx, cy, font, touches, beat, noise)
 }

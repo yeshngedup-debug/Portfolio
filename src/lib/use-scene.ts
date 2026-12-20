@@ -32,6 +32,7 @@ export function useScene<T extends HTMLElement>(create: (host: T, onLost: () => 
     if (!element) return
     let left = false
     const start = async () => {
+      if (left) return
       const made = await latest.current.create(element, () => {
         scene.current = null
       })
@@ -44,9 +45,12 @@ export function useScene<T extends HTMLElement>(create: (host: T, onLost: () => 
       (entries) => {
         if (!entries.at(-1)?.isIntersecting) return
         near.disconnect()
-        start().catch((error: unknown) => console.warn('The 3D scene is off, showing the flat one.', error))
+        // in a quiet moment, as building a scene takes a while
+        const begin = () => start().catch((error: unknown) => console.warn('The 3D scene is off, showing the flat one.', error))
+        if ('requestIdleCallback' in window) window.requestIdleCallback(begin, { timeout: 800 })
+        else begin()
       },
-      { rootMargin: '300px' },
+      { rootMargin: '1400px 0px' },
     )
     near.observe(element)
     return () => {

@@ -20,12 +20,13 @@ function compareToVisitor() {
   return `${amount} ${difference > 0 ? 'ahead of' : 'behind'} you`
 }
 
-/** The time in Bhutan, how much of the day has passed (0 to 1), and how it compares to the visitor's clock. */
+const pad = (n: number) => String(n).padStart(2, '0')
+const clock = (minute: number) => `${pad(Math.floor(minute / 60))}:${pad(minute % 60)}`
+
+/** The time in Bhutan, and how it compares to the visitor's clock. */
 export function useBhutanClock() {
   // The server cannot know the visitor's "now", so it renders a blank clock.
   const minute = useSyncExternalStore(subscribe, currentMinute, () => null)
-  if (minute === null) return { text: '--:--', progress: 0, compared: '' }
-  const ofDay = (minute + BHUTAN_OFFSET) % DAY
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return { text: `${pad(Math.floor(ofDay / 60))}:${pad(ofDay % 60)}`, progress: ofDay / DAY, compared: compareToVisitor() }
+  if (minute === null) return { text: '--:--', compared: '' }
+  return { text: clock((minute + BHUTAN_OFFSET) % DAY), compared: compareToVisitor() }
 }

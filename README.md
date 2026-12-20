@@ -10,7 +10,7 @@ npm run verify   # typecheck, lint, build and browser tests (needs Google Chrome
 
 ## Add a project
 
-Add an entry to `projects` in `src/content.ts`. Put its screenshot in `public/images/` and set `image`. A project without a screenshot needs a cover in `src/components/project-art.tsx`.
+Add an entry to `projects` in `src/content.ts`. Put its screenshot in `public/images/` and set `image`. A project without a screenshot is shown as text. For the picture that scrolls, join full screens of the site into one tall image, 1200 pixels wide, and set `walk` with its size.
 
 ## Add a certificate or competition
 
@@ -41,7 +41,7 @@ Add an entry to `collaborations` in `src/content.ts`. Only `event` and `people` 
   event: 'Name of the event',
   group: 'Name of your group',
   people: ['First person (leader)', 'Second person'],  // without you
-  art: 'flag',  // what stands on its 3D stage: flask, book, rocket, flag or robot
+  result: 'Third of 24 teams',  // printed on the back of its shirt
   role: 'What you did',
   place: 'Where it was',
   when: 'April 2026',

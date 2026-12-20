@@ -1,25 +1,22 @@
+import Background from '@/components/background'
 import HelloCard from '@/components/hello-card'
-import Intro from '@/components/intro'
-import MapCard from '@/components/map-card'
-import SkillsCard from '@/components/skills-card'
-import TimeCard from '@/components/time-card'
-import TunnelCard from '@/components/tunnel-card'
+import LatestCode from '@/components/latest-code'
+import Results from '@/components/results'
+import Services from '@/components/services'
+import StartCard from '@/components/start-card'
+import WorkSection from '@/components/work-section'
 
+/** In the order a visitor asks: who are you, what have you made, what do you do, how do I reach you. */
 export default function DashboardPage() {
   return (
-    <>
-      <Intro />
-      <div className="dash">
-        <div className="dash-top">
-          <HelloCard />
-          <TimeCard />
-          <SkillsCard />
-        </div>
-        <div className="dash-bottom">
-          <TunnelCard />
-          <MapCard linked />
-        </div>
-      </div>
-    </>
+    <div className="home">
+      <HelloCard />
+      <WorkSection />
+      <Services />
+      <Results />
+      <Background />
+      <LatestCode />
+      <StartCard />
+    </div>
   )
 }

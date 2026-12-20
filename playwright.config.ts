@@ -4,6 +4,7 @@ import { defineConfig, devices } from '@playwright/test'
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
+  workers: 4, // the 3D scenes are drawn by the processor here: more at once starve each other
   use: { baseURL: 'http://localhost:3100', channel: 'chrome' },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
